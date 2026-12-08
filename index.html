@@ -116,6 +116,65 @@ table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:7
 #lockGate button{width:100%;font-size:18px;padding:12px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--emerald),#06402c);color:#fff;cursor:pointer;margin-top:6px;font-weight:bold}
 #lockGate .err{color:var(--lock-err);min-height:24px;font-size:14.5px;margin-top:6px}
 #lockGate .link{background:none;color:var(--gold2);font-size:14px;text-decoration:underline;margin-top:12px;width:auto}
+
+/* قسم الذكاء المالي (sec-fiq) — بنفس متغيرات الثيمين */
+.fiq-types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:540px){.fiq-types{grid-template-columns:1fr}}
+.fiq-type{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.fiq-type.hero-type{border-color:rgba(232,179,60,.55)}
+.fiq-type b{display:flex;align-items:center;gap:7px;font-size:14px}
+.fiq-type .tic{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(232,179,60,.18));color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;font-size:13px;border:1px solid rgba(232,179,60,.35);flex:0 0 auto}
+.fiq-type p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.fiq-formula{font-size:12px;color:var(--muted);background:var(--chip-bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin-top:10px}
+.fiq-formula b{color:var(--muted2)}
+.fiq-gauge{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fiq-ring{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.fiq-ring .in{width:92px;height:92px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line)}
+.fiq-ring .in .n{font-size:30px;font-weight:900;line-height:1.1}
+.fiq-ring .in .t{font-size:11px;color:var(--muted)}
+.fiq-lvl{font-size:17px;font-weight:900}
+.fiq-bar{height:10px;border-radius:99px;background:var(--deep);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.fiq-bar .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--emerald));transition:width .6s ease}
+.fiq-ind{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.fiq-ind:last-child{border-bottom:0}
+.fiq-ind .val{color:var(--muted2);white-space:nowrap}
+.fiq-ind .st{font-weight:800;font-size:12px;border-radius:999px;padding:1px 10px;border:1px solid var(--line);white-space:nowrap}
+.fiq-ind .st.good{color:var(--emerald2);border-color:rgba(16,185,129,.55)}
+.fiq-ind .st.mid{color:var(--gold2);border-color:rgba(232,179,60,.55)}
+.fiq-ind .st.low{color:var(--red2);border-color:rgba(244,83,74,.55)}
+.fiq-tips{margin:6px 18px 2px}
+.fiq-tips li{margin:4px 0}
+.fiq-q{margin-top:10px;padding:11px 12px;background:var(--deep);border:1px solid var(--line);border-radius:12px}
+.fiq-q .qt{font-weight:800;font-size:14px;margin-bottom:4px}
+.fiq-q label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--text);margin:6px 0;cursor:pointer}
+.fiq-q input[type=radio]{width:auto;flex:0 0 auto;margin-top:5px;accent-color:var(--emerald)}
+.fiq-sub{font-size:15px;font-weight:900;margin-top:18px;display:flex;align-items:center;gap:8px}
+.fiq-sub .ic{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(232,179,60,.18));color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;font-size:13px;border:1px solid rgba(232,179,60,.35);flex:0 0 auto}
+
+/* قسم زكاة المال (sec-zakat) */
+.zk-check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--text);margin:8px 0;cursor:pointer}
+.zk-check input[type=checkbox],.zk-check input[type=radio]{width:auto;flex:0 0 auto;margin-top:5px;accent-color:var(--emerald)}
+.zk-big{font-size:34px;font-weight:900;line-height:1.2;color:var(--emerald2)}
+.zk-big small{font-size:14px;color:var(--muted);font-weight:700}
+
+/* بطاقة الكريبتو + قسم الأخبار (sec-news) */
+.mkt.crypto{--ac:#f7931a}
+.crypto-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.crypto-row:last-of-type{border-bottom:0}
+.crypto-row .p{direction:ltr;font-weight:800;white-space:nowrap}
+.news-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.news-tab{flex:1 1 0;width:auto;margin:0;padding:8px 6px;font-size:13px;font-weight:800;border-radius:999px;background:var(--tab-bg);color:var(--muted2);border:1px solid var(--line);box-shadow:none}
+.news-tab:hover{transform:none}
+.news-tab.active{color:#04241a;background:linear-gradient(135deg,var(--emerald2),var(--emerald));border-color:transparent}
+.news-status{font-size:12px;color:var(--muted);margin-top:10px}
+.news-item{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px}
+.news-item a{color:var(--text);font-weight:700;text-decoration:none;font-size:14.5px;line-height:1.6}
+.news-item a:hover{color:var(--emerald2)}
+.news-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.news-tag{font-weight:800;font-size:11px;border-radius:999px;padding:1px 9px;border:1px solid var(--line)}
+.news-tag.pos{color:var(--emerald2);border-color:rgba(16,185,129,.55)}
+.news-tag.neg{color:var(--red2);border-color:rgba(244,83,74,.55)}
+.news-tag.neu{color:var(--muted2)}
 </style>
 </head>
 <body>
@@ -150,6 +209,9 @@ table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:7
   <a data-nav data-sec="sec-purify" href="#sec-purify" role="menuitem"><span class="ic">✦</span> حاسبة التطهير</a>
   <a data-nav data-sec="sec-demo" href="#sec-demo" role="menuitem"><span class="ic">◆</span> وضع Demo التجريبي</a>
   <a data-nav data-sec="sec-refs" href="#sec-refs" role="menuitem"><span class="ic">☰</span> القوائم المرجعية</a>
+  <a data-nav data-sec="sec-fiq" href="#sec-fiq" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3 7v2h18V7L12 2.5z"/><path d="M5 9v8M9.7 9v8M14.3 9v8M19 9v8"/><path d="M3 20.5h18"/></svg></span> الذكاء المالي</a>
+  <a data-nav data-sec="sec-zakat" href="#sec-zakat" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg></span> زكاة المال</a>
+  <a data-nav data-sec="sec-news" href="#sec-news" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span> أخبار السوق</a>
 </div>
 
 <main>
@@ -159,7 +221,23 @@ table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:7
     <p class="big">منصة عالمية <span class="em">بهوية شرعية</span>: فرزٌ برقم برقم، وتداولٌ ورقي <span class="gold">بلا مال حقيقي</span>.</p>
     <p class="small">كل رقم تحت مأخوذ كما هو من ملف اللقطة المحفوظ عندنا (انظر ختم الوقت تحت كل بطاقة). لا توجد هنا أسعار حية لحظية، ولا وعود بأي ربح.</p>
     <div class="mktgrid" id="mktGrid"></div>
-  </section>
+    <div class="mktgrid" style="grid-template-columns:1fr">
+      <div class="mkt crypto">
+        <h3>وحدة مراقبة الكريبتو (Binance) — قراءة فقط</h3>
+        <p class="st">جدول مراقبة حي من Binance Public API المجانية (بلا مفتاح وبلا أي ربط حساب): أهم العملات بترتيب حجم تداول 24 ساعة. قراءة عامة فقط — لا تنفيذ ولا إيداع ولا مفاتيح API.</p>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="secondary" style="width:auto;margin:0" onclick="loadCrypto()">↻ تحديث الأسعار</button>
+          <span class="st" id="cryptoStamp">جارٍ الجلب…</span>
+        </div>
+        <table class="stack">
+          <thead><tr class="hrow"><th>العملة</th><th>السعر (USDT)</th><th>تغير 24 ساعة</th><th>أعلى / أدنى 24 ساعة</th><th>حجم تداول 24 ساعة</th></tr></thead>
+          <tbody id="cryptoRows"><tr><td>جارٍ جلب الأسعار…</td></tr></tbody>
+        </table>
+        <p class="st">ملاحظة منهجية: دُرِس نموذج Predictiva/Cryptiva (مراقبة وتنبيهات سوقية) ضمن دراساتنا المرجعية، وهذه الوحدة <b>مستقلة عنه تمامًا</b> وتعمل بمنهجيتنا الخاصة قيد الإعداد — لا علاقة تشغيلية ولا بيانات مشتركة.</p>
+        <p class="st">الكريبتو هنا <b>مراقبة أسعار وأخبار فقط — بلا أي تداول ولو ورقيًا</b>، ولا يدخل في الفرز الشرعي أو المحفظة الورقية أو التشغيل الآلي إطلاقًا. تنبيه شرعي موثّق بلا ترجيح فتوى: حكم تداول العملات المشفرة محل خلاف فقهي معاصر واسع — فهيئات ومجامع كثيرة تمنعه لعلل الغرر الفاحش وشبهة المقامرة وشدة التقلب، وبعض أهل العلم يبيح التداول الفوري (Spot) بشروط منها خلوّه من الربا والغرر الفاحش والقمار. أما الرافعة المالية والعقود الآجلة والمشتقات فمحظورة قطعًا في منهج هذه الأداة. وأي إدخال لتداول الكريبتو مستقبلًا مشروط بقرار مشرف شرعي حقيقي وبمنهجية فرز خاصة به؛ فالفرز الآلي الحالي (AAOIFI 21 للأسهم) لا ينطبق على الكريبتو ولا يُدّعى له ذلك.</p>
+      </div>
+    </div>
+    </section>
   <section id="sec-chart">
     <h2><span class="ic">▦</span> رسم الشموع — بيانات OHLC حقيقية</h2>
     <p class="small" id="chartCaption"></p>
@@ -259,8 +337,152 @@ table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:7
     <p>السعودية: تصنيف مركز المقاصد بإشراف د. محمد العصيمي (دراسة قوائم 2025، منشورة أكتوبر 2026): 382 شركة وصندوقًا — 286 نقية، 80 مختلطة، 15 غير متوافقة، وأرامكو بحكم خاص، والبنوك خارج الدراسة. مصر: مؤشر EGX33 الشرعي الرسمي (33 شركة). <b>تصنيف كل سهم بالاسم غير مُدخل في هذه النسخة</b> لأنه غير موثق فرديًا في مصادرنا بعد — تُستورد القوائم من مصادرها الرسمية عبر قوالب CSV المرافقة، ولا يُعتمد أي تصنيف غير موثق.</p>
     <p class="small">الملفات المرافقة: reference-saudi-template.csv · reference-egx33-template.csv · reference-lists.md</p>
   </section>
+
+  <section id="sec-fiq">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3 7v2h18V7L12 2.5z"/><path d="M5 9v8M9.7 9v8M14.3 9v8M19 9v8"/><path d="M3 20.5h18"/></svg></span> الذكاء المالي — مؤشر وحاسبة واختبار وعي</h2>
+    <p class="small">الذكاء أنواع، والذكاء المالي أحدها — وميزته أنه <b>مهارة تُبنى بالعادات والأرقام لا بالموهبة فقط</b>: كل عادة صغيرة متكررة (تسجيل، ادخار، سداد مبكر) ترفع درجتك فعليًا. هذا القسم يقيس وضعك من أرقامك أنت، ويعمل بالكامل على جهازك — لا يُرسل أي رقم لأي مكان.</p>
+    <div class="fiq-sub"><span class="ic">◈</span> أنواع الذكاء باختصار</div>
+    <div class="fiq-types">
+      <div class="fiq-type hero-type"><b><span class="tic">◈</span> الذكاء المالي</b><p>إدارة المال بوعي: تعرف أين يذهب دخلك، وتدّخر وتستثمر بانتظام، وتبني أمانك المالي خطوة خطوة. وهو مهارة تُبنى بالعادات والأرقام — لا بالموهبة وحدها.</p></div>
+      <div class="fiq-type"><b><span class="tic">♥</span> الذكاء العاطفي</b><p>فهم مشاعرك وإدارتها وفهم مشاعر الآخرين — وهو ما يحمي قراراتك المالية من الاندفاع والخوف والطمع.</p></div>
+      <div class="fiq-type"><b><span class="tic">☰</span> الذكاء الاجتماعي</b><p>بناء العلاقات والتواصل والتفاوض بفاعلية — شبكة علاقات قوية فرصٌ ودعمٌ وقت الحاجة.</p></div>
+      <div class="fiq-type"><b><span class="tic">ƒ</span> الذكاء التحليلي/المنطقي</b><p>تحليل الأرقام والأنماط واتخاذ القرار بالأدلة لا بالانطباع — أساس قراءة الميزانيات والتقارير.</p></div>
+      <div class="fiq-type"><b><span class="tic">✎</span> الذكاء اللغوي</b><p>التعبير الواضح كتابةً وحديثًا — يفتح أبواب التعلم والتفاوض وعرض أفكارك بثقة.</p></div>
+      <div class="fiq-type"><b><span class="tic">⚒</span> الذكاء التطبيقي/العملي</b><p>تحويل المعرفة إلى تنفيذ: حلّ مشكلات الواقع بخطوات عملية مجرّبة لا بنظريات فقط.</p></div>
+    </div>
+    <div class="fiq-sub"><span class="ic">ƒ</span> حاسبة الذكاء المالي — أرقامك الشهرية</div>
+    <div class="grid">
+      <div><label>العملة (تسمية فقط)</label>
+        <select id="fiqCur">
+          <option value="ريال">ريال</option>
+          <option value="جنيه">جنيه</option>
+          <option value="دولار">دولار</option>
+        </select></div>
+      <div><label>الدخل الشهري</label><input id="fiqIncome" type="number" min="0"></div>
+      <div><label>المصروفات الضرورية الشهرية (سكن/طعام/مواصلات/فواتير)</label><input id="fiqEssential" type="number" min="0"></div>
+      <div><label>المصروفات الكمالية الشهرية (ترفيه/مطاعم/تسوق غير ضروري)</label><input id="fiqLuxury" type="number" min="0"></div>
+      <div><label>الادخار الشهري</label><input id="fiqSaving" type="number" min="0"></div>
+      <div><label>مبلغ الاستثمار الشهري</label><input id="fiqInvest" type="number" min="0"></div>
+      <div><label>إجمالي الديون القائمة (معلومة سياقية)</label><input id="fiqDebtTotal" type="number" min="0"></div>
+      <div><label>أقساط الديون الشهرية</label><input id="fiqDebtMonthly" type="number" min="0"></div>
+      <div><label>مدخرات الطوارئ الحالية (إجمالي المبلغ المخصص للطوارئ)</label><input id="fiqEmergency" type="number" min="0"></div>
+    </div>
+    <div class="fiq-formula"><b>الصيغ معلنة بشفافية:</b> معدل الادخار = الادخار ÷ الدخل · نسبة الاستثمار = الاستثمار ÷ الدخل · عبء الدين = الأقساط الشهرية ÷ الدخل · أشهر الطوارئ = مدخرات الطوارئ ÷ المصروفات الضرورية · نسبة الكماليات = الكماليات ÷ الدخل. والدرجة المركبة (0–100) = ادخار 25٪ + استثمار 20٪ + طوارئ 20٪ + عبء دين 20٪ (عكسيًا) + كماليات 15٪ (عكسيًا)، وكل مؤشر يُقاس حتى هدفه: ادخار 30٪، استثمار 20٪، طوارئ 6 أشهر، وعبء دين وكماليات أقلّ فأفضل.</div>
+    <p class="small">⚠️ <b>تنبيه شرعي:</b> «الديون» هنا هي الالتزامات القائمة عليك فعلًا لقياس عبئها — والأداة <b>لا تشجع أي اقتراض ربوي</b> إطلاقًا، بل تحفّزك على التخلص من الالتزامات القائمة وعدم الدخول في قروض ربوية جديدة.</p>
+    <div class="btnrow">
+      <button type="button" onclick="fiqCalc()">احسب درجة ذكائي المالي</button>
+      <button type="button" class="secondary" onclick="fiqReset()">إعادة تعيين الحاسبة</button>
+    </div>
+    <div id="fiqOut" class="result"></div>
+    <div class="fiq-sub"><span class="ic">✎</span> اختبار الوعي المالي السريع (اختياري — 8 أسئلة)</div>
+    <p class="small">أجب بصدق عمّا تفعله فعلًا لا عمّا تتمناه. درجته «درجة الوعي» وتُعرض بجانب «درجة الأرقام» منفصلة، مع متوسط مرجّح مقترح (70٪ أرقام + 30٪ وعي) إن حسبت الاثنتين.</p>
+      <div class="fiq-q"><div class="qt">1) لو وصلك مبلغ إضافي غير متوقع، أول تصرف غالبًا؟</div>
+        <label><input type="radio" name="fiqQ0" id="fiqQ0a" value="0"> أصرفه في كماليات أو ترفيه</label>
+        <label><input type="radio" name="fiqQ0" id="fiqQ0b" value="1"> أتركه في الحساب دون خطة</label>
+        <label><input type="radio" name="fiqQ0" id="fiqQ0c" value="2"> أوزّعه: ادخار/استثمار، وسداد التزام إن وُجد</label>
+      </div>
+      <div class="fiq-q"><div class="qt">2) هل تعرف بدقة أين يذهب دخلك كل شهر؟</div>
+        <label><input type="radio" name="fiqQ1" id="fiqQ1a" value="0"> لا أتابع مصروفاتي</label>
+        <label><input type="radio" name="fiqQ1" id="fiqQ1b" value="1"> عندي نظرة عامة دون تسجيل</label>
+        <label><input type="radio" name="fiqQ1" id="fiqQ1c" value="2"> أسجّل مصروفاتي وأراجعها بانتظام</label>
+      </div>
+      <div class="fiq-q"><div class="qt">3) صندوق الطوارئ عندك يكفي كم شهرًا من مصروفاتك الضرورية؟</div>
+        <label><input type="radio" name="fiqQ2" id="fiqQ2a" value="0"> لا يوجد صندوق طوارئ</label>
+        <label><input type="radio" name="fiqQ2" id="fiqQ2b" value="1"> أقل من 3 أشهر</label>
+        <label><input type="radio" name="fiqQ2" id="fiqQ2c" value="2"> 3 أشهر فأكثر</label>
+      </div>
+      <div class="fiq-q"><div class="qt">4) علاقتك بالاقتراض والتقسيط للكماليات؟</div>
+        <label><input type="radio" name="fiqQ3" id="fiqQ3a" value="0"> ألجأ إليه كثيرًا</label>
+        <label><input type="radio" name="fiqQ3" id="fiqQ3b" value="1"> أحيانًا عند الحاجة</label>
+        <label><input type="radio" name="fiqQ3" id="fiqQ3c" value="2"> أتجنّبه، وإن وُجد التزام قائم أسدّده مبكرًا</label>
+      </div>
+      <div class="fiq-q"><div class="qt">5) الاستثمار في خطتك المالية؟</div>
+        <label><input type="radio" name="fiqQ4" id="fiqQ4a" value="0"> لا أستثمر ولا أخطط لذلك</label>
+        <label><input type="radio" name="fiqQ4" id="fiqQ4b" value="1"> أفكر في الأمر لكن لم أبدأ</label>
+        <label><input type="radio" name="fiqQ4" id="fiqQ4c" value="2"> أستثمر بانتظام في أدوات حلال موثقة</label>
+      </div>
+      <div class="fiq-q"><div class="qt">6) عند قرار شراء كبير غير ضروري؟</div>
+        <label><input type="radio" name="fiqQ5" id="fiqQ5a" value="0"> أشتري فورًا تحت تأثير العرض</label>
+        <label><input type="radio" name="fiqQ5" id="fiqQ5b" value="1"> أتردد ثم أشتري غالبًا</label>
+        <label><input type="radio" name="fiqQ5" id="fiqQ5c" value="2"> أنتظر 48 ساعة وأقارن وأراجع ميزانيتي</label>
+      </div>
+      <div class="fiq-q"><div class="qt">7) الزكاة والصدقة في خطتك المالية؟</div>
+        <label><input type="radio" name="fiqQ6" id="fiqQ6a" value="0"> لا أفكر فيهما</label>
+        <label><input type="radio" name="fiqQ6" id="fiqQ6b" value="1"> عند التذكّر فقط</label>
+        <label><input type="radio" name="fiqQ6" id="fiqQ6c" value="2"> بند ثابت محسوب في خطتي</label>
+      </div>
+      <div class="fiq-q"><div class="qt">8) هدفك المالي للسنة القادمة؟</div>
+        <label><input type="radio" name="fiqQ7" id="fiqQ7a" value="0"> لا يوجد هدف واضح</label>
+        <label><input type="radio" name="fiqQ7" id="fiqQ7b" value="1"> هدف عام في ذهني</label>
+        <label><input type="radio" name="fiqQ7" id="fiqQ7c" value="2"> هدف مكتوب بمبلغ وموعد، وأراجعه</label>
+      </div>
+    <div class="btnrow">
+      <button type="button" onclick="fiqQuiz()">احسب درجة الوعي</button>
+      <button type="button" class="secondary" onclick="fiqQuizReset()">إعادة تعيين الاختبار</button>
+    </div>
+    <div id="fiqQuizOut" class="result"></div>
+    <p class="small">إفصاح: هذا القسم أداة وعي مالي عام وتعليم ذاتي — ليس استشارة مالية ولا توصية استثمارية، ودرجاته قياس ذاتي تقريبي من أرقام تُدخلها أنت. أي قرار مالي كبير يستحق مشورة مختص، والمنتجات الاستثمارية تُختار بعد فرزها الشرعي والتحقق من تراخيصها.</p>
+  </section>
+
+  <section id="sec-zakat">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg></span> زكاة المال — حاسبة شرعية مساعدة</h2>
+    <p class="small">الزكاة ركن عظيم وبركة للمال. هذه الحاسبة تجمع أموالك الزكوية وتخصم ما عليها (بحسب اختيارك) وتقارن بالنصاب وتحسب ربع العشر — من أرقام تُدخلها أنت، وتعمل بالكامل على جهازك.</p>
+    <div class="grid">
+      <div><label>العملة (تسمية فقط)</label>
+        <select id="zkCur">
+          <option value="ريال">ريال</option>
+          <option value="جنيه">جنيه</option>
+          <option value="دولار">دولار</option>
+        </select></div>
+      <div><label>النقد (بنوك + كاش)</label><input id="zkCash" type="number" min="0"></div>
+      <div><label>الذهب — الوزن بالجرام</label><input id="zkGoldG" type="number" min="0" step="0.01"></div>
+      <div><label>سعر جرام الذهب اليوم (تُدخله أنت)</label><input id="zkGoldPrice" type="number" min="0" step="0.01"></div>
+      <div><label>الفضة — الوزن بالجرام</label><input id="zkSilverG" type="number" min="0" step="0.01"></div>
+      <div><label>سعر جرام الفضة اليوم (تُدخله أنت)</label><input id="zkSilverPrice" type="number" min="0" step="0.01"></div>
+      <div><label>عروض التجارة — قيمة البضاعة/المخزون بسعر البيع اليوم</label><input id="zkTrade" type="number" min="0"></div>
+      <div><label>استثمارات وأسهم — قيمتها الحالية</label><input id="zkInvest" type="number" min="0"></div>
+      <div><label>ديون لي على آخرين — مرجوة السداد</label><input id="zkRecv" type="number" min="0"></div>
+      <div><label>ديون عليّ — حالةّ مستحقة الآن</label><input id="zkDebtDue" type="number" min="0"></div>
+    </div>
+    <p class="small">تنبيه الأسعار: الحاسبة <b>لا تجلب أي سعر بنفسها ولا تخترع سعرًا</b> — ضع سعر جرام الذهب (والفضة إن استخدمتها) كما هو اليوم عند الصاغة أو في سوقك، فعليه يتوقف حساب قيمة ما تملكه من المعدنين والنصاب.</p>
+    <p class="small">ملاحظة الأسهم: زكاة الأسهم تختلف بحسب القصد — فالمقتناة للتداول تُزكّى بقيمتها السوقية، والمقتناة للاستثمار الطويل فيها تفصيل عند أهل العلم (بحسب نشاط الشركة وأصولها). هذه الحاسبة تعامل ما تُدخله في بند «استثمارات وأسهم» كمال زكوي بالقيمة التي تُدخلها أنت.</p>
+    <label class="zk-check"><input type="checkbox" id="zkDeductDebt" checked> <span><b>خصم الديون الحالة</b> من المال الزكوي — خصم الديون الحالة قول الجمهور، وفي تفصيله خلاف معتبر (منه ما يتعلق بالأموال الظاهرة والباطنة). الخيار مفعّل افتراضيًا، ولك إيقافه اتباعًا لما تعتمده جهتك.</span></label>
+    <div><label>بأي معدن يُحتسب النصاب؟</label>
+      <select id="zkNisabBase">
+        <option value="gold">نصاب الذهب — 85 جرامًا × سعر الجرام</option>
+        <option value="silver">نصاب الفضة — 595 جرامًا × سعر الجرام</option>
+      </select></div>
+    <p class="small">في نصاب النقود المعاصرة: من جهات الإفتاء من يقدّم نصاب الذهب، ومنها من يقدّم الأنفع للفقراء (وهو غالبًا نصاب الفضة لأنه أقلّ قيمة) — اختر ما تتبعه جهتك الموثوقة؛ الحاسبة تعرض القولين ولا ترجّح فتوى.</p>
+    <div><label>حال على المال حولٌ قمري كامل؟</label>
+      <select id="zkHawl">
+        <option value="yes">نعم — حال عليه الحول</option>
+        <option value="no">لا — لم يتم الحول بعد</option>
+      </select></div>
+    <div class="fiq-formula"><b>الصيغ معلنة بشفافية:</b> قيمة الذهب = جراماته × سعر الجرام · قيمة الفضة = جراماتها × سعر الجرام · إجمالي المال الزكوي = النقد + الذهب + الفضة + عروض التجارة + الاستثمارات + الديون المرجوة · الصافي = الإجمالي − الديون الحالة (إن فعّلت الخصم) · النصاب = 85 × سعر جرام الذهب (أو 595 × سعر جرام الفضة بالخيار الآخر) · الزكاة = 2.5٪ (ربع العشر) × الصافي إن بلغ النصاب وحال عليه الحول.</div>
+    <div class="btnrow">
+      <button type="button" onclick="zkCalc()">احسب زكاة مالي</button>
+      <button type="button" class="secondary" onclick="zkReset()">إعادة تعيين الحاسبة</button>
+    </div>
+    <div id="zkOut" class="result"></div>
+    <p class="small">إفصاح إلزامي: هذه الحاسبة أداة مساعدة حسابية على ضوء القواعد المشهورة (نصاب الذهب 85 جرامًا والفضة 595 جرامًا، والمقدار ربع العشر 2.5٪، وشرط الحول القمري)، وفي تفاصيل كثيرة — كخصم الديون وزكاة الأسهم وعروض التجارة — خلاف فقهي معتبر بين أهل العلم. <b>ليست هذه الحاسبة فتوى</b>؛ وللحالات الخاصة راجِع أهل العلم أو جهة إفتاء موثوقة.</p>
+  </section>
+
+  <section id="sec-news">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span> أخبار السوق — عناوين مؤثرة في أسواقنا الأربعة</h2>
+    <p class="small">على غرار فكرة أخبار TradingView المرتبطة بالسوق: عناوين حقيقية من مصادر إخبارية عالمية عبر قاعدة <b>GDELT</b> المجانية. عند فتح هذا القسم نحاول <b>جلبًا حيًا</b>؛ فإن تعذّر (لا اتصال أو تقييد من المصدر) تُعرض <b>لقطة محفوظة موسومة بوقت جمعها — ليست بثًا حيًا</b>. لا يُخترع هنا أي عنوان: كل خبر بعنوانه ومصدره ورابطه الأصلي كما جاء من المصدر.</p>
+    <div class="news-tabs" role="tablist" aria-label="تبويبات الأسواق">
+      <button type="button" class="news-tab active" data-mkt="us" onclick="newsTab('us')">أمريكا</button>
+      <button type="button" class="news-tab" data-mkt="sa" onclick="newsTab('sa')">السعودية</button>
+      <button type="button" class="news-tab" data-mkt="eg" onclick="newsTab('eg')">مصر</button>
+      <button type="button" class="news-tab" data-mkt="crypto" onclick="newsTab('crypto')">الكريبتو</button>
+    </div>
+    <div class="news-status" id="newsStatus"></div>
+    <div id="newsList"></div>
+    <p class="small">وسم الأثر بجانب كل خبر «تصنيف آلي مبدئي» تمنحه خوارزمية كلمات مفتاحية بسيطة (كلمات صعود/هبوط في العنوان) — ليس تحليلًا بشريًا ولا توصية، وقد يخطئ في العناوين المركّبة. أخبار الكريبتو هنا للمتابعة فقط كما هو موضح في بطاقة سوق الكريبتو: مراقبة بلا تداول.</p>
+  </section>
 </main>
 
+<script src="news-data.js"></script>
 <script src="market-data.js"></script>
 <script src="chart-data.js"></script>
 <script src="logic.js"></script>
@@ -573,7 +795,7 @@ if ("serviceWorker" in navigator) {
   var btn=document.getElementById('moreBtn'), panel=document.getElementById('morePanel');
   if(!btn||!panel) return;
   var links=[].slice.call(document.querySelectorAll('a[data-nav]'));
-  var moreIds=['sec-chart','sec-purify','sec-demo','sec-refs'];
+  var moreIds=['sec-chart','sec-purify','sec-demo','sec-refs','sec-fiq','sec-zakat','sec-news'];
   function isOpen(){ return panel.classList.contains('open'); }
   function close(){ panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
   function toggle(e){ if(e&&e.stopPropagation) e.stopPropagation(); if(isOpen()) close(); else { panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); } }
@@ -594,11 +816,361 @@ if ("serviceWorker" in navigator) {
       for(var id in seen){ if(seen[id]>br){ br=seen[id]; best=id; } }
       if(best) setActive(best);
     }, { rootMargin:'-112px 0px -55% 0px', threshold:[0,0.25,0.5,1] });
-    ['sec-markets','sec-chart','sec-demo','sec-screen','sec-purify','sec-paper','sec-auto','sec-refs'].forEach(function(id){
+    ['sec-markets','sec-chart','sec-demo','sec-screen','sec-purify','sec-paper','sec-auto','sec-refs','sec-fiq','sec-zakat','sec-news'].forEach(function(id){
       var el=document.getElementById(id); if(el) io.observe(el);
     });
   }
 })();
+</script>
+
+<script>
+/* قسم الذكاء المالي — حاسبة مؤشرات + اختبار وعي. يعمل محليًا بالكامل على الجهاز،
+   لا يرسل أي رقم لأي مكان، ولا يمس أي منطق قائم (عرض وقياس ذاتي فقط). */
+var FIQ = { numbers: null, awareness: null };
+var FIQ_POINTS = [[0,1,2],[0,1,2],[0,1,2],[0,1,2],[0,1,2],[0,1,2],[0,1,2],[0,1,2]];
+function fiqNum(id) {
+  var el = document.getElementById(id);
+  var v = el ? parseFloat(el.value) : NaN;
+  if (isNaN(v) || !isFinite(v) || v < 0) return 0;
+  return v;
+}
+function fiqPct(x) { return (Math.round(x * 1000) / 10) + "%"; }
+function fiqFmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function fiqLevel(score) {
+  if (score >= 80) return "ذكاء مالي عالٍ";
+  if (score >= 60) return "متقدم";
+  if (score >= 40) return "نامٍ";
+  return "بداية الطريق";
+}
+function fiqShowCombined() {
+  if (FIQ.numbers === null || FIQ.awareness === null) return "";
+  var c = Math.round(0.7 * FIQ.numbers + 0.3 * FIQ.awareness);
+  return '<p style="margin-top:8px">المتوسط المرجّح المقترح (70% أرقام + 30% وعي): <b>' + c + ' / 100</b> — ' + fiqLevel(c) + '</p>';
+}
+function fiqCalc() {
+  var cur = document.getElementById("fiqCur").value;
+  var income = fiqNum("fiqIncome"), essential = fiqNum("fiqEssential"), luxury = fiqNum("fiqLuxury"),
+      saving = fiqNum("fiqSaving"), invest = fiqNum("fiqInvest"), debtTotal = fiqNum("fiqDebtTotal"),
+      debtMonthly = fiqNum("fiqDebtMonthly"), emergency = fiqNum("fiqEmergency");
+  var out = document.getElementById("fiqOut");
+  if (income <= 0) {
+    FIQ.numbers = null;
+    out.className = "result info"; out.style.display = "block";
+    out.innerHTML = "<b>أدخل دخلك الشهري أولًا</b> — كل المؤشرات نسبٌ من الدخل، وبدونه لا توجد درجة. بقية الأرقام اختيارية وتُحسب بصفر إن تُركت فارغة.";
+    return;
+  }
+  var rSave = saving / income, rInv = invest / income, rDebt = debtMonthly / income, rLux = luxury / income;
+  var months = essential > 0 ? emergency / essential : (emergency > 0 ? 24 : 0);
+  function clamp(x) { return Math.max(0, Math.min(100, x)); }
+  var sSave = clamp(rSave / 0.30 * 100);
+  var sInv = clamp(rInv / 0.20 * 100);
+  var sEmg = clamp(months / 6 * 100);
+  var sDebt = clamp(100 * (1 - rDebt / 0.40));
+  var sLux = clamp(100 * (0.30 - rLux) / 0.25);
+  var score = Math.round(0.25 * sSave + 0.20 * sInv + 0.20 * sEmg + 0.20 * sDebt + 0.15 * sLux);
+  FIQ.numbers = score;
+  function st(kind, v) {
+    if (kind === "save") return v >= 0.20 ? ["ممتاز", "good"] : (v >= 0.10 ? ["جيد", "mid"] : ["يحتاج تحسين", "low"]);
+    if (kind === "inv") return v >= 0.15 ? ["ممتاز", "good"] : (v >= 0.05 ? ["جيد", "mid"] : ["يحتاج تحسين", "low"]);
+    if (kind === "debt") return v <= 0 ? ["ممتاز — لا أقساط", "good"] : (v <= 0.20 ? ["جيد", "mid"] : ["يحتاج تحسين", "low"]);
+    if (kind === "emg") return v >= 6 ? ["ممتاز", "good"] : (v >= 3 ? ["جيد", "mid"] : ["يحتاج تحسين", "low"]);
+    return v <= 0.10 ? ["ممتاز", "good"] : (v <= 0.20 ? ["جيد", "mid"] : ["يحتاج تحسين", "low"]);
+  }
+  var inds = [
+    { n: "معدل الادخار", v: fiqPct(rSave) + " من الدخل", s: st("save", rSave) },
+    { n: "نسبة الاستثمار", v: fiqPct(rInv) + " من الدخل", s: st("inv", rInv) },
+    { n: "عبء الدين (الأقساط)", v: fiqPct(rDebt) + " من الدخل" + (debtTotal > 0 ? " — إجمالي القائم " + fiqFmt(debtTotal) + " " + cur : ""), s: st("debt", rDebt) },
+    { n: "صندوق الطوارئ", v: essential > 0 ? (Math.round(months * 10) / 10) + " شهر من الضروريات" : (emergency > 0 ? "لديك مدخرات طوارئ (أدخل ضرورياتك لحساب الأشهر بدقة)" : "لا مدخرات طوارئ بعد"), s: st("emg", months) },
+    { n: "نسبة الكماليات", v: fiqPct(rLux) + " من الدخل", s: st("lux", rLux) }
+  ];
+  var tips = [];
+  if (sSave < 100) { var g1 = Math.max(0, 0.20 * income - saving); tips.push({ gap: 0.25 * (100 - sSave), t: "ارفع ادخارك: حوّل مبلغًا ثابتًا يوم نزول الدخل قبل أي مصروف («ادفع لنفسك أولًا»). الوصول إلى 20% من الدخل يحتاج +" + fiqFmt(g1) + " " + cur + " شهريًا فوق ادخارك الحالي." }); }
+  if (sInv < 100) { var g2 = Math.max(0, 0.10 * income - invest); tips.push({ gap: 0.20 * (100 - sInv), t: "ابدأ/ارفع استثمارًا حلالًا منتظمًا (بعد فرزه شرعيًا والتحقق من ترخيصه) بدل ترك الفائض نقدًا يتآكل. هدف أولي 10% من الدخل = +" + fiqFmt(g2) + " " + cur + " شهريًا." }); }
+  if (sEmg < 100) { var g3 = Math.max(0, (6 - months) * essential); tips.push({ gap: 0.20 * (100 - sEmg), t: "ابنِ صندوق طوارئ حتى 6 أشهر من مصروفاتك الضرورية في حساب منفصل لا يُمسّ إلا لضرورة حقيقية" + (essential > 0 ? " — المتبقي للهدف نحو " + fiqFmt(g3) + " " + cur + "." : ".") }); }
+  if (sDebt < 100) tips.push({ gap: 0.20 * (100 - sDebt), t: "سرّع التخلص من الالتزامات القائمة بأقساط إضافية كلما استطعت، ولا تُقدم على أي اقتراض ربوي جديد — كل قسط يختفي يحرّر دخلك ويرفع درجتك." });
+  if (sLux < 100) tips.push({ gap: 0.15 * (100 - sLux), t: "راجع مصروفاتك الكمالية: إلغاء بند واحد متكرر كل شهر بداية كافية دون حرمان، وحوّل ما توفّره للادخار مباشرة." });
+  tips.sort(function (a, b) { return b.gap - a.gap; });
+  var html = '<div class="fiq-gauge"><div class="fiq-ring" style="background:conic-gradient(var(--emerald) ' + score + '%, var(--deep) ' + score + '%)"><div class="in"><span class="n">' + score + '</span><span class="t">من 100</span></div></div>' +
+    '<div><div class="fiq-lvl">درجة الأرقام: ' + fiqLevel(score) + '</div><div class="fiq-bar" style="width:200px;max-width:60vw"><div class="fill" style="width:' + score + '%"></div></div>' +
+    '<p class="small" style="margin-top:6px">المستويات: أقل من 40 بداية الطريق · 40–59 نامٍ · 60–79 متقدم · 80 فأكثر ذكاء مالي عالٍ</p></div></div>';
+  html += inds.map(function (x) { return '<div class="fiq-ind"><span>' + x.n + ' — <span class="val">' + x.v + '</span></span><span class="st ' + x.s[1] + '">' + x.s[0] + '</span></div>'; }).join("");
+  if (tips.length) html += '<p style="margin-top:10px"><b>توصيات عملية مرتبة بالأثر (أعلى فجوة أولًا):</b></p><ul class="fiq-tips">' + tips.slice(0, 4).map(function (x) { return "<li>" + x.t + "</li>"; }).join("") + "</ul>";
+  else html += '<p style="margin-top:10px"><b>وضعك ممتاز في كل المؤشرات</b> — حافظ على العادات، واجعل الزكاة والصدقة بندًا ثابتًا محسوبًا في خطتك فهما بركة المال ونماؤه.</p>';
+  html += fiqShowCombined();
+  out.className = "result info"; out.style.display = "block"; out.innerHTML = html;
+}
+function fiqReset() {
+  ["fiqIncome","fiqEssential","fiqLuxury","fiqSaving","fiqInvest","fiqDebtTotal","fiqDebtMonthly","fiqEmergency"].forEach(function (id) {
+    var el = document.getElementById(id); if (el) el.value = "";
+  });
+  FIQ.numbers = null;
+  var out = document.getElementById("fiqOut");
+  out.style.display = "none"; out.innerHTML = "";
+}
+function fiqQuizAnswer(i) {
+  var ids = ["a", "b", "c"];
+  for (var j = 0; j < 3; j++) {
+    var el = document.getElementById("fiqQ" + i + ids[j]);
+    if (el && el.checked) return j;
+  }
+  return -1;
+}
+function fiqQuiz() {
+  var total = 0, missing = [];
+  for (var i = 0; i < 8; i++) {
+    var a = fiqQuizAnswer(i);
+    if (a < 0) missing.push(i + 1); else total += FIQ_POINTS[i][a];
+  }
+  var out = document.getElementById("fiqQuizOut");
+  out.className = "result info"; out.style.display = "block";
+  if (missing.length) {
+    out.innerHTML = "<b>أكمل الاختبار:</b> لم تُجب عن الأسئلة أرقام: " + missing.join("، ") + " — أجب عن الثمانية كلها لتظهر درجتك.";
+    return;
+  }
+  var score = Math.round(total / 16 * 100);
+  FIQ.awareness = score;
+  out.innerHTML = '<div class="fiq-lvl">درجة الوعي: ' + score + ' / 100 — ' + fiqLevel(score) + '</div>' +
+    '<div class="fiq-bar"><div class="fill" style="width:' + score + '%"></div></div>' +
+    '<p class="small" style="margin-top:6px">درجة الوعي مستقلة عن درجة الأرقام: الوعي يقود العادات، والعادات تصنع الأرقام.</p>' + fiqShowCombined();
+}
+function fiqQuizReset() {
+  for (var i = 0; i < 8; i++) ["a", "b", "c"].forEach(function (s) {
+    var el = document.getElementById("fiqQ" + i + s); if (el) el.checked = false;
+  });
+  FIQ.awareness = null;
+  var out = document.getElementById("fiqQuizOut");
+  out.style.display = "none"; out.innerHTML = "";
+}
+</script>
+
+<script>
+/* حاسبة زكاة المال — حساب مساعد محلي بالكامل على الجهاز، على ضوء القواعد المشهورة
+   المعلنة داخل القسم. ليست فتوى، ولا تمس أي منطق قائم. */
+function zkNum(id) {
+  var el = document.getElementById(id);
+  var v = el ? parseFloat(el.value) : NaN;
+  if (isNaN(v) || !isFinite(v) || v < 0) return 0;
+  return v;
+}
+function zkFmt(n) {
+  var r = Math.round(n * 100) / 100;
+  var parts = String(r).split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return parts.join(".");
+}
+function zkCalc() {
+  var cur = document.getElementById("zkCur").value;
+  var cash = zkNum("zkCash"), goldG = zkNum("zkGoldG"), goldPrice = zkNum("zkGoldPrice"),
+      silverG = zkNum("zkSilverG"), silverPrice = zkNum("zkSilverPrice"),
+      trade = zkNum("zkTrade"), invest = zkNum("zkInvest"), recv = zkNum("zkRecv"),
+      debtDue = zkNum("zkDebtDue");
+  var deduct = document.getElementById("zkDeductDebt").checked;
+  var base = document.getElementById("zkNisabBase").value;
+  var hawl = document.getElementById("zkHawl").value;
+  var out = document.getElementById("zkOut");
+  out.className = "result info"; out.style.display = "block";
+  var goldVal = goldG * goldPrice, silverVal = silverG * silverPrice;
+  var warnings = [];
+  if (goldG > 0 && goldPrice <= 0) warnings.push("أدخلت وزن ذهب بلا سعر جرام — لم تُحتسب له قيمة. ضع سعر اليوم.");
+  if (silverG > 0 && silverPrice <= 0) warnings.push("أدخلت وزن فضة بلا سعر جرام — لم تُحتسب لها قيمة. ضع سعر اليوم.");
+  var nisabPrice = base === "gold" ? goldPrice : silverPrice;
+  var nisab = base === "gold" ? 85 * goldPrice : 595 * silverPrice;
+  if (nisabPrice <= 0) {
+    out.innerHTML = "<b>ينقص سعر الجرام لحساب النصاب:</b> النصاب المختار يعتمد على سعر جرام " + (base === "gold" ? "الذهب" : "الفضة") + " — أدخل سعر اليوم (من مصدر تثق به) ثم أعد الحساب." +
+      (warnings.length ? '<p style="margin-top:6px">تنبيهات: ' + warnings.join(" · ") + "</p>" : "");
+    return;
+  }
+  var total = cash + goldVal + silverVal + trade + invest + recv;
+  var deducted = deduct ? Math.min(debtDue, total) : 0;
+  var net = total - deducted;
+  var reached = net >= nisab;
+  var zakat = reached ? net * 0.025 : 0;
+  var rows = [
+    ["النقد (بنوك + كاش)", cash],
+    ["الذهب (" + goldG + " جم × " + zkFmt(goldPrice) + ")", goldVal],
+    ["الفضة (" + silverG + " جم × " + zkFmt(silverPrice) + ")", silverVal],
+    ["عروض التجارة (بسعر البيع)", trade],
+    ["استثمارات وأسهم (بالقيمة المدخلة)", invest],
+    ["ديون مرجوة السداد", recv],
+    ["إجمالي المال الزكوي قبل الخصم", total],
+    ["الديون الحالة المخصومة" + (deduct ? "" : " (الخصم موقوف باختيارك)"), deducted],
+    ["صافي المال الزكوي", net],
+    ["النصاب (" + (base === "gold" ? "85 جم ذهب" : "595 جم فضة") + ")", nisab]
+  ];
+  var html = rows.map(function (r) {
+    return '<div class="fiq-ind"><span>' + r[0] + '</span><span class="val">' + zkFmt(r[1]) + ' ' + cur + '</span></div>';
+  }).join("");
+  if (warnings.length) html += '<p style="margin-top:8px">تنبيهات: ' + warnings.join(" · ") + "</p>";
+  if (!reached) {
+    html += '<p style="margin-top:10px"><b>النتيجة: لم يبلغ مالك النصاب</b> — صافي مالك الزكوي (' + zkFmt(net) + ' ' + cur + ') أقل من النصاب (' + zkFmt(nisab) + ' ' + cur + '), فلا زكاة واجبة عليه بهذه الأرقام. والصدقة خير في كل حال.</p>';
+  } else if (hawl === "no") {
+    html += '<p style="margin-top:10px"><b>النتيجة: بلغ مالك النصاب، لكن لم يحل عليه الحول بعد</b> — فالمبلغ التالي <b>تقدير</b> لما سيستحق عند تمام الحول القمري إن بقي المال على حاله:</p>' +
+      '<div class="zk-big">' + zkFmt(zakat) + ' <small>' + cur + ' (تقدير — الزكاة = 2.5% × الصافي)</small></div>';
+  } else {
+    html += '<p style="margin-top:10px"><b>النتيجة: بلغ مالك النصاب وحال عليه الحول</b> — زكاتك المستحقة:</p>' +
+      '<div class="zk-big">' + zkFmt(zakat) + ' <small>' + cur + ' (ربع العشر — 2.5% × الصافي)</small></div>' +
+      '<p class="small" style="margin-top:8px">من آداب الإخراج: أخرجها بنيّة خالصة وطيب نفس، وعجّل بها عند وجوبها ولا تؤخّرها بلا عذر. واحرص على إيصالها لمستحقيها من الأصناف الثمانية، والأقربون المحتاجون أولى إن كانوا من أهلها.</p>';
+  }
+  out.innerHTML = html;
+}
+function zkReset() {
+  ["zkCash","zkGoldG","zkGoldPrice","zkSilverG","zkSilverPrice","zkTrade","zkInvest","zkRecv","zkDebtDue"].forEach(function (id) {
+    var el = document.getElementById(id); if (el) el.value = "";
+  });
+  var d = document.getElementById("zkDeductDebt"); if (d) d.checked = true;
+  var b = document.getElementById("zkNisabBase"); if (b) b.value = "gold";
+  var h = document.getElementById("zkHawl"); if (h) h.value = "yes";
+  var out = document.getElementById("zkOut");
+  out.style.display = "none"; out.innerHTML = "";
+}
+</script>
+
+<script>
+/* سوق الكريبتو (مراقبة فقط) + أخبار السوق — جلب حي من متصفح المستخدم مع رجوع صادق للقطة محفوظة.
+   لا تداول ولا حفظ أداء ولا توصيات؛ والفرز/المحفظة/التشغيل الآلي لا تعرف شيئًا عن هذا الكود. */
+var CRYPTO_SYMS = [["BTCUSDT", "بيتكوين BTC"], ["ETHUSDT", "إيثيريوم ETH"], ["BNBUSDT", "بينانس BNB"], ["SOLUSDT", "سولانا SOL"], ["XRPUSDT", "ريبل XRP"], ["ADAUSDT", "كاردانو ADA"], ["DOGEUSDT", "دوجكوين DOGE"], ["LINKUSDT", "تشين لينك LINK"]];
+function cryptoFmtPrice(p) {
+  var n = parseFloat(p); if (isNaN(n)) return "—";
+  var dec = n >= 1 ? 2 : 4;
+  return "$" + n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function cryptoVolFmt(v) {
+  var n = parseFloat(v); if (isNaN(n)) return "—";
+  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+  if (n >= 1e3) return "$" + (n / 1e3).toFixed(2) + "K";
+  return "$" + n.toFixed(2);
+}
+function cryptoRowHtml(r) {
+  var c = parseFloat(r.chg), cls = isNaN(c) ? "" : (c >= 0 ? "up" : "down");
+  var ct = isNaN(c) ? "—" : ((c >= 0 ? "+" : "") + (Math.round(c * 100) / 100) + "%");
+  return '<tr><td data-label="العملة"><b>' + r.name + '</b></td>' +
+    '<td data-label="السعر (USDT)"><span dir="ltr"><b>' + cryptoFmtPrice(r.price) + '</b></span></td>' +
+    '<td data-label="تغير 24 ساعة"><span class="' + cls + '">' + ct + '</span></td>' +
+    '<td data-label="أعلى / أدنى 24 ساعة"><span dir="ltr">' + cryptoFmtPrice(r.high) + ' / ' + cryptoFmtPrice(r.low) + '</span></td>' +
+    '<td data-label="حجم تداول 24 ساعة"><span dir="ltr">' + cryptoVolFmt(r.qv) + '</span></td></tr>';
+}
+function cryptoRender(rows, stamp) {
+  var box = document.getElementById("cryptoRows"), st = document.getElementById("cryptoStamp");
+  if (box) box.innerHTML = rows.length ? rows.map(cryptoRowHtml).join("") : '<tr><td>لا بيانات متاحة.</td></tr>';
+  if (st) st.textContent = stamp;
+}
+function cryptoSnapshot() {
+  var s = window.CRYPTO_SNAPSHOT;
+  if (!s) { cryptoRender([], "غير متاح — تعذّر الجلب ولا توجد لقطة محفوظة"); return; }
+  cryptoRender(s.rows, "لقطة بناء محفوظة — " + s.at + " (تعذّر الجلب الحي الآن)");
+}
+function cryptoFetchSym(sym) {
+  function ok(r) { if (!r.ok) throw new Error("http"); return r.json(); }
+  return fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=" + sym).then(ok)
+    .catch(function () { return fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=" + sym).then(ok); });
+}
+function loadCrypto() {
+  if (typeof fetch !== "function") { cryptoSnapshot(); return; }
+  var st = document.getElementById("cryptoStamp");
+  if (st) st.textContent = "جارٍ التحديث…";
+  Promise.all(CRYPTO_SYMS.map(function (s) { return cryptoFetchSym(s[0]).catch(function () { return null; }); }))
+    .then(function (res) {
+      if (res.some(function (x) { return !x; })) { cryptoSnapshot(); return; }
+      var rows = res.map(function (r, i) {
+        return { name: CRYPTO_SYMS[i][1], price: r.lastPrice, chg: r.priceChangePercent, high: r.highPrice, low: r.lowPrice, qv: r.quoteVolume };
+      });
+      rows.sort(function (a, b) { return parseFloat(b.qv) - parseFloat(a.qv); });
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"), ss = String(now.getSeconds()).padStart(2, "0");
+      cryptoRender(rows, "حي من Binance Public API — آخر جلب: " + hh + ":" + mm + ":" + ss);
+    })
+    .catch(cryptoSnapshot);
+}
+loadCrypto();
+
+/* ---------- أخبار السوق (GDELT) ---------- */
+var NEWS_QUERIES = {
+  us: '("S&P 500" OR "Wall Street" OR Nasdaq OR "stock market")',
+  sa: '(TASI OR "Saudi Tadawul" OR "Saudi stock market")',
+  eg: '(EGX30 OR "Egyptian Exchange" OR "Egypt stock market")',
+  crypto: '(Bitcoin OR Ethereum OR "crypto market" OR Solana)'
+};
+var NEWS_FILTER = {
+  us: ["stock", "s&p", "nasdaq", "wall street", "dow jones", "fed ", "shares", "equities", "investors"],
+  sa: ["tasi", "saudi", "tadawul", "aramco", "السعودية", "السوق السعودي", "تداول"],
+  eg: ["egx", "egypt", "البورصة", "القاهرة"],
+  crypto: ["bitcoin", "ethereum", "crypto", "solana", "btc", "eth ", "blockchain"]
+};
+var NEWS_POS = ["surge", "rally", "gain", "gains", "rise", "rises", "rose", "jump", "climb", "record", "growth", "profit", "profits", "beat", "upgrade", "bullish", "soar", "advance", "rebound", "optimism", "highs", "higher", "ارتفاع", "صعود", "مكاسب", "نمو", "أرباح", "انتعاش", "قفز", "قياسي"];
+var NEWS_NEG = ["fall", "falls", "fell", "drop", "plunge", "decline", "loss", "losses", "slump", "crash", "downgrade", "bearish", "fears", "fear", "tumble", "sink", "selloff", "sell-off", "warning", "recession", "lows", "تراجع", "هبوط", "خسائر", "انخفاض", "مخاوف", "انهيار"];
+var NEWS_STATE = { mkt: "us", live: {} };
+function newsSentiment(title) {
+  var t = " " + String(title).toLowerCase() + " ";
+  var p = 0, n = 0;
+  NEWS_POS.forEach(function (k) { if (t.indexOf(k) >= 0) p++; });
+  NEWS_NEG.forEach(function (k) { if (t.indexOf(k) >= 0) n++; });
+  if (p > n) return ["إيجابي", "pos"];
+  if (n > p) return ["سلبي", "neg"];
+  return ["محايد", "neu"];
+}
+function newsNormDate(d) {
+  var m = String(d || "").match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+  if (m) return m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":" + m[6] + "Z";
+  return d;
+}
+function newsWhen(d) {
+  var t = Date.parse(newsNormDate(d));
+  if (isNaN(t)) return String(d || "");
+  var mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (mins < 60) return "قبل " + mins + " دقيقة";
+  if (mins < 1440) return "قبل " + Math.round(mins / 60) + " ساعة";
+  return "قبل " + Math.round(mins / 1440) + " يوم — " + new Date(t).toISOString().slice(0, 10);
+}
+function newsItems(mkt) {
+  if (NEWS_STATE.live[mkt] && NEWS_STATE.live[mkt].length) return { items: NEWS_STATE.live[mkt], live: true };
+  var snap = (window.NEWS_SNAPSHOT && window.NEWS_SNAPSHOT.markets[mkt]) || [];
+  return { items: snap, live: false };
+}
+function renderNews() {
+  var mkt = NEWS_STATE.mkt;
+  var got = newsItems(mkt);
+  var status = document.getElementById("newsStatus"), list = document.getElementById("newsList");
+  if (!list) return;
+  if (status) status.textContent = got.live
+    ? "جلب حي من GDELT — عُرض الآن من المصدر مباشرة."
+    : "لقطة محفوظة — جُمعت بتاريخ " + (window.NEWS_SNAPSHOT ? window.NEWS_SNAPSHOT.builtAt : "—") + " · ليست بثًا حيًا (يُحاول جلب حي عند فتح القسم).";
+  if (!got.items.length) {
+    list.innerHTML = '<div class="news-item">لا أخبار متاحة لهذا السوق في اللقطة الحالية — لم نملأ الفراغ بأي عنوان غير موثق. جرّب لاحقًا فقد ينجح الجلب الحي.</div>';
+    return;
+  }
+  list.innerHTML = got.items.map(function (a) {
+    var s = newsSentiment(a.t);
+    return '<div class="news-item"><a href="' + a.u + '" target="_blank" rel="noopener">' + a.t + '</a>' +
+      '<div class="news-meta"><span>' + a.s + '</span><span>·</span><span>' + newsWhen(a.d) + '</span>' +
+      '<span class="news-tag ' + s[1] + '">' + s[0] + ' — تصنيف آلي مبدئي</span></div></div>';
+  }).join("");
+}
+function newsTab(m) {
+  NEWS_STATE.mkt = m;
+  var tabs = document.querySelectorAll(".news-tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i].getAttribute("data-mkt") === m);
+  renderNews();
+  newsLive(m);
+}
+function newsLive(m) {
+  if (NEWS_STATE.live[m] || typeof fetch !== "function") return;
+  var url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" + encodeURIComponent(NEWS_QUERIES[m]) +
+    "&mode=artlist&format=json&maxrecords=10&sort=datedesc&timespan=3d";
+  fetch(url).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+    .then(function (j) {
+      var arts = (j && j.articles) || [];
+      var filt = NEWS_FILTER[m];
+      var items = arts.filter(function (a) {
+        var t = String(a.title || "").toLowerCase();
+        return filt.some(function (k) { return t.indexOf(k) >= 0; });
+      }).slice(0, 8).map(function (a) { return { t: a.title, s: a.domain, u: a.url, d: a.seendate }; });
+      if (items.length) { NEWS_STATE.live[m] = items; if (NEWS_STATE.mkt === m) renderNews(); }
+    })
+    .catch(function () { /* يبقى العرض على اللقطة المحفوظة كما هو موسوم */ });
+}
+renderNews();
+newsLive("us");
 </script>
 </body>
 </html>
