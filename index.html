@@ -22,7 +22,7 @@ html[data-theme="light"]{--bg:#f4f8f3;--bg2:#e9f2ea;--panel:#ffffff;--panel2:#ee
 .theme-toggle:hover{transform:none}.theme-toggle svg{width:16px;height:16px;flex:0 0 auto}
 @media(max-width:480px){.theme-toggle .tt-text{display:none}.theme-toggle{padding:6px 8px}}
 html[data-theme="light"] .hero svg.sky{opacity:.16}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 480px at 85% -5%,rgba(16,185,129,.20),transparent 60%),radial-gradient(700px 420px at 8% 0%,rgba(232,179,60,.10),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);font-size:15px;line-height:1.65;min-height:100vh}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{overflow-x:clip;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 480px at 85% -5%,rgba(16,185,129,.20),transparent 60%),radial-gradient(700px 420px at 8% 0%,rgba(232,179,60,.10),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);font-size:15px;line-height:1.65;min-height:100vh}
 header{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--emerald),#06402c);display:flex;align-items:center;justify-content:center;font-weight:800;color:#eafff6;font-size:17px;box-shadow:0 6px 18px rgba(16,185,129,.4);border:1px solid rgba(232,179,60,.55)}
 header h1{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -38,12 +38,25 @@ header .badge{margin-inline-start:auto;background:rgba(232,179,60,.13);color:var
 .tape-meta{padding:5px 14px;font-size:11.5px;color:var(--muted);background:var(--ticker-bg);border-bottom:1px solid var(--line);text-align:center}
 .risk{background:linear-gradient(90deg,rgba(244,83,74,.18),rgba(244,83,74,.05));color:var(--risk-text);border-bottom:1px solid rgba(244,83,74,.45);padding:8px 14px;font-size:12.5px;font-weight:700;text-align:center}
 .notice{max-width:1080px;margin:10px auto 0;padding:9px 13px;font-size:12.5px;color:var(--notice-text);background:rgba(232,179,60,.07);border:1px solid rgba(232,179,60,.28);border-radius:12px}
-.tabs{position:sticky;top:56px;z-index:25;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--tabs-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:0 0 auto;color:var(--muted2);text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--tab-bg)}
+/* شريط تنقّل مدمج (قانون «التطبيق مش صفحة هبوط»): 4 وجهات أساسية + لوحة «المزيد» — بلا أي لفّ أفقي */
+.tabs{position:sticky;top:56px;z-index:25;display:flex;gap:6px;padding:6px 12px;background:var(--tabs-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs a{flex:1 1 0;min-width:0;text-align:center;color:var(--muted2);text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 4px;border:1px solid var(--line);border-radius:999px;background:var(--tab-bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs a:hover,.tabs a:focus{color:#04241a;background:linear-gradient(135deg,var(--emerald2),var(--emerald));border-color:transparent}
+.tabs a.active{color:#04241a;background:linear-gradient(135deg,var(--emerald2),var(--emerald));border-color:transparent}
+.more-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;color:var(--gold2);font-size:12.5px;font-weight:800;padding:7px 12px;border:1px solid rgba(232,179,60,.5);border-radius:999px;background:var(--tab-bg);cursor:pointer;width:auto;margin:0;box-shadow:none}
+.more-btn:hover{transform:none}
+.more-btn svg{width:15px;height:15px;flex:0 0 auto}
+.more-btn.has-active{color:#04241a;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent}
+.more-panel{position:fixed;top:106px;inset-inline:12px;z-index:26;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none}
+.more-panel.open{display:block;animation:rise .25s ease both}
+.more-panel a{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:14px;font-weight:700;padding:11px 12px;border-radius:10px}
+.more-panel a:hover,.more-panel a:focus{background:var(--panel2)}
+.more-panel a.active{background:var(--panel2);color:var(--emerald2)}
+.more-panel a .ic{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(232,179,60,.18));color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;border:1px solid rgba(232,179,60,.35);flex:0 0 auto}
+.more-panel .mp-head{font-size:11.5px;color:var(--muted);padding:4px 12px 6px;font-weight:700}
+@media(max-width:400px){.tabs a{font-size:11.5px;padding:7px 2px}.more-btn{font-size:11.5px;padding:7px 9px}}
 main{max-width:1080px;margin:0 auto;padding:14px 12px 30px;display:grid;gap:14px}
-section{background:linear-gradient(180deg,var(--sec-a),var(--sec-b));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);animation:rise .5s ease both;scroll-margin-top:118px}
+section{background:linear-gradient(180deg,var(--sec-a),var(--sec-b));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);animation:rise .5s ease both;scroll-margin-top:112px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 section h2{font-size:16.5px;margin-bottom:6px;display:flex;align-items:center;gap:9px}
 section h2 .ic{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(232,179,60,.18));color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid rgba(232,179,60,.35);flex:0 0 auto}
@@ -63,8 +76,18 @@ button.auto{background:linear-gradient(135deg,#7c5cd6,#3f7de0);box-shadow:0 8px 
 .meter .track{height:8px;border-radius:99px;background:var(--deep);border:1px solid var(--line);overflow:hidden;position:relative}
 .meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--emerald2));transition:width .6s ease}.meter.over .fill{background:linear-gradient(90deg,var(--red),var(--red2))}
 .meter .limit{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.kpi{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.kpi .v{font-size:17px;font-weight:800}.kpi .k{font-size:11px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.kpi{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;min-width:0}.kpi .v{font-size:17px;font-weight:800}.kpi .k{font-size:11px;color:var(--muted)}
+@media(max-width:480px){.kpi{padding:8px 4px}.kpi .v{font-size:14.5px}}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border:1px solid var(--line);padding:6px;text-align:center}th{background:var(--deep);color:var(--muted);font-weight:700}
+/* الجداول على الجوال: بطاقات مكدّسة بعناوين — لا لفّ أفقي أبدًا */
+@media(max-width:640px){
+table.stack{border-collapse:separate;border-spacing:0}
+table.stack tr.hrow{display:none}
+table.stack tr{display:block;border:1px solid var(--line);border-radius:11px;background:var(--deep);padding:2px 10px;margin-top:8px}
+table.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;border-bottom:1px dashed var(--line);padding:6px 0;text-align:end}
+table.stack td:last-child{border-bottom:0}
+table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:12px;text-align:start;flex:0 0 auto}
+}
 .demo-tag{color:var(--demo-text);font-weight:700;font-size:12px}.small{font-size:12.5px;color:var(--muted)}
 .halt{background:rgba(244,83,74,.13);border:1px solid rgba(244,83,74,.6);padding:9px;border-radius:10px;margin-top:10px;display:none;font-size:13px}
 #spark{width:100%;height:64px;display:block;margin-top:10px;background:var(--deep);border:1px solid var(--line);border-radius:11px}
@@ -120,7 +143,14 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 
 <div class="risk">⚠️ لا توجد صفقات مضمونة الربح — التداول قد يخسّر رأس المال — هذه الأداة تعليمية/فرز ومحاكاة، ولا تقدم توصيات استثمارية.</div>
 <div class="notice">الفرز هنا تطبيق آلي لقواعد <b>المعيار الشرعي رقم 21 لأيوفي (AAOIFI)</b> كما هي موثقة — وهذا <b>ليس فتوى</b> صادرة لنا ولا اعتمادًا شرعيًا نهائيًا للمنتج. الاعتماد الشرعي النهائي بمشرف شرعي حقيقي شرط قبل أي إطلاق تجاري. البيانات والأسعار تُدخل يدويًا — لا توجد بيانات حية في هذه النسخة.</div>
-<nav class="tabs" aria-label="أقسام المنصة"><a href="#sec-markets">الأسواق</a><a href="#sec-chart">الرسم البياني</a><a href="#sec-demo">Demo</a><a href="#sec-screen">الفرز الشرعي</a><a href="#sec-purify">التطهير</a><a href="#sec-paper">التداول الورقي</a><a href="#sec-auto">التشغيل الآلي</a><a href="#sec-refs">القوائم المرجعية</a></nav>
+<nav class="tabs" aria-label="أقسام المنصة"><a data-nav data-sec="sec-markets" href="#sec-markets">الأسواق</a><a data-nav data-sec="sec-screen" href="#sec-screen" aria-label="الفرز الشرعي" title="الفرز الشرعي">الفرز</a><a data-nav data-sec="sec-paper" href="#sec-paper" aria-label="التداول الورقي — المحفظة" title="التداول الورقي — المحفظة">المحفظة</a><a data-nav data-sec="sec-auto" href="#sec-auto" aria-label="التشغيل الآلي" title="التشغيل الآلي">التشغيل</a><button type="button" class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="morePanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>المزيد</button></nav>
+<div class="more-panel" id="morePanel" role="menu" aria-label="أقسام إضافية">
+  <div class="mp-head">أقسام إضافية — كل أقسام التطبيق موجودة وقابلة للوصول</div>
+  <a data-nav data-sec="sec-chart" href="#sec-chart" role="menuitem"><span class="ic">▦</span> الرسم البياني</a>
+  <a data-nav data-sec="sec-purify" href="#sec-purify" role="menuitem"><span class="ic">✦</span> حاسبة التطهير</a>
+  <a data-nav data-sec="sec-demo" href="#sec-demo" role="menuitem"><span class="ic">◆</span> وضع Demo التجريبي</a>
+  <a data-nav data-sec="sec-refs" href="#sec-refs" role="menuitem"><span class="ic">☰</span> القوائم المرجعية</a>
+</div>
 
 <main>
   <section class="hero" id="sec-markets">
@@ -312,8 +342,8 @@ function renderPf(msg) {
     var breaches = pf.stopLossBreaches();
     if (breaches.length) html += "<br>⚠️ تجاوز وقف الخسارة: " + breaches.map(function (b) { return b.symbol + " (-" + b.dropPct + "%)"; }).join("، ");
     var rows = "";
-    for (var s in pf.holdings) { var h = pf.holdings[s]; rows += "<tr><td>" + s + "</td><td>" + h.qty + "</td><td>" + h.avgCost.toFixed(2) + "</td><td>" + h.lastPrice.toFixed(2) + "</td><td>" + (h.qty * h.lastPrice).toFixed(2) + "</td></tr>"; }
-    document.getElementById("ppTable").innerHTML = rows ? '<table><tr><th>الرمز</th><th>الكمية</th><th>متوسط التكلفة</th><th>آخر سعر</th><th>القيمة</th></tr>' + rows + "</table>" : "";
+    for (var s in pf.holdings) { var h = pf.holdings[s]; rows += '<tr><td data-label="الرمز">' + s + '</td><td data-label="الكمية">' + h.qty + '</td><td data-label="متوسط التكلفة">' + h.avgCost.toFixed(2) + '</td><td data-label="آخر سعر">' + h.lastPrice.toFixed(2) + '</td><td data-label="القيمة">' + (h.qty * h.lastPrice).toFixed(2) + "</td></tr>"; }
+    document.getElementById("ppTable").innerHTML = rows ? '<table class="stack"><tr class="hrow"><th>الرمز</th><th>الكمية</th><th>متوسط التكلفة</th><th>آخر سعر</th><th>القيمة</th></tr>' + rows + "</table>" : "";
     drawSpark();
   }
   show("ppOut", "info", html);
@@ -333,12 +363,12 @@ function runAutoUI() {
     '<div class="kpi"><div class="v ' + (r.realizedPnl >= 0 ? "up" : "down") + '">' + r.realizedPnl.toFixed(2) + '</div><div class="k">ربح/خسارة محققة (' + r.totalReturnPct + '%)</div></div>' +
     '<div class="kpi"><div class="v">' + r.closedTrades + ' / ' + r.wins + '</div><div class="k">صفقات مغلقة / رابحة</div></div></div>';
   html += '<br><b>المستبعدون شرعيًا آليًا:</b> ' + (r.excluded.length ? r.excluded.map(function (e) { return e.symbol + ' (' + e.verdict + ')'; }).join('، ') : 'لا أحد');
-  html += '<br><b>الاستراتيجيات المختارة ولماذا:</b><table><tr><th>المرشح</th><th>الاستراتيجية المختارة</th><th>درجة مدير المخاطر</th></tr>' +
-    r.selections.map(function (s) { return '<tr><td>' + s.symbol + '</td><td>' + s.strategyName + '</td><td>' + s.score + '</td></tr>'; }).join('') + '</table>';
-  html += '<b>تقييم كل الاستراتيجيات (خاسرها ظاهر كما هو):</b><table><tr><th>المرشح</th><th>الاستراتيجية</th><th>عائد %</th><th>أقصى تراجع %</th><th>صفقات</th><th>فوز %</th><th>الحكم</th></tr>' +
-    r.evaluations.map(function (e) { return '<tr><td>' + e.symbol + '</td><td>' + e.strategyName + '</td><td class="' + (e.totalReturnPct >= 0 ? "up" : "down") + '">' + e.totalReturnPct + '</td><td>' + e.maxDrawdownPct + '</td><td>' + e.tradesCount + '</td><td>' + e.winRatePct + '</td><td>' + (e.eligible ? 'مؤهلة — درجة ' + e.score : 'فيتو: ' + e.veto) + '</td></tr>'; }).join('') + '</table>';
-  html += '<b>الصفقات المنفذة آليًا:</b><table><tr><th>اليوم</th><th>النوع</th><th>الرمز</th><th>الكمية</th><th>السعر</th><th>النتيجة</th><th>السبب</th></tr>' +
-    r.trades.map(function (t) { return '<tr><td>' + (t.day + 1) + '</td><td>' + (t.side === "buy" ? "شراء" : "بيع") + '</td><td>' + t.symbol + '</td><td>' + t.qty + '</td><td>' + t.price + '</td><td>' + (typeof t.pnl === "number" ? '<span class="' + (t.pnl >= 0 ? "up" : "down") + '">' + t.pnl + '</span>' : '—') + '</td><td>' + t.reason + '</td></tr>'; }).join('') + '</table>';
+  html += '<br><b>الاستراتيجيات المختارة ولماذا:</b><table class="stack"><tr class="hrow"><th>المرشح</th><th>الاستراتيجية المختارة</th><th>درجة مدير المخاطر</th></tr>' +
+    r.selections.map(function (s) { return '<tr><td data-label="المرشح">' + s.symbol + '</td><td data-label="الاستراتيجية المختارة">' + s.strategyName + '</td><td data-label="درجة مدير المخاطر">' + s.score + '</td></tr>'; }).join('') + '</table>';
+  html += '<b>تقييم كل الاستراتيجيات (خاسرها ظاهر كما هو):</b><table class="stack"><tr class="hrow"><th>المرشح</th><th>الاستراتيجية</th><th>عائد %</th><th>أقصى تراجع %</th><th>صفقات</th><th>فوز %</th><th>الحكم</th></tr>' +
+    r.evaluations.map(function (e) { return '<tr><td data-label="المرشح">' + e.symbol + '</td><td data-label="الاستراتيجية">' + e.strategyName + '</td><td data-label="عائد %" class="' + (e.totalReturnPct >= 0 ? "up" : "down") + '">' + e.totalReturnPct + '</td><td data-label="أقصى تراجع %">' + e.maxDrawdownPct + '</td><td data-label="صفقات">' + e.tradesCount + '</td><td data-label="فوز %">' + e.winRatePct + '</td><td data-label="الحكم">' + (e.eligible ? 'مؤهلة — درجة ' + e.score : 'فيتو: ' + e.veto) + '</td></tr>'; }).join('') + '</table>';
+  html += '<b>الصفقات المنفذة آليًا:</b><table class="stack"><tr class="hrow"><th>اليوم</th><th>النوع</th><th>الرمز</th><th>الكمية</th><th>السعر</th><th>النتيجة</th><th>السبب</th></tr>' +
+    r.trades.map(function (t) { return '<tr><td data-label="اليوم">' + (t.day + 1) + '</td><td data-label="النوع">' + (t.side === "buy" ? "شراء" : "بيع") + '</td><td data-label="الرمز">' + t.symbol + '</td><td data-label="الكمية">' + t.qty + '</td><td data-label="السعر">' + t.price + '</td><td data-label="النتيجة">' + (typeof t.pnl === "number" ? '<span class="' + (t.pnl >= 0 ? "up" : "down") + '">' + t.pnl + '</span>' : '—') + '</td><td data-label="السبب">' + t.reason + '</td></tr>'; }).join('') + '</table>';
   html += '<p class="small">نتيجة محاكاة على بيانات اصطناعية — ليست وعدًا ولا توقعًا لأي أداء حقيقي، ولا توجد صفقات مضمونة الربح.</p>';
   show("autoOut", "info", html);
   var lg = document.getElementById("autoLog");
@@ -532,6 +562,42 @@ if ("serviceWorker" in navigator) {
   }
   if(btn){ btn.addEventListener('click', function(){ apply(current()==='light' ? 'dark' : 'light'); }); }
   paint();
+})();
+</script>
+
+<script>
+/* تنقّل مدمج — 4 وجهات أساسية + لوحة «المزيد» (عرض فقط، لا يمس أي منطق):
+   اللوحة تُفتح بزر «المزيد» وتُغلق عند اختيار قسم أو النقر خارجها أو زر Esc،
+   وتمييز القسم الحالي يتم بمراقبة التمرير (Scrollspy) عند توفرها. */
+(function(){
+  var btn=document.getElementById('moreBtn'), panel=document.getElementById('morePanel');
+  if(!btn||!panel) return;
+  var links=[].slice.call(document.querySelectorAll('a[data-nav]'));
+  var moreIds=['sec-chart','sec-purify','sec-demo','sec-refs'];
+  function isOpen(){ return panel.classList.contains('open'); }
+  function close(){ panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  function toggle(e){ if(e&&e.stopPropagation) e.stopPropagation(); if(isOpen()) close(); else { panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); } }
+  btn.addEventListener('click', toggle);
+  links.forEach(function(a){ a.addEventListener('click', function(){ setActive(a.getAttribute('data-sec')); close(); }); });
+  document.addEventListener('click', function(e){ if(isOpen() && e.target!==btn && !panel.contains(e.target)) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+  function setActive(id){
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-sec')===id); });
+    btn.classList.toggle('has-active', moreIds.indexOf(id)>=0);
+  }
+  setActive('sec-markets');
+  if('IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ seen[en.target.id]=en.intersectionRatio; });
+      var best=null, br=0;
+      for(var id in seen){ if(seen[id]>br){ br=seen[id]; best=id; } }
+      if(best) setActive(best);
+    }, { rootMargin:'-112px 0px -55% 0px', threshold:[0,0.25,0.5,1] });
+    ['sec-markets','sec-chart','sec-demo','sec-screen','sec-purify','sec-paper','sec-auto','sec-refs'].forEach(function(id){
+      var el=document.getElementById(id); if(el) io.observe(el);
+    });
+  }
 })();
 </script>
 </body>
