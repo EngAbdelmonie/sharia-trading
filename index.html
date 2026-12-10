@@ -195,6 +195,25 @@ table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:7
 .news-tag.pos{color:var(--emerald2);border-color:rgba(16,185,129,.55)}
 .news-tag.neg{color:var(--red2);border-color:rgba(244,83,74,.55)}
 .news-tag.neu{color:var(--muted2)}
+
+/* v8 — لوحة قرار + بطاقة حكم موحدة (دراسة مرجعية عالمية 2026-12-10): أنماط عامة لا نسخ تصاميم */
+body{font-variant-numeric:tabular-nums}
+.decision-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(max-width:720px){.decision-board{grid-template-columns:1fr 1fr}}
+.decision-tile{display:block;text-decoration:none;color:var(--text);background:linear-gradient(160deg,var(--panel2),var(--deep));border:1px solid var(--line2);border-radius:14px;padding:12px;min-height:86px;transition:transform .15s,border-color .15s}
+.decision-tile:hover,.decision-tile:focus-visible{transform:translateY(-2px);border-color:var(--gold)}
+.decision-tile .dt-ic{display:inline-flex;width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(16,185,129,.3),rgba(232,179,60,.2));color:var(--gold2);border:1px solid rgba(232,179,60,.4);margin-bottom:7px}
+.decision-tile b{display:block;font-size:14.5px;line-height:1.45}
+.decision-tile span{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.trust-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.trust-strip .chip{border-color:rgba(232,179,60,.45);color:var(--muted2);font-weight:700}
+.result{font-size:15px;padding:14px;border-radius:14px}
+.result .meter .track{height:10px}
+.result .meter .row{font-size:13px}
+.kpi .v,.mkt .idx{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.hero .big{font-size:19px}section{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ticker{animation:none!important}}
 </style>
 </head>
 <body>
@@ -240,6 +259,13 @@ table.stack td::before{content:attr(data-label);color:var(--muted);font-weight:7
     <h2><span class="ic">◈</span> أسواقنا الثلاثة — بلقطة حقيقية واحدة موثقة</h2>
     <p class="big">منصة عالمية <span class="em">بهوية شرعية</span>: فرزٌ برقم برقم، وتداولٌ ورقي <span class="gold">بلا مال حقيقي</span>.</p>
     <p class="small">كل رقم تحت مأخوذ كما هو من ملف اللقطة المحفوظ عندنا (انظر ختم الوقت تحت كل بطاقة). لا توجد هنا أسعار حية لحظية، ولا وعود بأي ربح.</p>
+    <div class="decision-board" aria-label="لوحة القرار — ابدأ من هنا">
+      <a class="decision-tile" href="#sec-screen"><span class="dt-ic">✓</span><b>افحص سهمًا</b><span>حكم AAOIFI برقم برقم وسبب ظاهر</span></a>
+      <a class="decision-tile" href="#sec-paper"><span class="dt-ic">▲</span><b>محفظتي الورقية</b><span>تدريب بلا مال حقيقي وقواعد مخاطر</span></a>
+      <a class="decision-tile" href="#sec-purify"><span class="dt-ic">✦</span><b>طهّر وزكِّ</b><span>حاسبتا تطهير وزكاة مال مساعدتان</span></a>
+      <a class="decision-tile" href="#sec-news"><span class="dt-ic">◈</span><b>أخبار مؤثرة</b><span>عناوين أسواقنا بمصدرها وتاريخها</span></a>
+    </div>
+    <div class="trust-strip" aria-label="ضوابط الثقة"><span class="chip">AAOIFI 21 — رقمًا برقم</span><span class="chip">مصدر وتاريخ لكل رقم</span><span class="chip">الفرز الآلي ليس فتوى</span><span class="chip">ورقي — بلا مال حقيقي ولا وعد ربح</span></div>
     <div class="mktgrid" id="mktGrid"></div>
     <div class="mktgrid" style="grid-template-columns:1fr">
       <div class="mkt crypto">
