@@ -3,10 +3,11 @@
  * كاش مرقّم النسخة — عند تغيّر النسخة تُحذف الكاشات القديمة كاملة.
  */
 "use strict";
-var CACHE_NAME = "sharia-trading-v8";
+var CACHE_NAME = "sharia-trading-v9";
 var PRECACHE = [
   "./",
   "./index.html",
+  "./landing.html",
   "./logic.js",
   "./auto-engine.js",
   "./funds.js",

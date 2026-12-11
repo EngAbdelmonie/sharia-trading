@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" id="metaThemeColor" content="#05100c">
-<script>/* تطبيق الثيم المحفوظ قبل الرسم — الافتراضي ليلي */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#f4f8f3');}}catch(e){}})();</script>
+<meta name="theme-color" id="metaThemeColor" content="#f6f8f6">
+<script>/* تطبيق الثيم المحفوظ قبل الرسم — الافتراضي «فاتح نظيف» (اعتماد المالك 2026-12-11) والليلي الذهبي اختياري */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -214,6 +214,53 @@ body{font-variant-numeric:tabular-nums}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:640px){.hero .big{font-size:19px}section{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ticker{animation:none!important}}
+
+/* ===== v9 — الوجه التجاري (اعتماد المالك 2026-12-11) =====
+   الأساسي: «فاتح نظيف» نمط Zoya (أبيض واسع + زمردي هادئ + بطاقات مستديرة بظلال خفيفة).
+   الليلي: «ليلي ذهبي» نمط Binance (فحمي داكن + ذهبي لون فعل واحد + أرقام كبيرة).
+   أنماط عامة لا نسخ تصاميم محمية. البنية والمنطق والبيانات كما هي — تكسية بصرية فقط. */
+:root{--bg:#f6f8f6;--bg2:#eef3ee;--panel:#ffffff;--panel2:#f2f7f2;--line:#dde8dd;--line2:#b9d2bd;--text:#14231a;--muted:#5c6f61;--muted2:#3d5244;--emerald:#0a7a52;--emerald2:#067a52;--gold:#b07d10;--gold2:#8a6208;--red:#d92d20;--red2:#c81e1e;--violet:#7c5cd6;--blue:#0284c7;--radius:18px;--shadow:0 10px 28px rgba(20,60,40,.08);--deep:#f4f8f4;--header-bg:rgba(255,255,255,.94);--ticker-bg:#ffffff;--tabs-bg:rgba(255,255,255,.96);--tab-bg:#ffffff;--sec-btn-bg:#eef4ee;--sec-a:#ffffff;--sec-b:#fbfdfb;--chip-bg:#e7f3ea;--tick-strong:#14231a;--risk-text:#a8231c;--notice-text:#6b5310;--demo-text:#6d43a8;--stamp-text:#5b3a9e;--stamp-bg:rgba(124,92,214,.12);--stamp-line:rgba(124,92,214,.4);--chart-bg:#ffffff;--grid-line:rgba(18,60,38,.14);--axis-text:#5c6f61;--candle-up:#067a52;--candle-down:#d92d20;--up-line:#067a52;--down-line:#d92d20;--lock-bg:radial-gradient(700px 420px at 80% 0%,rgba(10,122,82,.16),transparent 60%),linear-gradient(160deg,#e3f1e6,#f6f8f6 72%);--lock-text:#14231a;--lock-box-bg:rgba(255,255,255,.88);--lock-sub:#3d5244;--lock-input-bg:#ffffff;--lock-input-text:#14231a;--lock-err:#a8231c;--bar-shadow:0 -8px 24px rgba(20,60,40,.12);--btn-bg:linear-gradient(135deg,#0a7a52,#065f3f);--btn-text:#ffffff;--btn-shadow:0 8px 20px rgba(10,122,82,.25);--logo-bg:linear-gradient(135deg,#0a7a52,#065f3f);--logo-text:#ffffff;--tile-bg:#ffffff;--tile-ic-bg:#e2f2e6;--tile-ic-text:#067a52;--trust-bg:#e2f2e6;--trust-text:#065f3f;--active-bg:#e2f2e6;--active-text:#065f3f}
+html[data-theme="dark"]{--bg:#0b0e11;--bg2:#0e1216;--panel:#161b21;--panel2:#1a2027;--line:#232a31;--line2:#333d46;--text:#eaecef;--muted:#9aa4ae;--muted2:#c3cad1;--emerald:#0ecb81;--emerald2:#2ebd85;--gold:#f0b90b;--gold2:#f8d33a;--red:#f6465d;--red2:#ff6b81;--violet:#9a6ee8;--blue:#38bdf8;--shadow:0 14px 34px rgba(0,0,0,.45);--deep:#12171d;--header-bg:rgba(11,14,17,.94);--ticker-bg:#0e1216;--tabs-bg:rgba(11,14,17,.96);--tab-bg:#161b21;--sec-btn-bg:#1e252d;--sec-a:#161b21;--sec-b:#13181e;--chip-bg:rgba(240,185,11,.10);--tick-strong:#ffffff;--risk-text:#ffb3bc;--notice-text:#f8d33a;--demo-text:#d3b8ff;--stamp-text:#d3b8ff;--stamp-bg:rgba(154,110,232,.18);--stamp-line:rgba(154,110,232,.45);--chart-bg:#0e1216;--grid-line:rgba(154,164,174,.22);--axis-text:#9aa4ae;--candle-up:#0ecb81;--candle-down:#f6465d;--up-line:#2ebd85;--down-line:#f6465d;--lock-bg:radial-gradient(700px 420px at 80% 0%,rgba(240,185,11,.20),transparent 60%),linear-gradient(160deg,#1a2027,#0b0e11 72%);--lock-text:#eaecef;--lock-box-bg:rgba(22,27,33,.82);--lock-sub:#c3cad1;--lock-input-bg:#12171d;--lock-input-text:#eaecef;--lock-err:#ffb3bc;--bar-shadow:0 -10px 28px rgba(0,0,0,.5);--btn-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--btn-text:#1a1a1a;--btn-shadow:0 8px 20px rgba(240,185,11,.25);--logo-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--logo-text:#1a1a1a;--tile-bg:#161b21;--tile-ic-bg:rgba(240,185,11,.14);--tile-ic-text:#f0b90b;--trust-bg:rgba(240,185,11,.12);--trust-text:#f8d33a;--active-bg:rgba(240,185,11,.14);--active-text:#f0b90b}
+body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
+html[data-theme="dark"] body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
+header .logo{background:var(--logo-bg);color:var(--logo-text);border-color:transparent;box-shadow:none;border-radius:10px}
+header .badge{background:var(--chip-bg);color:var(--muted2);border-color:var(--line)}
+section{background:var(--panel);border-color:var(--line)}
+section h2 .ic,.more-panel a .ic,.fiq-type .tic,.fiq-sub .ic{background:var(--tile-ic-bg);color:var(--tile-ic-text);border-color:transparent}
+.decision-tile{background:var(--tile-bg);border-color:var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.decision-tile:hover,.decision-tile:focus-visible{border-color:var(--emerald)}
+html[data-theme="dark"] .decision-tile:hover,html[data-theme="dark"] .decision-tile:focus-visible{border-color:var(--gold)}
+.decision-tile .dt-ic{background:var(--tile-ic-bg);color:var(--tile-ic-text);border-color:transparent;border-radius:50%;width:34px;height:34px}
+.trust-strip .chip{background:var(--trust-bg);color:var(--trust-text);border-color:transparent;padding:4px 12px}
+.tabs a:hover,.tabs a:focus,.tabs a.active{color:var(--active-text);background:var(--active-bg);border-color:transparent}
+.more-btn{color:var(--muted2);border-color:var(--line)}
+.more-btn.has-active{color:var(--active-text);background:var(--active-bg);border-color:transparent}
+@media(max-width:720px){
+.tabs a.active{background:transparent;color:var(--active-text);box-shadow:inset 0 2px 0 var(--active-text)}
+.more-btn[aria-expanded="true"]{color:var(--active-text)}
+.more-btn.has-active{background:transparent;color:var(--active-text);box-shadow:inset 0 2px 0 var(--active-text)}
+}
+button{background:var(--btn-bg);color:var(--btn-text);box-shadow:var(--btn-shadow)}
+button.secondary{background:var(--sec-btn-bg);color:var(--text);box-shadow:none}
+.news-tab.active{color:var(--active-text);background:var(--active-bg);border-color:transparent}
+.mkt{background:var(--panel);border-color:var(--line)}
+.kpi,.fiq-type,.fiq-q,.news-item{background:var(--deep)}
+input,select{background:var(--panel)}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:var(--deep)}
+#lockGate .logo{background:var(--logo-bg);color:var(--logo-text);border-color:transparent;box-shadow:none}
+#lockGate .box{border-color:var(--line)}
+#lockGate input{border-color:var(--line2)}
+#lockGate button{background:var(--btn-bg);color:var(--btn-text)}
+#lockGate .link{color:var(--emerald2)}
+html[data-theme="dark"] #lockGate .link{color:var(--gold)}
+.hero svg.sky{opacity:.10}
+html[data-theme="dark"] .hero svg.sky{opacity:.18}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--emerald)}
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible,html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus-visible{outline-color:var(--gold)}
+.app-footer{max-width:1080px;margin:0 auto;padding:18px 14px 26px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+.app-footer .attr{font-weight:800;color:var(--muted2);font-size:13.5px}
+.app-footer a{color:var(--emerald2);font-weight:700}
+html[data-theme="dark"] .app-footer a{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -234,7 +281,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة تصميم v2 — داخلية</span>
+  <span class="badge">معاينة v9 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -528,6 +575,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   </section>
 </main>
 
+<footer class="app-footer">
+  <div class="attr">أحد مشاريع إدارلي Idarly، يملكها ويديرها المهندس عبدالمنعم درويش</div>
+  <div>الفرز الآلي وفق معيار AAOIFI 21 ليس فتوى، والتداول الورقي محاكاة بلا مال حقيقي ولا وعد بربح ولا توصيات استثمارية.</div>
+  <div><a href="landing.html">صفحة التعريف بالأداة وقائمة الانتظار</a></div>
+</footer>
+
 <script src="news-data.js"></script>
 <script src="market-data.js"></script>
 <script src="chart-data.js"></script>
@@ -813,16 +866,16 @@ if ("serviceWorker" in navigator) {
   var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
   var MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg>';
   var btn=document.getElementById('themeToggle');
-  function current(){ return document.documentElement.getAttribute('data-theme')==='light' ? 'light' : 'dark'; }
+  function current(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
   function paint(){
     if(!btn) return;
     if(current()==='light'){ btn.innerHTML=MOON+'<span class="tt-text">ليلي</span>'; }
     else { btn.innerHTML=SUN+'<span class="tt-text">نهاري</span>'; }
   }
   function apply(t){
-    if(t==='light'){ document.documentElement.setAttribute('data-theme','light'); }
+    if(t==='dark'){ document.documentElement.setAttribute('data-theme','dark'); }
     else { document.documentElement.removeAttribute('data-theme'); }
-    var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content', t==='light' ? '#f4f8f3' : '#05100c');
+    var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content', t==='dark' ? '#0b0e11' : '#f6f8f6');
     try{ localStorage.setItem(KEY,t); }catch(e){}
     paint();
     if(window.__redrawChart) window.__redrawChart();

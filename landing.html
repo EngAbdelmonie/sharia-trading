@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" id="metaThemeColor" content="#f6f8f6">
+<script>/* الافتراضي «فاتح نظيف» والليلي الذهبي اختياري — نفس مفتاح حفظ التطبيق */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<title>أداة التداول الشرعية — فرز AAOIFI رقمًا برقم بالعربية</title>
+<meta name="description" content="افحص أي سهم بمعيار AAOIFI 21 رقمًا برقم وسبب ظاهر، احسب تطهيرك وزكاتك، وتدرّب بمحفظة ورقية بسجل منشور بشفافية. طبقة مجانية وقائمة انتظار.">
+<style>
+:root{--bg:#f6f8f6;--bg2:#eef3ee;--panel:#ffffff;--line:#dde8dd;--line2:#b9d2bd;--text:#14231a;--muted:#5c6f61;--muted2:#3d5244;--emerald:#0a7a52;--emerald2:#067a52;--gold:#b07d10;--red:#d92d20;--radius:18px;--shadow:0 10px 28px rgba(20,60,40,.08);--deep:#f4f8f4;--header-bg:rgba(255,255,255,.94);--chip-bg:#e2f2e6;--chip-text:#065f3f;--btn-bg:linear-gradient(135deg,#0a7a52,#065f3f);--btn-text:#ffffff;--logo-bg:linear-gradient(135deg,#0a7a52,#065f3f);--logo-text:#ffffff;--tile-ic-bg:#e2f2e6;--tile-ic-text:#067a52}
+html[data-theme="dark"]{--bg:#0b0e11;--bg2:#0e1216;--panel:#161b21;--line:#232a31;--line2:#333d46;--text:#eaecef;--muted:#9aa4ae;--muted2:#c3cad1;--emerald:#0ecb81;--emerald2:#2ebd85;--gold:#f0b90b;--red:#f6465d;--shadow:0 14px 34px rgba(0,0,0,.45);--deep:#12171d;--header-bg:rgba(11,14,17,.94);--chip-bg:rgba(240,185,11,.12);--chip-text:#f8d33a;--btn-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--btn-text:#1a1a1a;--logo-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--logo-text:#1a1a1a;--tile-ic-bg:rgba(240,185,11,.14);--tile-ic-text:#f0b90b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:var(--text);font-size:16px;line-height:1.75;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;height:60px;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{height:60px;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--logo-bg);color:var(--logo-text);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:0 0 auto}
+header .name{font-weight:900;font-size:16px;white-space:nowrap}
+header nav{margin-inline-start:auto;display:flex;align-items:center;gap:14px}
+header nav a{color:var(--muted2);text-decoration:none;font-size:14px;font-weight:700}
+header nav a:hover{color:var(--emerald2)}
+html[data-theme="dark"] header nav a:hover{color:var(--gold)}
+@media(max-width:720px){header nav a.hidem{display:none}}
+.theme-toggle{width:auto;margin:0;padding:6px 12px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--panel);color:var(--text);border:1px solid var(--line2);cursor:pointer;font-family:inherit}
+.theme-toggle svg{width:16px;height:16px}
+@media(max-width:480px){.theme-toggle .tt-text{display:none}.theme-toggle{padding:6px 8px}}
+.cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;font-weight:900;font-size:16px;padding:13px 28px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(10,122,82,.25)}
+html[data-theme="dark"] .cta{box-shadow:0 8px 20px rgba(240,185,11,.25)}
+.cta.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line2);box-shadow:none}
+.hero{padding:52px 0 34px;text-align:center}
+.hero .kicker{display:inline-block;background:var(--chip-bg);color:var(--chip-text);font-weight:800;font-size:13px;border-radius:999px;padding:4px 16px}
+.hero h1{font-size:38px;font-weight:900;line-height:1.45;margin:16px auto 10px;max-width:760px}
+.hero h1 .em{color:var(--emerald2)}
+html[data-theme="dark"] .hero h1 .em{color:var(--gold)}
+.hero p.lead{color:var(--muted2);font-size:18px;max-width:680px;margin:0 auto}
+.hero .actions{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.trust-strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:22px}
+.trust-strip .chip{background:var(--chip-bg);color:var(--chip-text);font-weight:700;font-size:13px;border-radius:999px;padding:4px 14px}
+@media(max-width:640px){.hero{padding:36px 0 26px}.hero h1{font-size:28px}.hero p.lead{font-size:16px}}
+.verdict{max-width:640px;margin:30px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;text-align:start}
+.verdict h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.verdict .tag{background:var(--chip-bg);color:var(--chip-text);font-size:12px;font-weight:800;border-radius:999px;padding:2px 12px}
+.meter{margin:13px 0}
+.meter .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted2)}
+.meter .track{height:10px;border-radius:99px;background:var(--deep);border:1px solid var(--line);overflow:hidden;position:relative;margin-top:4px}
+.meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--emerald2))}
+.meter .limit{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
+.verdict .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+section{padding:40px 0 8px}
+section h2{font-size:26px;font-weight:900;text-align:center}
+section p.sub{text-align:center;color:var(--muted);max-width:640px;margin:6px auto 0}
+.grid{display:grid;gap:12px;margin-top:24px}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.grid.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid.c3,.grid.c2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card .ic{width:44px;height:44px;border-radius:50%;background:var(--tile-ic-bg);color:var(--tile-ic-text);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:10px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{color:var(--muted2);font-size:14.5px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--btn-bg);color:var(--btn-text);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;margin-bottom:10px}
+.free{max-width:760px;margin:24px auto 0;background:var(--panel);border:2px solid var(--emerald);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+html[data-theme="dark"] .free{border-color:var(--gold)}
+.free h3{font-size:20px;font-weight:900;text-align:center}
+.free ul{margin:14px 22px 4px;color:var(--muted2);font-size:15px}
+.free li{margin:6px 0}
+.free .soon{text-align:center;color:var(--muted);font-size:13.5px;margin-top:12px}
+form.wait{max-width:560px;margin:24px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+form.wait label{display:block;font-size:13.5px;font-weight:700;color:var(--muted2);margin:12px 0 4px}
+form.wait input,form.wait select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--panel);color:var(--text);font-family:inherit}
+html[data-theme="dark"] form.wait input,html[data-theme="dark"] form.wait select{background:var(--deep)}
+form.wait input:focus,form.wait select:focus{outline:2px solid var(--emerald);outline-offset:1px}
+html[data-theme="dark"] form.wait input:focus,html[data-theme="dark"] form.wait select:focus{outline-color:var(--gold)}
+form.wait .cta{width:100%;margin-top:18px}
+form.wait .privacy{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+#waitOk{display:none;max-width:560px;margin:24px auto 0;background:var(--chip-bg);color:var(--chip-text);border-radius:var(--radius);padding:20px;text-align:center;font-weight:800}
+.faq{max-width:760px;margin:24px auto 0;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{font-weight:800;cursor:pointer;font-size:15.5px}
+details p{color:var(--muted2);font-size:14.5px;margin-top:6px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 34px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+footer .attr{font-weight:900;color:var(--muted2);font-size:14.5px}
+footer a{color:var(--emerald2);font-weight:700}
+html[data-theme="dark"] footer a{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">ش</div>
+    <div class="name">أداة التداول الشرعية</div>
+    <nav aria-label="أقسام الصفحة">
+      <a class="hidem" href="#how">كيف تعمل</a>
+      <a class="hidem" href="#features">المزايا</a>
+      <a class="hidem" href="#trust">لماذا تثق</a>
+      <a class="hidem" href="#faq">الأسئلة الشائعة</a>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
+      <a href="#waitlist" style="font-weight:900">قائمة الانتظار</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">فرز شرعي بالعربية — رقمًا برقم وسببًا ظاهرًا</span>
+    <h1>قبل ما تشتري أي سهم،<br>اعرف حكمه الشرعي <span class="em">بالأرقام لا بالانطباع</span></h1>
+    <p class="lead">أداة عربية تفحص الأسهم بمعيار AAOIFI 21 خطوة بخطوة، وتحسب تطهيرك وزكاتك، وتدرّبك بمحفظة ورقية سجلّها منشور بشفافية — بلا وعود ربح وبلا توصيات شخصية.</p>
+    <div class="actions">
+      <a class="cta" href="#waitlist">انضم لقائمة الانتظار</a>
+      <a class="cta ghost" href="index.html">جرّب الأداة</a>
+    </div>
+    <div class="trust-strip" aria-label="ضوابط الثقة">
+      <span class="chip">AAOIFI 21 — رقمًا برقم</span>
+      <span class="chip">مصدر وتاريخ لكل رقم</span>
+      <span class="chip">الفرز الآلي ليس فتوى</span>
+      <span class="chip">ورقي — بلا مال حقيقي ولا وعد ربح</span>
+    </div>
+
+    <div class="verdict" aria-label="مثال توضيحي لبطاقة حكم الفرز">
+      <h3>بطاقة الحكم — هكذا ترى النتيجة <span class="tag">مثال توضيحي بحدود المعيار</span></h3>
+      <div class="meter"><div class="row"><span>الديون الربوية من القيمة السوقية</span><span>الحد الأقصى 30%</span></div><div class="track"><div class="fill" style="width:18%"></div><div class="limit" style="inset-inline-start:30%"></div></div></div>
+      <div class="meter"><div class="row"><span>الودائع الربوية من القيمة السوقية</span><span>الحد الأقصى 30%</span></div><div class="track"><div class="fill" style="width:12%"></div><div class="limit" style="inset-inline-start:30%"></div></div></div>
+      <div class="meter"><div class="row"><span>الدخل غير المشروع من إجمالي الدخل</span><span>الحد الأقصى 5%</span></div><div class="track"><div class="fill" style="width:3%"></div><div class="limit" style="inset-inline-start:5%"></div></div></div>
+      <p class="note">كل نسبة تظهر بقيمتها وحدّها ومصدرها وتاريخها، والحكم النهائي مسبَّب: نقي، أو مختلط قابل للتطهير، أو غير متوافق، أو بيانات ناقصة — لا نخفي النقص ولا نجمّله.</p>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>كيف تعمل؟</h2>
+    <p class="sub">ثلاث خطوات من السؤال إلى القرار الواعي.</p>
+    <div class="grid c3">
+      <div class="card step"><div class="num">1</div><h3>افحص السهم</h3><p>أدخل بيانات الشركة أو اخترها من القوائم، فيمرّ نشاطها ونسبها المالية على قواعد المعيار الشرعي 21 لأيوفي واحدة واحدة.</p></div>
+      <div class="card step"><div class="num">2</div><h3>اقرأ الحكم وسببه</h3><p>حكم مسبَّب بالنسب والحدود والمصادر والتواريخ — تعرف لماذا اجتاز السهم أو سقط، لا مجرد لون أخضر أو أحمر.</p></div>
+      <div class="card step"><div class="num">3</div><h3>طهّر وتدرّب</h3><p>احسب مبلغ تطهير أرباحك وزكاة مالك، وتدرّب بمحفظة ورقية بقواعد مخاطر صارمة قبل أن تخاطر بمالك الحقيقي.</p></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>ماذا تجد داخل الأداة؟</h2>
+    <p class="sub">منظومة واحدة بالعربية، من الفرز إلى التطهير إلى التدريب الآمن.</p>
+    <div class="grid c3">
+      <div class="card"><div class="ic">✓</div><h3>فرز AAOIFI رقمًا برقم</h3><p>نشاط الشركة أولًا، ثم الديون والودائع والدخل غير المشروع بحدودها الشرعية، وحكم مسبَّب لكل سهم وصندوق.</p></div>
+      <div class="card"><div class="ic">✦</div><h3>حاسبة التطهير</h3><p>مبلغ التطهير المستحق عن توزيعاتك وأرباحك بالصيغتين المعروفتين، بخطوات ظاهرة لا صندوق أسود.</p></div>
+      <div class="card"><div class="ic">☾</div><h3>زكاة المال</h3><p>نقد وذهب وفضة وعروض تجارة واستثمارات وديون، بنصاب وحول واضحين — تقدير مساعد لا فتوى.</p></div>
+      <div class="card"><div class="ic">▲</div><h3>محفظة ورقية بسجل منشور</h3><p>تشغيل ورقي آلي بقواعد حفظ رأس مال معلنة، وسجلّه يُنشر بشفافية كما هو — ربحًا وخسارة — بلا تجميل.</p></div>
+      <div class="card"><div class="ic">◈</div><h3>ذكاء مالي شخصي</h3><p>درجة لصحتك المالية من أرقامك أنت: ادخار واستثمار وطوارئ وديون، بتوصيات مرتبة بالأثر.</p></div>
+      <div class="card"><div class="ic">▦</div><h3>أسواق وأخبار بمصادرها</h3><p>لقطات أسواق موثقة بتاريخها وأخبار موسومة بمصدرها — لا أسعار وهمية ولا عناوين مخترعة.</p></div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <h2>لماذا تثق؟</h2>
+    <p class="sub">الثقة عندنا منهجية معلنة، لا شعارات.</p>
+    <div class="grid c2">
+      <div class="card"><h3>منهجية موثقة لا صندوق أسود</h3><p>قواعد الفرز وحدودها ومصادر الأرقام وتواريخها ظاهرة في كل حكم، وتستطيع إعادة الحساب بنفسك والتحقق.</p></div>
+      <div class="card"><h3>ليس فتوى — ونقولها بوضوح</h3><p>الفرز تطبيق آلي لمعيار منشور، لا فتوى صادرة لنا. اعتماد مشرف شرعي حقيقي باسمه قيد الإتمام وشرط قبل الإطلاق التجاري الكامل.</p></div>
+      <div class="card"><h3>لا إدارة أموال ولا توصيات شخصية</h3><p>الأداة معلومة وحساب وتدريب فقط: لا ندير مالك، لا ننفّذ صفقاتك، لا نبيع إشارات — قرارك يبقى لك وحدك.</p></div>
+      <div class="card"><h3>سجل ورقي منشور بشفافية</h3><p>محفظتنا الورقية تعمل بقواعد معلنة وسجلّها يظهر كما هو، فتقيس الأداة على أدائها الموثق لا على وعودها.</p></div>
+    </div>
+  </section>
+
+  <section id="free">
+    <h2>ابدأ مجانًا</h2>
+    <p class="sub">طبقة مجانية عند الإطلاق لتقيس الأداة بنفسك قبل أي التزام.</p>
+    <div class="free">
+      <h3>الطبقة المجانية تشمل</h3>
+      <ul>
+        <li>فحص الأسهم وحكمها المسبَّب بالنسب والحدود.</li>
+        <li>حاسبتا التطهير وزكاة المال.</li>
+        <li>متابعة سجل المحفظة الورقية المنشور.</li>
+        <li>الذكاء المالي وأخبار الأسواق بمصادرها.</li>
+      </ul>
+      <p class="soon">مزايا إضافية للمشتركين تُعلن لاحقًا بعد اعتمادها — لا أسعار منشورة قبل اعتمادها رسميًا.</p>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <h2>قائمة الانتظار</h2>
+    <p class="sub">سجّل اهتمامك ليصلك خبر الإطلاق أولًا. التسجيل في هذه المعاينة محلي على جهازك فقط ولا يُرسل لأي جهة.</p>
+    <form class="wait" id="waitForm" novalidate>
+      <label for="wName">الاسم</label>
+      <input id="wName" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
+      <label for="wEmail">البريد الإلكتروني</label>
+      <input id="wEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+      <label for="wMarket">سوقك الأساسي</label>
+      <select id="wMarket" name="market">
+        <option value="gulf">الخليج</option>
+        <option value="egypt">مصر</option>
+        <option value="world">العالم</option>
+      </select>
+      <label for="wInterest">أكثر ما يهمك</label>
+      <select id="wInterest" name="interest">
+        <option value="screening">فرز الأسهم الشرعي</option>
+        <option value="purify-zakat">التطهير والزكاة</option>
+        <option value="paper">المحفظة الورقية والتدريب</option>
+        <option value="all">كل الأداة</option>
+      </select>
+      <button class="cta" type="submit">سجّل اهتمامي</button>
+      <p class="privacy">في هذه المعاينة يُحفظ تسجيلك على جهازك فقط ولا يغادره. عند الإطلاق الرسمي ستُعلن سياسة الخصوصية كاملة قبل جمع أي بيانات.</p>
+    </form>
+    <div id="waitOk" role="status">تم تسجيل اهتمامك على هذا الجهاز ✓ — شكرًا لثقتك، وسنعلن الإطلاق هنا أولًا.</div>
+  </section>
+
+  <section id="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <div class="faq">
+      <details><summary>هل حكم الأداة فتوى شرعية؟</summary><p>لا. الحكم تطبيق آلي لقواعد المعيار الشرعي رقم 21 لأيوفي كما هي منشورة، مع إظهار النسب والحدود والمصادر. الفتوى والاعتماد الشرعي النهائي من اختصاص مشرف شرعي حقيقي، واعتماده شرط قبل الإطلاق التجاري الكامل.</p></details>
+      <details><summary>هل تديرون أموالي أو تنفّذون صفقاتي؟</summary><p>أبدًا. الأداة معلومة وحساب وتدريب ورقي فقط: لا إدارة أموال، لا تنفيذ للغير، لا ربط بحساب وساطة، ولا توصيات استثمارية شخصية. قرار الشراء والبيع قرارك وحدك.</p></details>
+      <details><summary>هل الربح مضمون مع المحفظة الورقية؟</summary><p>لا توجد صفقات مضمونة الربح، والتداول قد يخسّر رأس المال. المحفظة الورقية محاكاة بلا مال حقيقي لقياس القواعد والسجل بشفافية، وأداؤها الماضي لا يضمن أي أداء مستقبلي.</p></details>
+      <details><summary>ما الأسواق المشمولة؟</summary><p>الفرز الكامل بالنسب متاح حاليًا لأسهم أمريكية مختارة وصناديق شرعية موثقة البيانات. السعودية ومصر في وضع مراقبة الأسعار حتى تُستورد قوائمهما الشرعية الرسمية وتُتحقق — ونعلن «بيانات ناقصة» بصدق بدل ادعاء حكم بلا دليل.</p></details>
+      <details><summary>ماذا عن العملات المشفرة؟</summary><p>مراقبة أسعار وأخبار فقط، بلا أي تداول ولو ورقيًا. حكمها محل خلاف فقهي معاصر واسع، والرافعة والعقود الآجلة والمشتقات محظورة قطعًا في منهج الأداة، وفرز AAOIFI للأسهم لا ينطبق عليها.</p></details>
+      <details><summary>متى الإطلاق وكيف أعرف؟</summary><p>الإطلاق على مراحل: طبقة مجانية أولًا بعد استكمال شروط الاعتماد الشرعي والقانوني ومصدر البيانات التجاري. سجّل في قائمة الانتظار ليصلك الخبر، وتابع صفحة الأداة.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="attr">أحد مشاريع إدارلي Idarly، يملكها ويديرها المهندس عبدالمنعم درويش</div>
+    <div>الفرز الآلي وفق معيار AAOIFI 21 ليس فتوى، والتداول الورقي محاكاة بلا مال حقيقي ولا وعد بربح ولا توصيات استثمارية. لا توجد صفقات مضمونة الربح، والتداول قد يخسّر رأس المال.</div>
+    <div><a href="index.html">فتح الأداة</a> · <a href="#waitlist">قائمة الانتظار</a> · <a href="#faq">الأسئلة الشائعة</a></div>
+  </div>
+</footer>
+
+<script>
+/* مبدّل الوضع الليلي/النهاري — نفس مفتاح حفظ التطبيق */
+(function(){
+  var KEY='stt:theme';
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg>';
+  var btn=document.getElementById('themeToggle');
+  function current(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  function paint(){ if(btn) btn.innerHTML=(current()==='light'?MOON+'<span class="tt-text">ليلي</span>':SUN+'<span class="tt-text">نهاري</span>'); }
+  function apply(t){
+    if(t==='dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+    else { document.documentElement.removeAttribute('data-theme'); }
+    var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content', t==='dark' ? '#0b0e11' : '#f6f8f6');
+    try{ localStorage.setItem(KEY,t); }catch(e){}
+    paint();
+  }
+  if(btn){ btn.addEventListener('click', function(){ apply(current()==='light' ? 'dark' : 'light'); }); }
+  paint();
+})();
+/* قائمة الانتظار في المعاينة: حفظ محلي على الجهاز فقط — بلا أي إرسال خارجي */
+(function(){
+  var form=document.getElementById('waitForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=document.getElementById('wEmail').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ document.getElementById('wEmail').focus(); return; }
+    try{
+      var list=JSON.parse(localStorage.getItem('stt:waitlist')||'[]');
+      list.push({name:document.getElementById('wName').value.trim(),email:email,
+        market:document.getElementById('wMarket').value,interest:document.getElementById('wInterest').value,
+        at:new Date().toISOString()});
+      localStorage.setItem('stt:waitlist',JSON.stringify(list));
+    }catch(err){}
+    form.style.display='none';
+    document.getElementById('waitOk').style.display='block';
+  });
+})();
+</script>
+</body>
+</html>
