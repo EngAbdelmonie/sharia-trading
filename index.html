@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" id="metaThemeColor" content="#f6f8f6">
-<script>/* تطبيق الثيم المحفوظ قبل الرسم — الافتراضي «فاتح نظيف» (اعتماد المالك 2026-12-11) والليلي الذهبي اختياري */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
+<meta name="theme-color" id="metaThemeColor" content="#092240">
+<script>/* تطبيق الثيم المحفوظ قبل الرسم — الافتراضي «كحلي هجين» (اعتماد المالك 2026-12-11) والليلي الذهبي اختياري */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -215,11 +215,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:640px){.hero .big{font-size:19px}section{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ticker{animation:none!important}}
 
-/* ===== v9 — الوجه التجاري (اعتماد المالك 2026-12-11) =====
-   الأساسي: «فاتح نظيف» نمط Zoya (أبيض واسع + زمردي هادئ + بطاقات مستديرة بظلال خفيفة).
+/* ===== v10 — كحلي هجين + صفحة بيع v2 (اعتماد المالك 2026-12-11) =====
+   الأساسي: «كحلي هجين» (رأس وتنقّل كحلي عميق + محتوى فاتح + لمسة تركوازية،
+   والزمردي لون الحكم الشرعي داخل البطاقات).
    الليلي: «ليلي ذهبي» نمط Binance (فحمي داكن + ذهبي لون فعل واحد + أرقام كبيرة).
-   أنماط عامة لا نسخ تصاميم محمية. البنية والمنطق والبيانات كما هي — تكسية بصرية فقط. */
-:root{--bg:#f6f8f6;--bg2:#eef3ee;--panel:#ffffff;--panel2:#f2f7f2;--line:#dde8dd;--line2:#b9d2bd;--text:#14231a;--muted:#5c6f61;--muted2:#3d5244;--emerald:#0a7a52;--emerald2:#067a52;--gold:#b07d10;--gold2:#8a6208;--red:#d92d20;--red2:#c81e1e;--violet:#7c5cd6;--blue:#0284c7;--radius:18px;--shadow:0 10px 28px rgba(20,60,40,.08);--deep:#f4f8f4;--header-bg:rgba(255,255,255,.94);--ticker-bg:#ffffff;--tabs-bg:rgba(255,255,255,.96);--tab-bg:#ffffff;--sec-btn-bg:#eef4ee;--sec-a:#ffffff;--sec-b:#fbfdfb;--chip-bg:#e7f3ea;--tick-strong:#14231a;--risk-text:#a8231c;--notice-text:#6b5310;--demo-text:#6d43a8;--stamp-text:#5b3a9e;--stamp-bg:rgba(124,92,214,.12);--stamp-line:rgba(124,92,214,.4);--chart-bg:#ffffff;--grid-line:rgba(18,60,38,.14);--axis-text:#5c6f61;--candle-up:#067a52;--candle-down:#d92d20;--up-line:#067a52;--down-line:#d92d20;--lock-bg:radial-gradient(700px 420px at 80% 0%,rgba(10,122,82,.16),transparent 60%),linear-gradient(160deg,#e3f1e6,#f6f8f6 72%);--lock-text:#14231a;--lock-box-bg:rgba(255,255,255,.88);--lock-sub:#3d5244;--lock-input-bg:#ffffff;--lock-input-text:#14231a;--lock-err:#a8231c;--bar-shadow:0 -8px 24px rgba(20,60,40,.12);--btn-bg:linear-gradient(135deg,#0a7a52,#065f3f);--btn-text:#ffffff;--btn-shadow:0 8px 20px rgba(10,122,82,.25);--logo-bg:linear-gradient(135deg,#0a7a52,#065f3f);--logo-text:#ffffff;--tile-bg:#ffffff;--tile-ic-bg:#e2f2e6;--tile-ic-text:#067a52;--trust-bg:#e2f2e6;--trust-text:#065f3f;--active-bg:#e2f2e6;--active-text:#065f3f}
+   البنية والمنطق والبيانات كما هي — تكسية بصرية فقط. */
+:root{--bg:#eef2f7;--bg2:#dde7f2;--panel:#ffffff;--panel2:#f2f6fb;--line:#d3deeb;--line2:#a9bed6;--text:#0f1f33;--muted:#5a6b80;--muted2:#33475e;--emerald:#0d9488;--emerald2:#0f766e;--gold:#b45309;--gold2:#92400e;--red:#d92d20;--red2:#c81e1e;--violet:#7c5cd6;--blue:#0284c7;--radius:18px;--shadow:0 10px 28px rgba(11,37,69,.10);--deep:#f2f6fb;--header-bg:rgba(9,34,64,.97);--ticker-bg:#ffffff;--tabs-bg:rgba(9,34,64,.97);--tab-bg:#12325c;--sec-btn-bg:#e4edf6;--sec-a:#ffffff;--sec-b:#f7fafd;--chip-bg:#d7f0ec;--chip-text:#0b5f57;--tick-strong:#0f1f33;--risk-text:#a8231c;--notice-text:#0b5f57;--demo-text:#6d43a8;--stamp-text:#5b3a9e;--stamp-bg:rgba(124,92,214,.12);--stamp-line:rgba(124,92,214,.4);--chart-bg:#ffffff;--grid-line:rgba(15,45,80,.14);--axis-text:#5a6b80;--candle-up:#0f766e;--candle-down:#d92d20;--up-line:#0f766e;--down-line:#d92d20;--lock-bg:linear-gradient(160deg,#dde7f2,#eef2f7 72%);--lock-text:#0f1f33;--lock-box-bg:#ffffff;--lock-sub:#33475e;--lock-input-bg:#ffffff;--lock-input-text:#0f1f33;--lock-err:#a8231c;--bar-shadow:0 -8px 24px rgba(9,34,64,.25);--btn-bg:linear-gradient(135deg,#14b8a6,#0f766e);--btn-text:#ffffff;--btn-shadow:0 8px 20px rgba(13,148,136,.30);--logo-bg:linear-gradient(135deg,#14b8a6,#0f766e);--logo-text:#ffffff;--tile-bg:#ffffff;--tile-ic-bg:#d7f0ec;--tile-ic-text:#0b6e64;--trust-bg:#d7f0ec;--trust-text:#0b5f57;--active-bg:#d7f0ec;--active-text:#0b6e64}
 html[data-theme="dark"]{--bg:#0b0e11;--bg2:#0e1216;--panel:#161b21;--panel2:#1a2027;--line:#232a31;--line2:#333d46;--text:#eaecef;--muted:#9aa4ae;--muted2:#c3cad1;--emerald:#0ecb81;--emerald2:#2ebd85;--gold:#f0b90b;--gold2:#f8d33a;--red:#f6465d;--red2:#ff6b81;--violet:#9a6ee8;--blue:#38bdf8;--shadow:0 14px 34px rgba(0,0,0,.45);--deep:#12171d;--header-bg:rgba(11,14,17,.94);--ticker-bg:#0e1216;--tabs-bg:rgba(11,14,17,.96);--tab-bg:#161b21;--sec-btn-bg:#1e252d;--sec-a:#161b21;--sec-b:#13181e;--chip-bg:rgba(240,185,11,.10);--tick-strong:#ffffff;--risk-text:#ffb3bc;--notice-text:#f8d33a;--demo-text:#d3b8ff;--stamp-text:#d3b8ff;--stamp-bg:rgba(154,110,232,.18);--stamp-line:rgba(154,110,232,.45);--chart-bg:#0e1216;--grid-line:rgba(154,164,174,.22);--axis-text:#9aa4ae;--candle-up:#0ecb81;--candle-down:#f6465d;--up-line:#2ebd85;--down-line:#f6465d;--lock-bg:radial-gradient(700px 420px at 80% 0%,rgba(240,185,11,.20),transparent 60%),linear-gradient(160deg,#1a2027,#0b0e11 72%);--lock-text:#eaecef;--lock-box-bg:rgba(22,27,33,.82);--lock-sub:#c3cad1;--lock-input-bg:#12171d;--lock-input-text:#eaecef;--lock-err:#ffb3bc;--bar-shadow:0 -10px 28px rgba(0,0,0,.5);--btn-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--btn-text:#1a1a1a;--btn-shadow:0 8px 20px rgba(240,185,11,.25);--logo-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--logo-text:#1a1a1a;--tile-bg:#161b21;--tile-ic-bg:rgba(240,185,11,.14);--tile-ic-text:#f0b90b;--trust-bg:rgba(240,185,11,.12);--trust-text:#f8d33a;--active-bg:rgba(240,185,11,.14);--active-text:#f0b90b}
 body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
 html[data-theme="dark"] body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
@@ -261,6 +262,25 @@ html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-vis
 .app-footer .attr{font-weight:800;color:var(--muted2);font-size:13.5px}
 .app-footer a{color:var(--emerald2);font-weight:700}
 html[data-theme="dark"] .app-footer a{color:var(--gold)}
+
+/* v10 كحلي هجين — رأس وتنقّل كحلي في الفاتح فقط */
+html:not([data-theme="dark"]) header{color:#ffffff;border-bottom:2px solid #14b8a6}
+html:not([data-theme="dark"]) header .name,html:not([data-theme="dark"]) header h1{color:#ffffff}
+html:not([data-theme="dark"]) header nav a{color:#c3d5ea}
+html:not([data-theme="dark"]) header nav a:hover{color:#2dd4bf}
+html:not([data-theme="dark"]) header .badge{background:rgba(20,184,166,.18);color:#7de8db;border-color:rgba(20,184,166,.45)}
+html:not([data-theme="dark"]) .theme-toggle{background:rgba(255,255,255,.10);color:#ffffff;border-color:rgba(255,255,255,.35)}
+html:not([data-theme="dark"]) .tabs a{color:#b9cde4}
+html:not([data-theme="dark"]) .tabs a:hover,html:not([data-theme="dark"]) .tabs a:focus,html:not([data-theme="dark"]) .tabs a.active{color:#2dd4bf;background:rgba(20,184,166,.16)}
+html:not([data-theme="dark"]) .more-btn{color:#b9cde4;border-color:rgba(255,255,255,.30)}
+html:not([data-theme="dark"]) .more-btn.has-active{color:#2dd4bf;background:rgba(20,184,166,.16)}
+@media(max-width:720px){
+html:not([data-theme="dark"]) .tabs a.active{background:transparent;color:#2dd4bf;box-shadow:inset 0 2px 0 #2dd4bf}
+html:not([data-theme="dark"]) .more-btn[aria-expanded="true"]{color:#2dd4bf}
+html:not([data-theme="dark"]) .more-btn.has-active{background:transparent;color:#2dd4bf;box-shadow:inset 0 2px 0 #2dd4bf}}
+html:not([data-theme="dark"]) .notice{background:var(--chip-bg);border-color:var(--line2)}
+/* الزمردي لون الحكم الشرعي داخل البطاقات */
+html:not([data-theme="dark"]) .pure{background:rgba(4,120,87,.10);border-color:rgba(4,120,87,.55)}
 </style>
 </head>
 <body>
@@ -281,7 +301,7 @@ html[data-theme="dark"] .app-footer a{color:var(--gold)}
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v9 — قبل الإطلاق</span>
+  <span class="badge">معاينة v10 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -875,7 +895,7 @@ if ("serviceWorker" in navigator) {
   function apply(t){
     if(t==='dark'){ document.documentElement.setAttribute('data-theme','dark'); }
     else { document.documentElement.removeAttribute('data-theme'); }
-    var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content', t==='dark' ? '#0b0e11' : '#f6f8f6');
+    var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content', t==='dark' ? '#0b0e11' : '#092240');
     try{ localStorage.setItem(KEY,t); }catch(e){}
     paint();
     if(window.__redrawChart) window.__redrawChart();
