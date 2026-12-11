@@ -281,6 +281,103 @@ html:not([data-theme="dark"]) .more-btn.has-active{background:transparent;color:
 html:not([data-theme="dark"]) .notice{background:var(--chip-bg);border-color:var(--line2)}
 /* الزمردي لون الحكم الشرعي داخل البطاقات */
 html:not([data-theme="dark"]) .pure{background:rgba(4,120,87,.10);border-color:rgba(4,120,87,.55)}
+
+/* ===== v11 — ألوان متعددة فوق الكحلي الهجين (طلب المالك 2026-12-11) ===== */
+/* شريط لوني رفيع أسفل الرأس الكحلي */
+html:not([data-theme="dark"]) header{border-bottom:0;background-color:var(--header-bg);
+background-image:linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7,#7c3aed);
+background-size:100% 3px;background-repeat:no-repeat;background-position:bottom}
+.logo{background:linear-gradient(135deg,#0d9488,#0284c7 55%,#7c3aed)}
+/* بطل الشاشة الأولى: توهجات لونية ناعمة */
+html:not([data-theme="dark"]) .hero{background:
+radial-gradient(420px 220px at 88% -10%,rgba(20,184,166,.20),transparent 65%),
+radial-gradient(420px 220px at 8% -10%,rgba(2,132,199,.18),transparent 65%),
+radial-gradient(380px 200px at 50% 115%,rgba(245,158,11,.16),transparent 65%),var(--panel)}
+.hero .gold{background:linear-gradient(90deg,#d97706,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .em{background:linear-gradient(90deg,#0d9488,#0284c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* بلاطات القرار الأربع — كل واحدة بلونها */
+.decision-tile{border-top:4px solid var(--line2)}
+.decision-tile:nth-child(1){border-top-color:#14b8a6;background:linear-gradient(165deg,#e6f7f4,#ffffff 62%)}
+.decision-tile:nth-child(2){border-top-color:#10b981;background:linear-gradient(165deg,#e5f6ee,#ffffff 62%)}
+.decision-tile:nth-child(3){border-top-color:#f59e0b;background:linear-gradient(165deg,#fdf3e0,#ffffff 62%)}
+.decision-tile:nth-child(4){border-top-color:#0284c7;background:linear-gradient(165deg,#e4f2fb,#ffffff 62%)}
+.decision-tile .dt-ic{color:#ffffff;border-color:transparent;box-shadow:0 6px 14px rgba(11,37,69,.18)}
+.decision-tile:nth-child(1) .dt-ic{background:linear-gradient(135deg,#2dd4bf,#0d9488)}
+.decision-tile:nth-child(2) .dt-ic{background:linear-gradient(135deg,#34d399,#059669)}
+.decision-tile:nth-child(3) .dt-ic{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.decision-tile:nth-child(4) .dt-ic{background:linear-gradient(135deg,#38bdf8,#0369a1)}
+.decision-tile:nth-child(1):hover,.decision-tile:nth-child(1):focus-visible{border-color:#14b8a6}
+.decision-tile:nth-child(2):hover,.decision-tile:nth-child(2):focus-visible{border-color:#10b981}
+.decision-tile:nth-child(3):hover,.decision-tile:nth-child(3):focus-visible{border-color:#f59e0b}
+.decision-tile:nth-child(4):hover,.decision-tile:nth-child(4):focus-visible{border-color:#0284c7}
+/* شريط الثقة — شارات ملونة */
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(1){background:#d7f0ec;color:#0b5f57}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(2){background:#dbeafe;color:#1e40af}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(3){background:#fef3c7;color:#92400e}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(4){background:#ede9fe;color:#5b21b6}
+/* بطاقات الأسواق — شريط علوي متدرج وصبغة خفيفة بلون السوق */
+.mkt:before{height:6px;background:linear-gradient(90deg,var(--ac,#fff),transparent 130%)}
+html:not([data-theme="dark"]) .mkt.us{background:linear-gradient(170deg,#e8f4fc,#ffffff 58%)}
+html:not([data-theme="dark"]) .mkt.sa{background:linear-gradient(170deg,#e6f6ee,#ffffff 58%)}
+html:not([data-theme="dark"]) .mkt.eg{background:linear-gradient(170deg,#fdf3e0,#ffffff 58%)}
+html:not([data-theme="dark"]) .mkt.crypto{background:linear-gradient(170deg,#fdf0e2,#ffffff 58%)}
+.mkt.us h3{color:#0369a1}.mkt.sa h3{color:#047857}.mkt.eg h3{color:#b45309}.mkt.crypto h3{color:#c2410c}
+/* أيقونات عناوين الأقسام — لون لكل قسم */
+section h2 .ic{color:#ffffff;border-color:transparent;box-shadow:0 5px 12px rgba(11,37,69,.16)}
+#sec-markets h2 .ic{background:linear-gradient(135deg,#14b8a6,#092240)}
+#sec-chart h2 .ic{background:linear-gradient(135deg,#38bdf8,#0369a1)}
+#sec-screen h2 .ic{background:linear-gradient(135deg,#34d399,#047857)}
+#sec-purify h2 .ic{background:linear-gradient(135deg,#fbbf24,#d97706)}
+#sec-paper h2 .ic{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
+#sec-auto h2 .ic{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+#sec-fiq h2 .ic{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}
+#sec-zakat h2 .ic{background:linear-gradient(135deg,#f59e0b,#b45309)}
+#sec-news h2 .ic{background:linear-gradient(135deg,#fb7185,#be123c)}
+#sec-demo h2 .ic{background:linear-gradient(135deg,#c084fc,#7e22ce)}
+#sec-refs h2 .ic{background:linear-gradient(135deg,#94a3b8,#475569)}
+/* شارات/بطاقات الأحكام — حد جانبي ملون واضح */
+.pure{border-inline-start:5px solid #059669}
+.mixed{border-inline-start:5px solid #f59e0b}
+.bad{border-inline-start:5px solid #e11d48}
+html:not([data-theme="dark"]) .mixed{background:rgba(245,158,11,.10);border-color:rgba(217,119,6,.5)}
+html:not([data-theme="dark"]) .bad{background:rgba(225,29,72,.07);border-color:rgba(225,29,72,.45)}
+/* مؤشرات KPI ملونة بالتناوب */
+.kpis .kpi:nth-child(1) .v{color:#0f766e}.kpis .kpi:nth-child(2) .v{color:#0369a1}
+.kpis .kpi:nth-child(3) .v{color:#b45309}.kpis .kpi:nth-child(4) .v{color:#6d28d9}
+.kpis .kpi:nth-child(5) .v{color:#be123c}.kpis .kpi:nth-child(6) .v{color:#047857}
+/* أنواع الذكاء المالي وأيقوناته بالتناوب */
+.fiq-types .fiq-type:nth-child(1) .tic{background:linear-gradient(135deg,#2dd4bf,#0d9488);color:#fff;border-color:transparent}
+.fiq-types .fiq-type:nth-child(2) .tic{background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff;border-color:transparent}
+.fiq-types .fiq-type:nth-child(3) .tic{background:linear-gradient(135deg,#34d399,#059669);color:#fff;border-color:transparent}
+.fiq-types .fiq-type:nth-child(4) .tic{background:linear-gradient(135deg,#fbbf24,#d97706);color:#fff;border-color:transparent}
+.fiq-types .fiq-type:nth-child(5) .tic{background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;border-color:transparent}
+.fiq-types .fiq-type:nth-child(6) .tic{background:linear-gradient(135deg,#fb7185,#be123c);color:#fff;border-color:transparent}
+.fiq-bar .fill{background:linear-gradient(90deg,#14b8a6,#0284c7,#7c3aed)}
+/* تبويبات الأخبار وقائمة المزيد */
+.news-tab.active{background:linear-gradient(135deg,#fb7185,#be123c);color:#ffffff;border-color:transparent}
+.more-panel a .ic{color:#ffffff;border-color:transparent}
+.more-panel a:nth-child(1) .ic{background:linear-gradient(135deg,#38bdf8,#0369a1)}
+.more-panel a:nth-child(2) .ic{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.more-panel a:nth-child(3) .ic{background:linear-gradient(135deg,#c084fc,#7e22ce)}
+.more-panel a:nth-child(4) .ic{background:linear-gradient(135deg,#94a3b8,#475569)}
+.more-panel a:nth-child(5) .ic{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}
+.more-panel a:nth-child(6) .ic{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.more-panel a:nth-child(7) .ic{background:linear-gradient(135deg,#fb7185,#be123c)}
+/* أزرار رئيسية بتدرج أغنى */
+html:not([data-theme="dark"]) button:not(.secondary):not(.theme-toggle):not(.more-btn):not(.news-tab){
+background:linear-gradient(135deg,#14b8a6,#0284c7)}
+/* الليلي الذهبي — لمسات ملونة خفيفة فقط */
+html[data-theme="dark"] .decision-tile:nth-child(1){background:linear-gradient(165deg,rgba(20,184,166,.16),var(--panel) 62%)}
+html[data-theme="dark"] .decision-tile:nth-child(2){background:linear-gradient(165deg,rgba(16,185,129,.16),var(--panel) 62%)}
+html[data-theme="dark"] .decision-tile:nth-child(3){background:linear-gradient(165deg,rgba(245,158,11,.16),var(--panel) 62%)}
+html[data-theme="dark"] .decision-tile:nth-child(4){background:linear-gradient(165deg,rgba(2,132,199,.18),var(--panel) 62%)}
+html[data-theme="dark"] .trust-strip .chip:nth-child(1){background:rgba(20,184,166,.16);color:#5eead4}
+html[data-theme="dark"] .trust-strip .chip:nth-child(2){background:rgba(56,189,248,.16);color:#7dd3fc}
+html[data-theme="dark"] .trust-strip .chip:nth-child(3){background:rgba(240,185,11,.16);color:#f8d33a}
+html[data-theme="dark"] .trust-strip .chip:nth-child(4){background:rgba(167,139,250,.18);color:#c4b5fd}
+html[data-theme="dark"] .hero{background:
+radial-gradient(420px 220px at 88% -10%,rgba(240,185,11,.14),transparent 65%),
+radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var(--panel)}
 </style>
 </head>
 <body>
@@ -301,7 +398,7 @@ html:not([data-theme="dark"]) .pure{background:rgba(4,120,87,.10);border-color:r
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v10 — قبل الإطلاق</span>
+  <span class="badge">معاينة v11 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>

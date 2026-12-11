@@ -119,6 +119,87 @@ html:not([data-theme="dark"]) header nav a:hover{color:#2dd4bf}
 html:not([data-theme="dark"]) .theme-toggle{background:rgba(255,255,255,.10);color:#ffffff;border-color:rgba(255,255,255,.35)}
 html:not([data-theme="dark"]) .cta{box-shadow:0 8px 20px rgba(13,148,136,.30)}
 html:not([data-theme="dark"]) .verdict .badge{background:rgba(4,120,87,.12);color:#04402c}
+
+/* ===== v11 — ألوان متعددة فوق الكحلي الهجين (طلب المالك 2026-12-11) ===== */
+html:not([data-theme="dark"]) header{border-bottom:0;background-color:var(--header-bg);
+background-image:linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7,#7c3aed);
+background-size:100% 3px;background-repeat:no-repeat;background-position:bottom}
+.logo{background:linear-gradient(135deg,#0d9488,#0284c7 55%,#7c3aed)}
+/* البطل: توهجات لونية ناعمة + عنوان متدرج */
+html:not([data-theme="dark"]) body{background:
+radial-gradient(560px 300px at 92% 0%,rgba(20,184,166,.16),transparent 65%),
+radial-gradient(560px 300px at 4% 0%,rgba(2,132,199,.15),transparent 65%),
+radial-gradient(520px 280px at 50% 420px,rgba(245,158,11,.12),transparent 65%),var(--bg)}
+.hero .kicker{background:linear-gradient(90deg,#d7f0ec,#dbeafe);color:#0b4f57}
+.hero h1 .em{background:linear-gradient(90deg,#0d9488,#0284c7,#7c3aed);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .hero h1 .em{background:linear-gradient(90deg,#f8d33a,#f0b90b);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+/* بطاقة الحكم: شريط علوي متدرج وعدادات ملونة */
+.verdict{border-top:5px solid transparent;
+background:linear-gradient(var(--panel),var(--panel)) padding-box,
+linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7) border-box}
+.verdict .meter:nth-of-type(1) .fill{background:linear-gradient(90deg,#38bdf8,#0369a1)}
+.verdict .meter:nth-of-type(2) .fill{background:linear-gradient(90deg,#2dd4bf,#0f766e)}
+.verdict .meter:nth-of-type(3) .fill{background:linear-gradient(90deg,#fbbf24,#d97706)}
+/* شريط الإثبات: حد علوي ولون لكل عنصر */
+.proof .p{border-top:4px solid var(--line2)}
+.proof .p:nth-child(1){border-top-color:#14b8a6}.proof .p:nth-child(1) b{color:#0f766e}
+.proof .p:nth-child(2){border-top-color:#0284c7}.proof .p:nth-child(2) b{color:#0369a1}
+.proof .p:nth-child(3){border-top-color:#f59e0b}.proof .p:nth-child(3) b{color:#b45309}
+.proof .p:nth-child(4){border-top-color:#7c3aed}.proof .p:nth-child(4) b{color:#6d28d9}
+/* عناوين الأقسام: خط متدرج أسفل العنوان */
+section h2:after{content:"";display:block;width:84px;height:4px;border-radius:99px;margin:10px auto 0;
+background:linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7)}
+/* خطوات كيف تعمل */
+#how .step:nth-child(1) .num{background:linear-gradient(135deg,#2dd4bf,#0d9488);color:#fff}
+#how .step:nth-child(2) .num{background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff}
+#how .step:nth-child(3) .num{background:linear-gradient(135deg,#fbbf24,#d97706);color:#fff}
+#how .step:nth-child(1){border-top:4px solid #14b8a6}
+#how .step:nth-child(2){border-top:4px solid #0284c7}
+#how .step:nth-child(3){border-top:4px solid #f59e0b}
+/* المزايا الست: أيقونة وحد بلون لكل بطاقة */
+#features .card{border-top:4px solid var(--line2)}
+#features .card .ic{color:#ffffff;box-shadow:0 6px 14px rgba(11,37,69,.18)}
+#features .card:nth-child(1){border-top-color:#10b981}#features .card:nth-child(1) .ic{background:linear-gradient(135deg,#34d399,#047857)}
+#features .card:nth-child(2){border-top-color:#f59e0b}#features .card:nth-child(2) .ic{background:linear-gradient(135deg,#fbbf24,#d97706)}
+#features .card:nth-child(3){border-top-color:#7c3aed}#features .card:nth-child(3) .ic{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+#features .card:nth-child(4){border-top-color:#14b8a6}#features .card:nth-child(4) .ic{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
+#features .card:nth-child(5){border-top-color:#0284c7}#features .card:nth-child(5) .ic{background:linear-gradient(135deg,#38bdf8,#0369a1)}
+#features .card:nth-child(6){border-top-color:#e11d48}#features .card:nth-child(6) .ic{background:linear-gradient(135deg,#fb7185,#be123c)}
+/* الثقة والحوكمة: حد جانبي ملون */
+#trust .card{border-inline-start:5px solid var(--line2)}
+#trust .card:nth-child(1){border-inline-start-color:#14b8a6}
+#trust .card:nth-child(2){border-inline-start-color:#f59e0b}
+#trust .card:nth-child(3){border-inline-start-color:#e11d48}
+#trust .card:nth-child(4){border-inline-start-color:#0284c7}
+/* الطبقة المجانية وقائمة الانتظار: صبغات ناعمة */
+html:not([data-theme="dark"]) .free{background:linear-gradient(165deg,#e6f7f4,#ffffff 62%);border-color:#14b8a6}
+html:not([data-theme="dark"]) .wait{background:linear-gradient(165deg,#e4f2fb,#ffffff 62%);border-top:4px solid #0284c7}
+.free li::marker{color:#0d9488}
+.free li:nth-child(2)::marker{color:#d97706}
+.free li:nth-child(3)::marker{color:#0284c7}
+.free li:nth-child(4)::marker{color:#7c3aed}
+/* الأسئلة الشائعة */
+.faq details{border-inline-start:4px solid #14b8a6}
+.faq details:nth-of-type(2){border-inline-start-color:#0284c7}
+.faq details:nth-of-type(3){border-inline-start-color:#f59e0b}
+.faq details:nth-of-type(4){border-inline-start-color:#10b981}
+.faq details:nth-of-type(5){border-inline-start-color:#7c3aed}
+.faq details:nth-of-type(6){border-inline-start-color:#e11d48}
+/* النداء الختامي: تدرج غني من الكحلي إلى التركوازي */
+.final-cta{background:linear-gradient(135deg,#092240,#0d5c63 45%,#0d9488 80%,#10b981);color:#ffffff}
+.final-cta .cta{background:linear-gradient(135deg,#fbbf24,#d97706);color:#ffffff;
+box-shadow:0 10px 24px rgba(217,119,6,.35)}
+/* شارات ثقة ملونة */
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(1){background:#d7f0ec;color:#0b5f57}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(2){background:#dbeafe;color:#1e40af}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(3){background:#fef3c7;color:#92400e}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(4){background:#ede9fe;color:#5b21b6}
+html[data-theme="dark"] .trust-strip .chip:nth-child(1){background:rgba(20,184,166,.16);color:#5eead4}
+html[data-theme="dark"] .trust-strip .chip:nth-child(2){background:rgba(56,189,248,.16);color:#7dd3fc}
+html[data-theme="dark"] .trust-strip .chip:nth-child(3){background:rgba(240,185,11,.16);color:#f8d33a}
+html[data-theme="dark"] .trust-strip .chip:nth-child(4){background:rgba(167,139,250,.18);color:#c4b5fd}
 </style>
 </head>
 <body>
