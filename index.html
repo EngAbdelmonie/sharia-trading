@@ -378,6 +378,17 @@ html[data-theme="dark"] .trust-strip .chip:nth-child(4){background:rgba(167,139,
 html[data-theme="dark"] .hero{background:
 radial-gradient(420px 220px at 88% -10%,rgba(240,185,11,.14),transparent 65%),
 radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var(--panel)}
+
+/* ===== v12 — جداول القوائم المرجعية (استيراد السعودية ومصر) ===== */
+#sec-refs h3{font-size:16px;margin:18px 0 4px}
+.ref-badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;border:1px solid var(--line)}
+.ref-pure{background:rgba(4,120,87,.12);color:var(--emerald2);border-color:rgba(4,120,87,.5)}
+.ref-mixed{background:rgba(245,158,11,.13);color:var(--gold2);border-color:rgba(217,119,6,.5)}
+.ref-member{background:rgba(2,132,199,.12);color:var(--blue);border-color:rgba(2,132,199,.5)}
+.ref-none{background:var(--chip-bg);color:var(--muted)}
+#sec-refs details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--deep)}
+#sec-refs summary{cursor:pointer;font-weight:800;font-size:14px}
+#sec-refs td.sym{font-weight:800;direction:ltr}
 </style>
 </head>
 <body>
@@ -398,7 +409,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v11 — قبل الإطلاق</span>
+  <span class="badge">معاينة v12 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -543,9 +554,85 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   </section>
 
   <section id="sec-refs">
-    <h2><span class="ic">☰</span> القوائم المرجعية</h2>
-    <p>السعودية: تصنيف مركز المقاصد بإشراف د. محمد العصيمي (دراسة قوائم 2025، منشورة أكتوبر 2026): 382 شركة وصندوقًا — 286 نقية، 80 مختلطة، 15 غير متوافقة، وأرامكو بحكم خاص، والبنوك خارج الدراسة. مصر: مؤشر EGX33 الشرعي الرسمي (33 شركة). <b>تصنيف كل سهم بالاسم غير مُدخل في هذه النسخة</b> لأنه غير موثق فرديًا في مصادرنا بعد — تُستورد القوائم من مصادرها الرسمية عبر قوالب CSV المرافقة، ولا يُعتمد أي تصنيف غير موثق.</p>
-    <p class="small">الملفات المرافقة: reference-saudi-template.csv · reference-egx33-template.csv · reference-lists.md</p>
+    <h2><span class="ic">☰</span> القوائم المرجعية — السعودية ومصر</h2>
+    <p>استُوردت القائمتان باعتماد المالك من مصدريهما الموثقين، وكل تصنيف هنا <b>منسوب لمصدره وتاريخه</b> — وهو اجتهاد جهة متخصصة بمنهجية منشورة، <b>ليس فتوى</b> من هذه الأداة ولا حكمًا منها. <b>التداول الورقي السعودي والمصري لم يُفتح بعد</b> — فتحه لكل سوق قرار مالك منفصل؛ هذه القوائم مرجع تصنيف فقط حتى يصدر ذلك القرار.</p>
+
+    <h3>🇸🇦 السعودية — رموزنا العشرة وفق دراسة مركز المقاصد</h3>
+    <p class="small">المصدر: مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)، منشورة 22 أكتوبر 2026. الدراسة شملت 382 شركة وصندوقًا: 286 نقية، 80 مختلطة، 15 غير متوافقة، وأرامكو بقسم «شركات القطاع العام» (فقرة 18 من المنهجية)، والبنوك خارج الدراسة. التطهير مبلغ سنوي لكل سهم بالريال كما نشرته الدراسة.</p>
+    <table class="stack">
+      <tr class="hrow"><th>الرمز</th><th>الشركة</th><th>التصنيف وفق الدراسة</th><th>التطهير السنوي/سهم</th></tr>
+<tr><td class="sym" data-label="الرمز">1120</td><td data-label="الشركة">مصرف الراجحي</td><td data-label="التصنيف"><span class="ref-badge ref-none">بيانات ناقصة — بنك خارج الدراسة</span></td><td data-label="التطهير السنوي/سهم">—</td></tr>
+<tr><td class="sym" data-label="الرمز">1180</td><td data-label="الشركة">البنك الأهلي السعودي</td><td data-label="التصنيف"><span class="ref-badge ref-none">بيانات ناقصة — بنك خارج الدراسة</span></td><td data-label="التطهير السنوي/سهم">—</td></tr>
+<tr><td class="sym" data-label="الرمز">1211</td><td data-label="الشركة">معادن (شركة التعدين العربية السعودية)</td><td data-label="التصنيف"><span class="ref-badge ref-mixed">مختلطة</span></td><td data-label="التطهير السنوي/سهم">0.21 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">2010</td><td data-label="الشركة">سابك</td><td data-label="التصنيف"><span class="ref-badge ref-mixed">مختلطة</span></td><td data-label="التطهير السنوي/سهم">0.39 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">2020</td><td data-label="الشركة">سابك للمغذيات الزراعية</td><td data-label="التصنيف"><span class="ref-badge ref-pure">نقية</span></td><td data-label="التطهير السنوي/سهم">0.02 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">2222</td><td data-label="الشركة">أرامكو السعودية</td><td data-label="التصنيف"><span class="ref-badge ref-none">شركات القطاع العام — حكم خاص (فقرة 18) — بيانات ناقصة للتداول</span></td><td data-label="التطهير السنوي/سهم">0.05 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">2280</td><td data-label="الشركة">المراعي</td><td data-label="التصنيف"><span class="ref-badge ref-pure">نقية</span></td><td data-label="التطهير السنوي/سهم">0.02 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">4002</td><td data-label="الشركة">المواساة للخدمات الطبية</td><td data-label="التصنيف"><span class="ref-badge ref-mixed">مختلطة</span></td><td data-label="التطهير السنوي/سهم">0.14 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">5110</td><td data-label="الشركة">السعودية للطاقة</td><td data-label="التصنيف"><span class="ref-badge ref-mixed">مختلطة</span></td><td data-label="التطهير السنوي/سهم">0.04 ريال</td></tr>
+<tr><td class="sym" data-label="الرمز">7010</td><td data-label="الشركة">الاتصالات السعودية (stc)</td><td data-label="التصنيف"><span class="ref-badge ref-pure">نقية</span></td><td data-label="التطهير السنوي/سهم">0.03 ريال</td></tr>
+    </table>
+    <p class="small">البنكان (1120 الراجحي و1180 الأهلي) خارج دراسة المقاصد أصلًا — «بيانات ناقصة» عندنا لا تعني غير متوافق، بل لا تصنيف مستورد لهما بعد. وأرامكو (2222) بحكم خاص لشركات القطاع العام وتطهير منشور 0.05 ريال، وهي «بيانات ناقصة للتداول» حتى يحسم المالك معاملتها.</p>
+
+    <h3>🇪🇬 مصر — رموزنا التسعة وفق مؤشر EGX33 Shariah</h3>
+    <p class="small">المصدر: البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026 السارية من 1 سبتمبر 2026 (أُضيف Gourmet Egypt ومستشفى كليوباترا، وحُذف CIRA Edu وObour Land). المؤشر 33 شركة / 34 ورقة مالية (بنك فيصل بفئتين). لا مبلغ تطهير رسميًا من البورصة — يبقى فارغًا عندنا ولا نستخدم حسابات اجتهادية من مواقع ثالثة. المكونات منقولة من مرآة egxbot.com المحدثة 2026-12-12 ومتحقق منها مقابل بيانَي مراجعة فبراير وسبتمبر 2026 الرسميين؛ صفحة مكونات البورصة المباشرة لم نصلها بعد.</p>
+    <table class="stack">
+      <tr class="hrow"><th>الكود</th><th>الشركة</th><th>التصنيف وفق المؤشر</th><th>التطهير</th></tr>
+<tr><td class="sym" data-label="الكود">ETEL</td><td data-label="الشركة">المصرية للاتصالات</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td><td data-label="التطهير">— لا مبلغ رسمي</td></tr>
+<tr><td class="sym" data-label="الكود">TMGH</td><td data-label="الشركة">مجموعة طلعت مصطفى</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td><td data-label="التطهير">— لا مبلغ رسمي</td></tr>
+<tr><td class="sym" data-label="الكود">JUFO</td><td data-label="الشركة">جهينة</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td><td data-label="التطهير">— لا مبلغ رسمي</td></tr>
+<tr><td class="sym" data-label="الكود">ABUK</td><td data-label="الشركة">Abu Qir Fertilizers & Chemical Industries Company (S.A.E)</td><td data-label="التصنيف"><span class="ref-badge ref-none">خارج المؤشر — بلا حكم</span></td><td data-label="التطهير">—</td></tr>
+<tr><td class="sym" data-label="الكود">COMI</td><td data-label="الشركة">Commercial International Bank Egypt (CIB) S.A.E.</td><td data-label="التصنيف"><span class="ref-badge ref-none">خارج المؤشر — بلا حكم</span></td><td data-label="التطهير">—</td></tr>
+<tr><td class="sym" data-label="الكود">EAST</td><td data-label="الشركة">Eastern Company S.A.E</td><td data-label="التصنيف"><span class="ref-badge ref-none">خارج المؤشر — بلا حكم</span></td><td data-label="التطهير">—</td></tr>
+<tr><td class="sym" data-label="الكود">FWRY</td><td data-label="الشركة">Fawry for Banking Technology and Electronic Payments S.A.E.</td><td data-label="التصنيف"><span class="ref-badge ref-none">خارج المؤشر — بلا حكم</span></td><td data-label="التطهير">—</td></tr>
+<tr><td class="sym" data-label="الكود">HRHO</td><td data-label="الشركة">EFG Holding Company S.A.E</td><td data-label="التصنيف"><span class="ref-badge ref-none">خارج المؤشر — بلا حكم</span></td><td data-label="التطهير">—</td></tr>
+<tr><td class="sym" data-label="الكود">SWDY</td><td data-label="الشركة">El Sewedy Electric Company</td><td data-label="التصنيف"><span class="ref-badge ref-none">خارج المؤشر — بلا حكم</span></td><td data-label="التطهير">—</td></tr>
+    </table>
+    <p class="small">«خارج المؤشر — بلا حكم» لا تعني غير متوافق شرعيًا: المؤشر يختار أكثر 33 شركة سيولة من المتوافقة، فغير العضو غير مُقيَّم في هذا المؤشر فحسب. أسماء الرموز الستة خارج المؤشر بالإنجليزية كما هي في بيانات أسعارنا الموثقة.</p>
+
+    <details>
+      <summary>مكونات EGX33 كاملة — 34 ورقة (33 شركة) — اضغط للعرض</summary>
+      <table class="stack">
+        <tr class="hrow"><th>الكود</th><th>الشركة</th><th>التصنيف</th></tr>
+<tr><td class="sym" data-label="الكود">ORAS</td><td data-label="الشركة">أوراسكوم للإنشاء</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">MPCO</td><td data-label="الشركة">المنصورة للدواجن</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ETEL</td><td data-label="الشركة">المصرية للاتصالات</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">MTIE</td><td data-label="الشركة">إم إم جروب</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">TMGH</td><td data-label="الشركة">مجموعة طلعت مصطفى</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ISPH</td><td data-label="الشركة">ابن سينا فارما</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ARCC</td><td data-label="الشركة">العربية للأسمنت</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">SAUD</td><td data-label="الشركة">بنك البركة مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">SKPC</td><td data-label="الشركة">سيدي كرير للبتروكيماويات</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">AMOC</td><td data-label="الشركة">الإسكندرية للزيوت المعدنية</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ORHD</td><td data-label="الشركة">أوراسكوم للتنمية مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">PHDC</td><td data-label="الشركة">بالم هيلز</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ORWE</td><td data-label="الشركة">النساجون الشرقيون</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ETRS</td><td data-label="الشركة">إيجيترانس</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">JUFO</td><td data-label="الشركة">جهينة</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ATQA</td><td data-label="الشركة">مصر الوطنية للصلب (عتاقة)</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">EGAL</td><td data-label="الشركة">مصر للألومنيوم</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">EFID</td><td data-label="الشركة">إيديتا</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">CLHO</td><td data-label="الشركة">مستشفى كليوباترا</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">EFIH</td><td data-label="الشركة">إي فاينانس</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">OCDI</td><td data-label="الشركة">سوديك</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">GOUR</td><td data-label="الشركة">جورميه مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ADIB</td><td data-label="الشركة">مصرف أبوظبي الإسلامي مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">MCQE</td><td data-label="الشركة">مصر للأسمنت قنا</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">MASR</td><td data-label="الشركة">مدينة مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ICFC</td><td data-label="الشركة">الدولية للأسمدة والكيماويات</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">LCSW</td><td data-label="الشركة">ليسيكو مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">RMDA</td><td data-label="الشركة">راميدا</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">ACGC</td><td data-label="الشركة">العربية لحليج الأقطان</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">IFAP</td><td data-label="الشركة">الدولية للمحاصيل الزراعية</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">EGAS</td><td data-label="الشركة">غاز مصر</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">RACC</td><td data-label="الشركة">راية لخدمات مراكز الاتصالات</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">FAIT</td><td data-label="الشركة">بنك فيصل الإسلامي (جنيه)</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+<tr><td class="sym" data-label="الكود">FAITA</td><td data-label="الشركة">بنك فيصل الإسلامي (دولار)</td><td data-label="التصنيف"><span class="ref-badge ref-member">مكوّن EGX33</span></td></tr>
+      </table>
+      <p class="small">المصدر والتاريخ كما في الجدول أعلاه: البورصة المصرية — EGX33 Shariah، مراجعة سبتمبر 2026 سارية من 1 سبتمبر 2026. بنك فيصل بورقتين: FAIT بالجنيه وFAITA بالدولار.</p>
+    </details>
+
+    <p class="small">إخلاءات: التصنيفات اجتهاد جهاتها المسماة بمنهجيات منشورة تختلف عن معيار AAOIFI 21 الذي تفرز به الأداة أمريكا — تُعرض كما هي ولا تُدمج في رقم واحد. إعادة نشر القائمتين داخل منتج تجاري تحتاج إذنًا مكتوبًا من مركز المقاصد وترخيص مؤشرات البورصة المصرية قبل أي بيع. الملفات المرافقة: reference-saudi-template.csv · reference-egx33-template.csv · reference-lists.md · reference-lists-data.js</p>
   </section>
 
   <section id="sec-fiq">
