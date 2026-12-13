@@ -390,6 +390,26 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
 #sec-refs details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--deep)}
 #sec-refs summary{cursor:pointer;font-weight:800;font-size:14px}
 #sec-refs td.sym{font-weight:800;direction:ltr}
+
+/* ===== v15 — رادار انقلاب الحكم (اعتماد مالك 2026-12-13) ===== */
+#sec-radar .radar-alert{border:1px solid rgba(220,38,38,.55);background:linear-gradient(160deg,rgba(220,38,38,.12),rgba(245,158,11,.10));border-radius:14px;padding:12px 14px;margin:10px 0}
+#sec-radar .radar-near{border:1px solid rgba(217,119,6,.55);background:linear-gradient(160deg,rgba(245,158,11,.14),rgba(20,184,166,.08));border-radius:14px;padding:12px 14px;margin:10px 0}
+#sec-radar .radar-ok{border:1px solid rgba(4,120,87,.45);background:linear-gradient(160deg,rgba(16,185,129,.10),rgba(2,132,199,.07));border-radius:14px;padding:12px 14px;margin:10px 0}
+#sec-radar details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--deep)}
+#sec-radar summary{cursor:pointer;font-weight:800;font-size:15px}
+.radar-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.radar-row:last-child{border-bottom:none}
+.radar-row .sym{font-weight:900;direction:ltr;min-width:64px}
+.radar-row .nm{flex:1 1 160px;font-size:13.5px;color:var(--muted)}
+.radar-watch{border:1px solid var(--line2);background:var(--chip-bg);color:var(--text);border-radius:999px;padding:5px 14px;font-weight:800;font-size:12.5px;cursor:pointer}
+.radar-watch.on{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff;border-color:transparent}
+.radar-dist{flex:1 1 100%;font-size:12.5px;color:var(--muted);line-height:1.9}
+.radar-dist b{color:var(--text)}
+.radar-bar{height:7px;border-radius:99px;background:var(--chip-bg);overflow:hidden;margin:2px 0 6px}
+.radar-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#10b981)}
+.radar-bar i.near{background:linear-gradient(90deg,#f59e0b,#dc2626)}
+.radar-log{font-size:13px;line-height:2}
+.radar-log .dt{color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
@@ -410,7 +430,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v14 — قبل الإطلاق</span>
+  <span class="badge">معاينة v15 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -424,6 +444,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <a data-nav data-sec="sec-purify" href="#sec-purify" role="menuitem"><span class="ic">✦</span> حاسبة التطهير</a>
   <a data-nav data-sec="sec-demo" href="#sec-demo" role="menuitem"><span class="ic">◆</span> وضع Demo التجريبي</a>
   <a data-nav data-sec="sec-refs" href="#sec-refs" role="menuitem"><span class="ic">☰</span> القوائم المرجعية</a>
+  <a data-nav data-sec="sec-radar" href="#sec-radar" role="menuitem"><span class="ic">◎</span> رادار انقلاب الحكم</a>
   <a data-nav data-sec="sec-fiq" href="#sec-fiq" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3 7v2h18V7L12 2.5z"/><path d="M5 9v8M9.7 9v8M14.3 9v8M19 9v8"/><path d="M3 20.5h18"/></svg></span> الذكاء المالي</a>
   <a data-nav data-sec="sec-zakat" href="#sec-zakat" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg></span> زكاة المال</a>
   <a data-nav data-sec="sec-news" href="#sec-news" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span> أخبار السوق</a>
@@ -634,6 +655,20 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
     </details>
 
     <p class="small">إخلاءات: التصنيفات اجتهاد جهاتها المسماة بمنهجيات منشورة تختلف عن معيار AAOIFI 21 الذي تفرز به الأداة أمريكا — تُعرض كما هي ولا تُدمج في رقم واحد. إعادة نشر القائمتين داخل منتج تجاري تحتاج إذنًا مكتوبًا من مركز المقاصد وترخيص مؤشرات البورصة المصرية قبل أي بيع. الملفات المرافقة: reference-saudi-template.csv · reference-egx33-template.csv · reference-lists.md · reference-lists-data.js</p>
+  </section>
+
+
+  <section id="sec-radar">
+    <h2><span class="ic">◎</span> رادار انقلاب الحكم</h2>
+    <p>تابع أسهمًا من أكواننا المصنفة في الأسواق الثلاثة، فينبهك الرادار داخل التطبيق إذا <b>تغيّر تصنيف</b> سهم متابَع بين لقطة فرز وأخرى، ويحذّرك مبكرًا عند <b>قرب الانقلاب</b> بالأرقام: كم تبقّى على حدود AAOIFI (ديون 30٪ · ودائع 30٪ · دخل غير مباح 5٪) حيث تتوفر النسب. قائمتك وسجلّك على <b>جهازك فقط</b> — لا خادم ولا حساب.</p>
+    <p class="small">⚠️ الرادار يعرض تغيّر التصنيف والمسافة عن الحد فقط — <b>لا توصية بيع أو شراء أبدًا</b>، والفرز الآلي والتصنيفات المنسوبة لمصادرها <b>ليست فتوى</b>. إنذار «قرب الانقلاب» يظهر عند بلوغ أي نسبة 80٪ من حدّها فأكثر. النسب الرقمية لأمريكا فقط (SEC EDGAR)؛ السعودية ومصر تصنيفات بلا نسب منشورة عندنا فلا إنذار رقمي لهما.</p>
+    <div id="radarAlerts"></div>
+    <h3 style="font-size:16px;margin:16px 0 4px">⭐ قائمة متابعتك</h3>
+    <div id="radarWatched"></div>
+    <div id="radarMarkets"></div>
+    <h3 style="font-size:16px;margin:18px 0 4px">🗂️ سجل التغيّرات — مؤرخ ولا يُحذف</h3>
+    <div id="radarLog" class="radar-log"></div>
+    <p class="small" id="radarMeta"></p>
   </section>
 
   <section id="sec-fiq">
@@ -1524,6 +1559,161 @@ function newsLive(m) {
 }
 renderNews();
 newsLive("us");
+</script>
+
+<script>
+/* ===== رادار انقلاب الحكم v15 — اعتماد مالك 2026-12-13 =====
+   قائمة متابعة وسجل على جهاز المستخدم فقط (localStorage). تنبيه عند تغيّر
+   تصنيف رمز متابَع بين لقطات الفرز المدمجة في التطبيق، وإنذار قرب الانقلاب
+   بالأرقام على حدود AAOIFI حيث تتوفر النسب. لا توصية بيع/شراء، وليس فتوى. */
+var RADAR_SNAPSHOT = {"builtAt": "2026-12-13", "note": "لقطة فرز محفوظة في التطبيق — تُقارن بما رآه جهازك في اللقطة السابقة. نسب أمريكا من SEC EDGAR (الودائع وكيل علوي متحفظ: نقدية + استثمارات قصيرة الأجل). السعودية ومصر تصنيفات منسوبة لمصادرها بلا نسب منشورة عندنا، فلا إنذار رقمي لهما.", "items": [{"id": "US:NVDA", "market": "US", "symbol": "NVDA", "name": "NVIDIA CORP", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.002685, "deposits": 0.003362, "np": 0.010651}, "purification": null}, {"id": "US:GOOGL", "market": "US", "symbol": "GOOGL", "name": "Alphabet Inc.", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.013875, "deposits": 0.035856, "np": 0.010766}, "purification": null}, {"id": "US:AMZN", "market": "US", "symbol": "AMZN", "name": "AMAZON.COM, INC.", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.024945, "deposits": 0.044573, "np": 0.006111}, "purification": null}, {"id": "US:META", "market": "US", "symbol": "META", "name": "Meta Platforms, Inc.", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.035816, "deposits": 0.049746, "np": 0.010564}, "purification": null}, {"id": "US:WMT", "market": "US", "symbol": "WMT", "name": "Walmart Inc.", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.044964, "deposits": 0.010775, "np": 0.000521}, "purification": null}, {"id": "US:COST", "market": "US", "symbol": "COST", "name": "COSTCO WHOLESALE CORP /NEW", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.012679, "deposits": 0.04383, "np": 0.002345}, "purification": null}, {"id": "US:HD", "market": "US", "symbol": "HD", "name": "HOME DEPOT, INC.", "classification": "مختلط — قابل للتطهير", "badge": "ref-mixed", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.131859, "deposits": 0.003952, "np": 0.000753}, "purification": null}, {"id": "US:AAPL", "market": "US", "symbol": "AAPL", "name": "Apple Inc.", "classification": "بيانات ناقصة", "badge": "ref-none", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.015775, "deposits": 0.011169, "np": null}, "purification": null}, {"id": "US:MSFT", "market": "US", "symbol": "MSFT", "name": "MICROSOFT CORP", "classification": "بيانات ناقصة", "badge": "ref-none", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.011832, "deposits": 0.022565, "np": null}, "purification": null}, {"id": "US:XOM", "market": "US", "symbol": "XOM", "name": "Exxon Mobil Corporation", "classification": "بيانات ناقصة", "badge": "ref-none", "source": "فرز AAOIFI 21 من بيانات SEC EDGAR الرسمية (سنة مالية موحدة)", "sourceDate": "إغلاق القيمة السوقية 2026-12-07", "ratios": {"debt": 0.050946, "deposits": 0.015892, "np": null}, "purification": null}, {"id": "US:HLAL", "market": "US", "symbol": "HLAL", "name": "Wahed FTSE USA Shariah ETF", "classification": "صندوق شرعي — بمنهجية مؤشره وإشرافه", "badge": "ref-member", "source": "صندوق HLAL — فرز وتطهير بمنهجية مؤشره وإشرافه الشرعي (Yasaar)", "sourceDate": "2026-12-13", "ratios": null, "purification": null}, {"id": "SA:1120", "market": "SA", "symbol": "1120", "name": "مصرف الراجحي", "classification": "متوافق — بنك إسلامي بهيئة شرعية", "badge": "ref-pure", "source": "الهيئة الشرعية للراجحي المالية — قائمة الشركات المتوافقة وغير المتوافقة، الربع الثالث 2026", "sourceDate": "2026-Q3", "ratios": null, "purification": null}, {"id": "SA:1180", "market": "SA", "symbol": "1180", "name": "البنك الأهلي السعودي", "classification": "بيانات ناقصة — بنك خارج الدراسة", "badge": "ref-none", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": null}, {"id": "SA:1211", "market": "SA", "symbol": "1211", "name": "معادن (شركة التعدين العربية السعودية)", "classification": "مختلطة", "badge": "ref-mixed", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.21}, {"id": "SA:2010", "market": "SA", "symbol": "2010", "name": "سابك", "classification": "مختلطة", "badge": "ref-mixed", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.39}, {"id": "SA:2020", "market": "SA", "symbol": "2020", "name": "سابك للمغذيات الزراعية", "classification": "نقية", "badge": "ref-pure", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.02}, {"id": "SA:2222", "market": "SA", "symbol": "2222", "name": "أرامكو السعودية", "classification": "شركات القطاع العام — حكم خاص (جائزة التداول مع تطهير احتياطي)", "badge": "ref-mixed", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.05}, {"id": "SA:2280", "market": "SA", "symbol": "2280", "name": "المراعي", "classification": "نقية", "badge": "ref-pure", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.02}, {"id": "SA:4002", "market": "SA", "symbol": "4002", "name": "المواساة للخدمات الطبية", "classification": "مختلطة", "badge": "ref-mixed", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.14}, {"id": "SA:5110", "market": "SA", "symbol": "5110", "name": "السعودية للطاقة", "classification": "مختلطة", "badge": "ref-mixed", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.04}, {"id": "SA:7010", "market": "SA", "symbol": "7010", "name": "الاتصالات السعودية (stc)", "classification": "نقية", "badge": "ref-pure", "source": "مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)", "sourceDate": "2026-10-22", "ratios": null, "purification": 0.03}, {"id": "EG:ORAS", "market": "EG", "symbol": "ORAS", "name": "أوراسكوم للإنشاء", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:MPCO", "market": "EG", "symbol": "MPCO", "name": "المنصورة للدواجن", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ETEL", "market": "EG", "symbol": "ETEL", "name": "المصرية للاتصالات", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:MTIE", "market": "EG", "symbol": "MTIE", "name": "إم إم جروب", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:TMGH", "market": "EG", "symbol": "TMGH", "name": "مجموعة طلعت مصطفى", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ISPH", "market": "EG", "symbol": "ISPH", "name": "ابن سينا فارما", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ARCC", "market": "EG", "symbol": "ARCC", "name": "العربية للأسمنت", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:SAUD", "market": "EG", "symbol": "SAUD", "name": "بنك البركة مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:SKPC", "market": "EG", "symbol": "SKPC", "name": "سيدي كرير للبتروكيماويات", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:AMOC", "market": "EG", "symbol": "AMOC", "name": "الإسكندرية للزيوت المعدنية", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ORHD", "market": "EG", "symbol": "ORHD", "name": "أوراسكوم للتنمية مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:PHDC", "market": "EG", "symbol": "PHDC", "name": "بالم هيلز", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ORWE", "market": "EG", "symbol": "ORWE", "name": "النساجون الشرقيون", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ETRS", "market": "EG", "symbol": "ETRS", "name": "إيجيترانس", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:JUFO", "market": "EG", "symbol": "JUFO", "name": "جهينة", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ATQA", "market": "EG", "symbol": "ATQA", "name": "مصر الوطنية للصلب (عتاقة)", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:EGAL", "market": "EG", "symbol": "EGAL", "name": "مصر للألومنيوم", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:EFID", "market": "EG", "symbol": "EFID", "name": "إيديتا", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:CLHO", "market": "EG", "symbol": "CLHO", "name": "مستشفى كليوباترا", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:EFIH", "market": "EG", "symbol": "EFIH", "name": "إي فاينانس", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:OCDI", "market": "EG", "symbol": "OCDI", "name": "سوديك", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:GOUR", "market": "EG", "symbol": "GOUR", "name": "جورميه مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ADIB", "market": "EG", "symbol": "ADIB", "name": "مصرف أبوظبي الإسلامي مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:MCQE", "market": "EG", "symbol": "MCQE", "name": "مصر للأسمنت قنا", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:MASR", "market": "EG", "symbol": "MASR", "name": "مدينة مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ICFC", "market": "EG", "symbol": "ICFC", "name": "الدولية للأسمدة والكيماويات", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:LCSW", "market": "EG", "symbol": "LCSW", "name": "ليسيكو مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:RMDA", "market": "EG", "symbol": "RMDA", "name": "راميدا", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ACGC", "market": "EG", "symbol": "ACGC", "name": "العربية لحليج الأقطان", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:IFAP", "market": "EG", "symbol": "IFAP", "name": "الدولية للمحاصيل الزراعية", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:EGAS", "market": "EG", "symbol": "EGAS", "name": "غاز مصر", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:RACC", "market": "EG", "symbol": "RACC", "name": "راية لخدمات مراكز الاتصالات", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:FAIT", "market": "EG", "symbol": "FAIT", "name": "بنك فيصل الإسلامي (جنيه)", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:FAITA", "market": "EG", "symbol": "FAITA", "name": "بنك فيصل الإسلامي (دولار)", "classification": "مكوّن EGX33", "badge": "ref-member", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:ABUK", "market": "EG", "symbol": "ABUK", "name": "Abu Qir Fertilizers & Chemical Industries Company (S.A.E)", "classification": "خارج المؤشر — بلا حكم", "badge": "ref-none", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:COMI", "market": "EG", "symbol": "COMI", "name": "Commercial International Bank Egypt (CIB) S.A.E.", "classification": "خارج المؤشر — بلا حكم", "badge": "ref-none", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:EAST", "market": "EG", "symbol": "EAST", "name": "Eastern Company S.A.E", "classification": "خارج المؤشر — بلا حكم", "badge": "ref-none", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:FWRY", "market": "EG", "symbol": "FWRY", "name": "Fawry for Banking Technology and Electronic Payments S.A.E.", "classification": "خارج المؤشر — بلا حكم", "badge": "ref-none", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:HRHO", "market": "EG", "symbol": "HRHO", "name": "EFG Holding Company S.A.E", "classification": "خارج المؤشر — بلا حكم", "badge": "ref-none", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}, {"id": "EG:SWDY", "market": "EG", "symbol": "SWDY", "name": "El Sewedy Electric Company", "classification": "خارج المؤشر — بلا حكم", "badge": "ref-none", "source": "البورصة المصرية — مؤشر EGX33 Shariah، مراجعة سبتمبر 2026", "sourceDate": "2026-09-01", "ratios": null, "purification": null}]};
+/*RADAR-CORE-START*/
+var RADAR_LIMITS = { debt: 0.30, deposits: 0.30, np: 0.05 };
+var RADAR_LABELS = { debt: "الديون الربوية / القيمة السوقية", deposits: "الودائع الربوية / القيمة السوقية", np: "الدخل غير المباح / إجمالي الدخل" };
+var RADAR_NEAR_AT = 0.8; /* إنذار قرب الانقلاب عند 80٪ من الحد فأكثر */
+function radarDistances(ratios) {
+  if (!ratios) return [];
+  var out = [];
+  ["debt", "deposits", "np"].forEach(function (k) {
+    var r = ratios[k];
+    if (typeof r !== "number") return;
+    var limit = RADAR_LIMITS[k];
+    out.push({ key: k, label: RADAR_LABELS[k], ratio: r, limit: limit,
+      marginPts: Math.round((limit - r) * 10000) / 100,
+      usedPct: Math.round((r / limit) * 1000) / 10,
+      near: r >= limit * RADAR_NEAR_AT && r <= limit, over: r > limit });
+  });
+  return out;
+}
+function radarClosest(ratios) {
+  var d = radarDistances(ratios);
+  if (!d.length) return null;
+  return d.reduce(function (a, b) { return b.usedPct > a.usedPct ? b : a; });
+}
+function radarIsNear(ratios) {
+  return radarDistances(ratios).some(function (d) { return d.near || d.over; });
+}
+/* مقارنة لقطة جديدة بما رآه الجهاز: انقلاب = تغيّر تصنيف رمز متابَع */
+function radarApplySnapshot(state, snapshot, todayISO) {
+  var byId = {};
+  snapshot.items.forEach(function (it) { byId[it.id] = it; });
+  var flips = [];
+  state.watch.forEach(function (id) {
+    var it = byId[id];
+    if (!it) return;
+    var seen = state.seen[id];
+    if (seen && seen.classification !== it.classification) {
+      var flip = { id: id, symbol: it.symbol, market: it.market,
+        from: seen.classification, to: it.classification, date: todayISO,
+        snapshotDate: snapshot.builtAt };
+      flips.push(flip);
+      state.log.push({ date: todayISO, kind: "flip", id: id, symbol: it.symbol,
+        market: it.market, from: seen.classification, to: it.classification,
+        snapshotDate: snapshot.builtAt });
+    }
+    state.seen[id] = { classification: it.classification, snapshotDate: snapshot.builtAt };
+  });
+  return flips;
+}
+function radarToggleWatch(state, item, todayISO) {
+  var i = state.watch.indexOf(item.id);
+  if (i >= 0) {
+    state.watch.splice(i, 1);
+    state.log.push({ date: todayISO, kind: "unwatch", id: item.id, symbol: item.symbol,
+      market: item.market, from: item.classification, to: null });
+    return false;
+  }
+  state.watch.push(item.id);
+  state.seen[item.id] = { classification: item.classification, snapshotDate: null };
+  state.log.push({ date: todayISO, kind: "watch", id: item.id, symbol: item.symbol,
+    market: item.market, from: null, to: item.classification });
+  return true;
+}
+/*RADAR-CORE-END*/
+(function () {
+  var KEY = "stt:radar:v1";
+  var state = { watch: [], seen: {}, log: [] };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var p = JSON.parse(raw); if (p && p.watch && p.seen && p.log) state = p; }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  var byId = {};
+  RADAR_SNAPSHOT.items.forEach(function (it) { byId[it.id] = it; });
+  var flips = radarApplySnapshot(state, RADAR_SNAPSHOT, today());
+  save();
+
+  var MKT = { US: "🇺🇸 أمريكا — فرز AAOIFI 21 (SEC EDGAR)", SA: "🇸🇦 السعودية — المقاصد 2025 ومصدر ثانٍ موثق", EG: "🇪🇬 مصر — مؤشر EGX33 Shariah" };
+  function pct(x) { return (Math.round(x * 10000) / 100) + "٪"; }
+  function distHtml(it) {
+    var ds = radarDistances(it.ratios);
+    if (!ds.length) return "";
+    return '<div class="radar-dist">' + ds.map(function (d) {
+      var w = Math.min(100, d.usedPct);
+      return esc(d.label) + ": <b>" + pct(d.ratio) + "</b> من حد " + pct(d.limit) +
+        " — تبقّى <b>" + d.marginPts + " نقطة</b> (" + d.usedPct + "٪ من الحد)" +
+        (d.over ? ' <b style="color:#dc2626">تجاوز الحد</b>' : d.near ? ' <b style="color:#d97706">قرب الانقلاب</b>' : "") +
+        '<div class="radar-bar"><i class="' + (d.near || d.over ? "near" : "") + '" style="width:' + w + '%"></i></div>';
+    }).join("") + "</div>";
+  }
+  function rowHtml(it, showDist) {
+    var on = state.watch.indexOf(it.id) >= 0;
+    return '<div class="radar-row"><span class="sym">' + esc(it.symbol) + '</span>' +
+      '<span class="nm">' + esc(it.name) + '</span>' +
+      '<span class="ref-badge ' + esc(it.badge) + '">' + esc(it.classification) + "</span>" +
+      '<button type="button" class="radar-watch' + (on ? " on" : "") + '" data-radar-toggle="' + esc(it.id) + '">' +
+      (on ? "★ متابَع" : "☆ تابع") + "</button>" +
+      (showDist ? distHtml(it) : "") + "</div>";
+  }
+  function render() {
+    var watched = state.watch.map(function (id) { return byId[id]; }).filter(Boolean);
+    var near = watched.filter(function (it) { return radarIsNear(it.ratios); });
+    var a = "";
+    if (flips.length) {
+      a += '<div class="radar-alert"><b>🔔 انقلاب حكم في قائمتك:</b><br>' + flips.map(function (f) {
+        return esc(f.symbol) + ": «" + esc(f.from) + "» ← «" + esc(f.to) + "» (لقطة " + esc(f.snapshotDate) + ")";
+      }).join("<br>") + '<br><span class="small">تغيّر تصنيف فقط — ليس توصية بيع أو شراء، والفرز ليس فتوى.</span></div>';
+    }
+    if (near.length) {
+      a += '<div class="radar-near"><b>⚠️ قرب الانقلاب:</b> ' + near.map(function (it) {
+        var c = radarClosest(it.ratios);
+        return esc(it.symbol) + " (" + esc(c.label) + " عند " + pct(c.ratio) + " من حد " + pct(c.limit) + ")";
+      }).join(" · ") + "</div>";
+    }
+    if (!flips.length && !near.length && watched.length) {
+      a += '<div class="radar-ok">✅ لا انقلاب ولا قرب انقلاب في قائمتك في لقطة ' + esc(RADAR_SNAPSHOT.builtAt) + ".</div>";
+    }
+    document.getElementById("radarAlerts").innerHTML = a;
+    document.getElementById("radarWatched").innerHTML = watched.length
+      ? watched.map(function (it) { return rowHtml(it, true); }).join("")
+      : '<p class="small">قائمتك فارغة — اضغط «☆ تابع» بجانب أي سهم بالأسفل، وسيُحفظ على جهازك ويُقارن تصنيفه عند كل لقطة فرز جديدة.</p>';
+    document.getElementById("radarMarkets").innerHTML = ["US", "SA", "EG"].map(function (m) {
+      var rows = RADAR_SNAPSHOT.items.filter(function (it) { return it.market === m; });
+      return "<details" + (m === "US" ? " open" : "") + "><summary>" + esc(MKT[m]) + " — " + rows.length + " رمزًا</summary>" +
+        rows.map(function (it) { return rowHtml(it, m === "US"); }).join("") + "</details>";
+    }).join("");
+    var log = state.log.slice().reverse();
+    document.getElementById("radarLog").innerHTML = log.length ? log.map(function (e) {
+      var txt = e.kind === "flip" ? "انقلاب حكم: «" + esc(e.from) + "» ← «" + esc(e.to) + "»"
+        : e.kind === "watch" ? "بدأت المتابعة — الحكم عند البدء: «" + esc(e.to) + "»"
+        : "أُوقفت المتابعة (يبقى السجل محفوظًا)";
+      return '<div><span class="dt">' + esc(e.date) + "</span> · " + esc(e.symbol) + " (" + esc(e.market) + ") — " + txt + "</div>";
+    }).join("") : '<p class="small">لا قيود بعد — أول قيد يُكتب عند بدء متابعة أول سهم، ولا يُحذف أي قيد أبدًا.</p>';
+    document.getElementById("radarMeta").textContent =
+      "لقطة الرادار: " + RADAR_SNAPSHOT.builtAt + " · " + RADAR_SNAPSHOT.note;
+    var btns = document.querySelectorAll("[data-radar-toggle]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var it = byId[this.getAttribute("data-radar-toggle")];
+        if (!it) return;
+        radarToggleWatch(state, it, today());
+        save(); render();
+      });
+    }
+  }
+  render();
+})();
 </script>
 </body>
 </html>
