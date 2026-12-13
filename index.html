@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" id="metaThemeColor" content="#092240">
 <script>/* تطبيق الثيم المحفوظ قبل الرسم — الافتراضي «كحلي هجين» (اعتماد المالك 2026-12-11) والليلي الذهبي اختياري */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
@@ -409,7 +410,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v12 — قبل الإطلاق</span>
+  <span class="badge">معاينة v13 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -555,7 +556,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
 
   <section id="sec-refs">
     <h2><span class="ic">☰</span> القوائم المرجعية — السعودية ومصر</h2>
-    <p>استُوردت القائمتان باعتماد المالك من مصدريهما الموثقين، وكل تصنيف هنا <b>منسوب لمصدره وتاريخه</b> — وهو اجتهاد جهة متخصصة بمنهجية منشورة، <b>ليس فتوى</b> من هذه الأداة ولا حكمًا منها. <b>التداول الورقي السعودي والمصري لم يُفتح بعد</b> — فتحه لكل سوق قرار مالك منفصل؛ هذه القوائم مرجع تصنيف فقط حتى يصدر ذلك القرار.</p>
+    <p>استُوردت القائمتان باعتماد المالك من مصدريهما الموثقين، وكل تصنيف هنا <b>منسوب لمصدره وتاريخه</b> — وهو اجتهاد جهة متخصصة بمنهجية منشورة، <b>ليس فتوى</b> من هذه الأداة ولا حكمًا منها. <b>التداول الورقي السعودي والمصري مفتوحان</b> بقراري المالك 2026-12-12 — السعودية بنظام تاسي ومحفظة ريال منفصلة، ومصر بنظام EGX30 ومحفظة جنيه منفصلة، بقواعد حفظ رأس المال نفسها؛ وهذه القوائم مرجع تصنيفهما المنسوب لمصدره.</p>
 
     <h3>🇸🇦 السعودية — رموزنا العشرة وفق دراسة مركز المقاصد</h3>
     <p class="small">المصدر: مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)، منشورة 22 أكتوبر 2026. الدراسة شملت 382 شركة وصندوقًا: 286 نقية، 80 مختلطة، 15 غير متوافقة، وأرامكو بقسم «شركات القطاع العام» (فقرة 18 من المنهجية)، والبنوك خارج الدراسة. التطهير مبلغ سنوي لكل سهم بالريال كما نشرته الدراسة.</p>
@@ -793,6 +794,10 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
 <script>
 var L = window.TradingLogic;
 function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? undefined : v; }
+/* تهريب أي نص خارجي/مُدخل قبل عرضه HTML (حزمة أمن نموذج 7): لا يُنفذ أي نص كوسم */
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+function safeUrl(u) { u = String(u == null ? "" : u).trim(); return /^https?:\/\//i.test(u) ? u : "#"; }
 function show(id, cls, html) { var el = document.getElementById(id); el.className = "result " + cls; el.style.display = "block"; el.innerHTML = html; }
 function meter(label, ratio, limit) {
   var p = Math.round(ratio * 10000) / 100, over = ratio > limit;
@@ -857,7 +862,7 @@ function renderPf(msg) {
   var halt = document.getElementById("haltBox");
   if (pf && pf.halted) { halt.style.display = "block"; halt.textContent = "⛔ " + pf.haltReason + " (البيع لتقليل المخاطر ما زال متاحًا)"; }
   else halt.style.display = "none";
-  var html = msg ? msg : "";
+  var html = msg ? esc(msg) : "";
   if (pf) {
     if (msg) eqHist.push(pf.equity());
     var pnl = pf.realizedPnl;
@@ -865,15 +870,19 @@ function renderPf(msg) {
       '<div class="kpi"><div class="v">' + pf.equity().toFixed(2) + '</div><div class="k">قيمة المحفظة</div></div>' +
       '<div class="kpi"><div class="v ' + (pnl >= 0 ? "up" : "down") + '">' + pnl.toFixed(2) + '</div><div class="k">ربح/خسارة محققة</div></div></div>';
     var breaches = pf.stopLossBreaches();
-    if (breaches.length) html += "<br>⚠️ تجاوز وقف الخسارة: " + breaches.map(function (b) { return b.symbol + " (-" + b.dropPct + "%)"; }).join("، ");
+    if (breaches.length) html += "<br>⚠️ تجاوز وقف الخسارة: " + breaches.map(function (b) { return esc(b.symbol) + " (-" + b.dropPct + "%)"; }).join("، ");
     var rows = "";
-    for (var s in pf.holdings) { var h = pf.holdings[s]; rows += '<tr><td data-label="الرمز">' + s + '</td><td data-label="الكمية">' + h.qty + '</td><td data-label="متوسط التكلفة">' + h.avgCost.toFixed(2) + '</td><td data-label="آخر سعر">' + h.lastPrice.toFixed(2) + '</td><td data-label="القيمة">' + (h.qty * h.lastPrice).toFixed(2) + "</td></tr>"; }
+    for (var s in pf.holdings) { var h = pf.holdings[s]; rows += '<tr><td data-label="الرمز">' + esc(s) + '</td><td data-label="الكمية">' + h.qty + '</td><td data-label="متوسط التكلفة">' + h.avgCost.toFixed(2) + '</td><td data-label="آخر سعر">' + h.lastPrice.toFixed(2) + '</td><td data-label="القيمة">' + (h.qty * h.lastPrice).toFixed(2) + "</td></tr>"; }
     document.getElementById("ppTable").innerHTML = rows ? '<table class="stack"><tr class="hrow"><th>الرمز</th><th>الكمية</th><th>متوسط التكلفة</th><th>آخر سعر</th><th>القيمة</th></tr>' + rows + "</table>" : "";
     drawSpark();
   }
   show("ppOut", "info", html);
 }
 function needPf() { if (!pf) initPortfolio(); }
+/* المحفظة الورقية في ذاكرة الصفحة فقط — تحذير قبل فقدانها بإغلاق التبويب (لا تخزين دائم) */
+window.addEventListener("beforeunload", function (e) {
+  if (pf && Object.keys(pf.holdings).length) { e.preventDefault(); e.returnValue = ""; }
+});
 function symVal() { return document.getElementById("ppSym").value || "—"; }
 function doBuy() { needPf(); var r = pf.buy(symVal(), num("ppQty") || 0, num("ppPrice") || 0); renderPf(r.ok ? "تم الشراء الورقي ✓" : "مرفوض: " + r.error); }
 function doSell() { needPf(); var r = pf.sell(symVal(), num("ppQty") || 0, num("ppPrice") || 0); renderPf(r.ok ? "تم البيع الورقي ✓ (ربح/خسارة الصفقة: " + r.pnl.toFixed(2) + ")" : "مرفوض: " + r.error); }
@@ -987,20 +996,58 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <script>
-/* قفل المالك — نفس نمط تطبيقات عبدالمنعم الخمسة:
-   أول استخدام على الجهاز: المالك يعيّن رقمه السري بنفسه (أرقام، 4 على الأقل)،
-   ولا يُحفظ إلا تجزئة SHA-256 ببادئة التطبيق في localStorage على جهازه فقط.
-   لا يوجد أي رقم سري داخل هذا الكود. */
+/* قفل المالك — أول استخدام على الجهاز: المالك يعيّن رقمه السري بنفسه (أرقام، 4 على الأقل)،
+   ولا يُحفظ إلا بصمة PBKDF2-SHA256 (150 ألف جولة + ملح عشوائي لكل جهاز) في localStorage
+   على جهازه فقط (توحيد معيار المنظومة — حزمة أمن نموذج 7). البصمة القديمة (SHA-256 ببادئة
+   التطبيق) تُتحقق مرة واحدة عند أول فتح ناجح ثم تُرحَّل تلقائيًا دون فقدان بيانات الجهاز.
+   لا يوجد أي رقم سري داخل هذا الكود، ولا استرجاع عند النسيان إلا بمسح بيانات الجهاز. */
 (function(){
   var HKEY='stt:lock_hash', AKEY='stt:lock_attempts', WKEY='stt:lock_wait';
   var gate=document.getElementById('lockGate');
-  function sha(t){
-    if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
-      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('stt:'+t)).then(function(b){
-        return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
-      });
+  var ITER=150000;
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''); }
+  function unhex(s){ var a=new Uint8Array(s.length/2); for(var i=0;i<a.length;i++) a[i]=parseInt(s.substr(i*2,2),16); return a; }
+  function subtleOk(){ return !!(window.crypto&&crypto.subtle&&crypto.subtle.digest&&crypto.subtle.importKey); }
+  /* البصمة القديمة — للتحقق والترحيل فقط، لا تُنشأ بها بصمات جديدة في سياق آمن */
+  function shaLegacy(t){
+    if(subtleOk()){
+      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('stt:'+t)).then(hex);
     }
     var h=0; for(var i=0;i<t.length;i++){ h=(h*31+t.charCodeAt(i))>>>0; } return Promise.resolve('w'+h);
+  }
+  function pbkdf2(t,saltHex,iter){
+    return crypto.subtle.importKey('raw',new TextEncoder().encode('stt:'+t),'PBKDF2',false,['deriveBits'])
+      .then(function(k){ return crypto.subtle.deriveBits(
+        {name:'PBKDF2',hash:'SHA-256',salt:unhex(saltHex),iterations:iter},k,256); })
+      .then(hex);
+  }
+  function newRecord(t){
+    if(!subtleOk()||!crypto.getRandomValues) return shaLegacy(t); /* خارج سياق آمن فقط */
+    var salt=new Uint8Array(16); crypto.getRandomValues(salt);
+    var saltHex=hex(salt.buffer);
+    return pbkdf2(t,saltHex,ITER).then(function(h){ return 'pbkdf2$'+ITER+'$'+saltHex+'$'+h; });
+  }
+  function eqConst(a,b){
+    if(a.length!==b.length) return false;
+    var d=0; for(var i=0;i<a.length;i++) d|=a.charCodeAt(i)^b.charCodeAt(i);
+    return d===0;
+  }
+  /* يتحقق من الرقم مقابل المحفوظ أيًا كان جيله؛ وعند نجاح بصمة قديمة يرحّلها فورًا */
+  function verify(t,saved){
+    var parts=String(saved).split('$');
+    if(parts[0]==='pbkdf2'&&parts.length===4){
+      if(!subtleOk()) return Promise.resolve(false);
+      return pbkdf2(t,parts[2],parseInt(parts[1],10)||ITER)
+        .then(function(h){ return eqConst(h,parts[3]); })
+        .catch(function(){ return false; });
+    }
+    return shaLegacy(t).then(function(h){
+      if(!eqConst(h,String(saved))) return false;
+      return newRecord(t).then(function(rec){
+        try{ localStorage.setItem(HKEY,rec); }catch(e){}
+        return true;
+      }).catch(function(){ return true; }); /* فشل الترحيل لا يقفل على المالك */
+    });
   }
   function openApp(){ gate.style.display='none'; document.body.style.overflow=''; }
   function waitLeft(){ try{ return Math.max(0,parseInt(localStorage.getItem(WKEY)||'0',10)-Date.now()); }catch(e){ return 0; } }
@@ -1015,11 +1062,11 @@ if ("serviceWorker" in navigator) {
     pin.value=''; pin2.value=''; err.textContent='';
     if(setup){
       title.textContent='أهلًا بيك في أداة التداول الشرعية';
-      msg.textContent='أول مرة بس على الجهاز ده: اختر رقمك السري (أرقام، 4 على الأقل) — انت اللي بتختاره، ومحدش غيرك يعرفه، ومش بيتبعت لأي مكان.';
+      msg.textContent='أول مرة بس على الجهاز ده: اختر رقمك السري (أرقام، 4 على الأقل) — انت اللي بتختاره، ومحدش غيرك يعرفه، ومش بيتبعت لأي مكان. خلي بالك: لو نسيته مفيش استرجاع — الحل الوحيد مسح بيانات التطبيق على الجهاز ده، وبيضيع معاها أي محفظة ورقية وبيانات محفوظة عليه.';
       pin2.style.display='block'; forgot.style.display='none'; btn.textContent='احفظ وافتح التطبيق';
     } else {
       title.textContent='التطبيق مقفول';
-      msg.textContent='اكتب رقمك السري عشان تفتح أداة التداول الشرعية.';
+      msg.textContent='اكتب رقمك السري عشان تفتح أداة التداول الشرعية. لو نسيته، إعادة التعيين بتمسح بيانات التطبيق على الجهاز ده (ومنها أي محفظة ورقية) ومفيش استرجاع لها.';
       pin2.style.display='none'; forgot.style.display='inline-block'; btn.textContent='افتح التطبيق';
     }
     function applyWait(){
@@ -1038,10 +1085,10 @@ if ("serviceWorker" in navigator) {
       if(!/^\d{4,}$/.test(v)){ err.textContent='الرقم السري لازم يكون أرقام بس، 4 أرقام على الأقل.'; return; }
       if(setup){
         if(v!==pin2.value.trim()){ err.textContent='التأكيد مش مطابق للرقم السري — راجعهم وحاول تاني.'; return; }
-        sha(v).then(function(h){ try{ localStorage.setItem(HKEY,h); }catch(e){} openApp(); });
+        newRecord(v).then(function(rec){ try{ localStorage.setItem(HKEY,rec); }catch(e){} openApp(); });
       } else {
-        sha(v).then(function(h){
-          if(h===saved){ try{ localStorage.removeItem(AKEY); localStorage.removeItem(WKEY); }catch(e){} openApp(); }
+        verify(v,saved).then(function(ok){
+          if(ok){ try{ localStorage.removeItem(AKEY); localStorage.removeItem(WKEY); }catch(e){} openApp(); }
           else {
             var n=0; try{ n=parseInt(localStorage.getItem(AKEY)||'0',10)+1; localStorage.setItem(AKEY,String(n)); }catch(e){}
             if(n>=3){ var secs=Math.min(30*Math.pow(2,n-3),300); try{ localStorage.setItem(WKEY,String(Date.now()+secs*1000)); }catch(e){} applyWait(); }
@@ -1053,7 +1100,7 @@ if ("serviceWorker" in navigator) {
     pin.addEventListener('keydown',function(e){ if(e.key==='Enter') btn.click(); });
     pin2.addEventListener('keydown',function(e){ if(e.key==='Enter') btn.click(); });
     forgot.onclick=function(){
-      if(confirm('إعادة تعيين القفل هتمسح بيانات التطبيق المحفوظة على الجهاز ده (بيانات ورقية تجريبية)، وبعدها هتعيّن رقم سري جديد. متأكد؟')){
+      if(confirm('تحذير: إعادة تعيين القفل هتمسح نهائيًا بيانات التطبيق المحفوظة على الجهاز ده — الرقم السري وأي محفظة ورقية وبيانات تجريبية — ومفيش أي استرجاع لها، وبعدها هتعيّن رقم سري جديد. متأكد؟')){
         try{ localStorage.clear(); }catch(e){}
         start();
       }
@@ -1447,8 +1494,8 @@ function renderNews() {
   }
   list.innerHTML = got.items.map(function (a) {
     var s = newsSentiment(a.t);
-    return '<div class="news-item"><a href="' + a.u + '" target="_blank" rel="noopener">' + a.t + '</a>' +
-      '<div class="news-meta"><span>' + a.s + '</span><span>·</span><span>' + newsWhen(a.d) + '</span>' +
+    return '<div class="news-item"><a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener noreferrer">' + esc(a.t) + '</a>' +
+      '<div class="news-meta"><span>' + esc(a.s) + '</span><span>·</span><span>' + newsWhen(a.d) + '</span>' +
       '<span class="news-tag ' + s[1] + '">' + s[0] + ' — تصنيف آلي مبدئي</span></div></div>';
   }).join("");
 }

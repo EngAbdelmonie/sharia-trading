@@ -1,0 +1,6 @@
+# أداة التداول الشرعية — التطبيق أداة مالك مقفلة برقم سري: لا زحف ولا فهرسة.
+# صفحة البيع landing.html عامة وتبقى قابلة للفهرسة.
+User-agent: *
+Disallow: /sharia-trading/index.html
+Disallow: /sharia-trading/$
+Allow: /sharia-trading/landing.html
