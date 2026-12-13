@@ -422,6 +422,18 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
 #sec-methods .meth-row .k{color:var(--muted);flex:0 0 38%}
 #sec-methods .meth-row .v{font-weight:700;text-align:left;flex:1}
 #sec-methods .meth-why{border:1px solid rgba(124,58,237,.45);background:linear-gradient(160deg,rgba(124,58,237,.10),rgba(2,132,199,.07));border-radius:14px;padding:12px 14px;margin:12px 0;line-height:2;font-size:14px}
+
+/* ===== v17 — المسار التعليمي: مالك الحلال (اعتماد مالك 2026-12-13) ===== */
+#sec-learn .learn-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+@media(min-width:760px){#sec-learn .learn-grid{grid-template-columns:1fr 1fr 1fr}}
+#sec-learn .learn-card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--deep);line-height:1.9;font-size:14px}
+#sec-learn .learn-card h3{font-size:16.5px;margin:0 0 6px}
+#sec-learn .learn-ex{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--surface,transparent);font-size:13.5px;line-height:2}
+#sec-learn .learn-bounds{border:1px solid rgba(220,38,38,.5);background:linear-gradient(160deg,rgba(220,38,38,.10),rgba(245,158,11,.08));border-radius:14px;padding:12px 14px;margin:12px 0;line-height:2;font-size:14px}
+#sec-learn .learn-check{border:1px solid rgba(20,184,166,.5);background:linear-gradient(160deg,rgba(20,184,166,.10),rgba(2,132,199,.07));border-radius:14px;padding:12px 14px;margin:12px 0;line-height:2;font-size:14px}
+#sec-learn .learn-check li{margin:4px 0}
+#sec-learn .learn-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#sec-learn .learn-links a{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:800;text-decoration:none;color:inherit;background:var(--deep)}
 </style>
 </head>
 <body>
@@ -442,7 +454,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v16 — قبل الإطلاق</span>
+  <span class="badge">معاينة v17 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -458,6 +470,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <a data-nav data-sec="sec-refs" href="#sec-refs" role="menuitem"><span class="ic">☰</span> القوائم المرجعية</a>
   <a data-nav data-sec="sec-radar" href="#sec-radar" role="menuitem"><span class="ic">◎</span> رادار انقلاب الحكم</a>
   <a data-nav data-sec="sec-methods" href="#sec-methods" role="menuitem"><span class="ic">⚖</span> مقارنة المنهجيات</a>
+  <a data-nav data-sec="sec-learn" href="#sec-learn" role="menuitem"><span class="ic">✿</span> مالك الحلال</a>
   <a data-nav data-sec="sec-fiq" href="#sec-fiq" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3 7v2h18V7L12 2.5z"/><path d="M5 9v8M9.7 9v8M14.3 9v8M19 9v8"/><path d="M3 20.5h18"/></svg></span> الذكاء المالي</a>
   <a data-nav data-sec="sec-zakat" href="#sec-zakat" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg></span> زكاة المال</a>
   <a data-nav data-sec="sec-news" href="#sec-news" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span> أخبار السوق</a>
@@ -737,6 +750,65 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
       <br>٣) <b>التوقيت والغرض مختلفان:</b> قائمة ربع سنوية مقابل دراسة سنوية مقابل مراجعة مؤشر نصف سنوية تختار أكثر 33 شركة سيولة من المتوافقة — فالخروج من EGX33 قد يكون لقلة السيولة لا لعدم التوافق، ولهذا صياغتنا «خارج المؤشر — بلا حكم».
     </div>
     <p class="small">⚠️ هذه مقارنة تعليمية بين اجتهادات جهات مسماة بمنهجيات منشورة — <b>ليست فتوى ولا ترجيحًا</b>، ولا توصية بيع أو شراء. إعادة نشر القوائم تجاريًا بإذن مكتوب من جهاتها (المقاصد/البورصة المصرية) قبل أي بيع.</p>
+  </section>
+
+
+  <section id="sec-learn">
+    <h2><span class="ic">✿</span> مالك الحلال: من الادخار إلى الاستثمار</h2>
+    <p>عندك مال مدّخر ومش عارف تحركه إزاي من غير ربا ومن غير ما يضيع؟ دي خريطة تعليمية بسيطة لأشهر ثلاث صيغ شرعية — <b>مرابحة ومضاربة ومشاركة</b> — بأمثلة رقمية افتراضية، وقائمة فحص تساعدك تختار شريكًا قويًا أمينًا قبل ما تحط جنيه واحد.</p>
+    <div class="learn-bounds">
+      ⚠️ <b>حدود هذا القسم ثابتة ومعلنة:</b> تعليم عام فقط لفهم الصيغ — <b>لا وساطة شراكات، ولا إدارة مال، ولا توصية استثمارية، ولا جمع أموال، ولا فتوى</b>. لا نعرف شريكًا لك ولا نرشح أحدًا، وأي قرار بمالك مسؤوليتك بعد دراسة وسؤال أهل العلم والقانون.
+    </div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <h3>🛒 المرابحة — شراء وبيع بربح معلوم</h3>
+        <p>جهة التمويل <b>تشتري الأصل بنفسها أولًا وتملكه</b>، ثم تبيعه لك بثمن معلوم = التكلفة + ربح متفق عليه من البداية، تدفعه أقساطًا. الفرق الجوهري عن القرض الربوي: فيه أصل حقيقي انتقلت ملكيته ومخاطرته، والثمن ثابت لا يزيد بالتأخير.</p>
+        <div class="learn-ex">
+          <b>مثال افتراضي تعليمي (أرقام مخترعة للشرح، ليست عرض تمويل):</b><br>
+          أصل تكلفته 100,000 — ربح متفق عليه 8,000 — الثمن الإجمالي 108,000 على 12 قسطًا = <b>9,000 شهريًا</b>.<br>
+          اسأل قبل التوقيع: هل امتلكت الجهة الأصل فعلًا قبل بيعه لي؟ وهل الثمن الإجمالي مكتوب ثابتًا من أول يوم؟
+        </div>
+      </div>
+      <div class="learn-card">
+        <h3>🤝 المضاربة — مال منك وعمل من الشريك</h3>
+        <p>أنت <b>رب المال</b> والشريك <b>المضارب</b> يدير العمل بخبرته. الربح يُقسم بنسبة متفق عليها من البداية، و<b>الخسارة المالية على رأس المال</b> ما لم يثبت تقصير أو تعدٍّ من المضارب — والمضارب يخسر جهده ووقته. لا ربح مضمون ولا رأس مال مضمون؛ أي «ضمان» منهما يفسد الصيغة.</p>
+        <div class="learn-ex">
+          <b>مثال افتراضي تعليمي:</b> رأس مال 200,000، واتفاق على قسمة الربح 60٪ لك و40٪ للمضارب.<br>
+          لو الربح 30,000 ← نصيبك <b>18,000</b> ونصيبه <b>12,000</b>.<br>
+          لو الخسارة 20,000 بلا تقصير منه ← رأس مالك يصير 180,000، وهو لا يأخذ شيئًا عن جهده.
+        </div>
+      </div>
+      <div class="learn-card">
+        <h3>🧩 المشاركة — مال وعمل من الطرفين</h3>
+        <p>كل شريك يضع حصة في رأس المال، والربح بنسبة يتفق عليها (قد تختلف عن حصص المال)، أما <b>الخسارة فبنسبة حصص رأس المال حتمًا</b>. ومن صورها المشاركة المتناقصة: تشتري حصة الشريك تدريجيًا حتى تملك الأصل كاملًا.</p>
+        <div class="learn-ex">
+          <b>مثال افتراضي تعليمي:</b> مشروع 300,000 — أنت 200,000 وشريكك 100,000، والربح مناصفة باتفاقكما.<br>
+          لو الربح 45,000 ← لكلٍّ منكما <b>22,500</b>.<br>
+          لو الخسارة 30,000 ← تتحمل أنت <b>20,000</b> وهو <b>10,000</b> بنسبة المال.
+        </div>
+      </div>
+    </div>
+    <div class="learn-check">
+      <b>✅ قائمة فحص اختيار الشريك القوي الأمين — اسأل وتحقق قبل أي شراكة:</b>
+      <ul>
+        <li>من هو بالضبط؟ هوية وسجل تجاري ونشاط حقيقي يمكن زيارته ورؤيته، لا صور ووعود فقط.</li>
+        <li>ما خبرته الموثقة في نفس النشاط؟ اطلب مراجع شركاء سابقين وكلّمهم بنفسك.</li>
+        <li>هل توجد قوائم مالية أو كشوف حساب تثبت حركة النشاط فعلًا؟ من يرفض الإطلاع يرفع علمًا أحمر.</li>
+        <li>هل العقد مكتوب ومفصّل؟ نسبة الربح، تحمّل الخسارة، صلاحيات الإدارة، التقارير الدورية، وحقك في الاطلاع والتدقيق.</li>
+        <li>كيف نخرج؟ بند خروج واضح: متى وكيف تُقيَّم حصتك وتُصفّى بلا نزاع.</li>
+        <li>هل الصيغة راجعها عالم أو جهة شرعية موثوقة بعقدها الفعلي، لا باسمها فقط؟</li>
+        <li>🚩 علامات خطر فورية: ربح مضمون أو ثابت شهريًا، ضغط «الفرصة هتضيع»، رفض العقد المكتوب، طلب تحويل لحساب شخصي بلا مستندات.</li>
+        <li>ابدأ صغيرًا ومتدرجًا، ولا تضع مالًا تحتاجه قريبًا أو لا تتحمل خسارته، واستشر محاميًا قبل التوقيع.</li>
+      </ul>
+    </div>
+    <p><b>وأدواتنا القائمة تكمل الصورة:</b> قبل شراء أي سهم افحص حكمه، وبعد التوزيعات طهّر، وعلى مالك كله احسب الزكاة:</p>
+    <div class="learn-links">
+      <a href="#sec-screen">◈ الفرز الشرعي للأسهم</a>
+      <a href="#sec-purify">✦ حاسبة التطهير</a>
+      <a href="#sec-zakat">✦ زكاة المال</a>
+      <a href="#sec-methods">⚖ مقارنة المنهجيات</a>
+    </div>
+    <p class="small">⚠️ شرح تعليمي مبسط لصيغ مشهورة في فقه المعاملات — التفاصيل والشروط تختلف بحسب العقد والجهة، و<b>هذا ليس فتوى ولا اعتمادًا شرعيًا لأي منتج أو شريك</b>. الأمثلة الرقمية افتراضية موسومة للتعليم فقط، ولا تعد بعائد ولا تمثل أداءً فعليًا. راجعته اللجنة الداخلية 2026-12-13 واعتماد المالك فوقها؛ والمشرف الشرعي الخارجي بوابة قبل أي بيع مدفوع.</p>
   </section>
 
   <section id="sec-fiq">
