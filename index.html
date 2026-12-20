@@ -441,6 +441,81 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
 .audit-stamp .fp{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-weight:800}
 .audit-stamp .k{color:var(--muted)}
 .radar-row .audit-stamp{flex-basis:100%}
+
+/* ===== v19 — إتقان احترافي موحد: الأداة كلها + صفحة البيع ===== */
+:root{--r-sm:10px;--r-md:14px;--r-lg:18px;--sp:14px;--tap:44px;
+  --ease:cubic-bezier(.22,.61,.36,1);--ring:0 0 0 3px rgba(232,179,60,.35)}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
+  line-height:1.85;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(16,185,129,.35)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+header{backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+header .logo{box-shadow:0 6px 16px rgba(16,185,129,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+header .badge{letter-spacing:.2px}
+section{border-radius:var(--r-lg);padding:20px var(--sp)}
+section h2{font-size:17px;line-height:1.6;letter-spacing:.1px}
+section h2 .ic{border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.small,.muted{line-height:1.9}
+button,.btn{min-height:var(--tap);border-radius:var(--r-md);transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s}
+button:hover,.btn:hover{filter:brightness(1.06)}
+button:active,.btn:active{transform:scale(.985)}
+input,select,textarea{font-size:16px;min-height:var(--tap);border-radius:var(--r-md);
+  transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);box-shadow:var(--ring);outline:none}
+label{font-weight:700}
+.kpi,.decision-tile,.meth-card,.learn-card,.result{border-radius:var(--r-md);
+  transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.kpi:hover,.decision-tile:hover,.meth-card:hover,.learn-card:hover{
+  transform:translateY(-2px);border-color:var(--line2)}
+.chip,.ref-badge{border-radius:999px;font-weight:800;letter-spacing:.1px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{padding:9px 10px;line-height:1.7}
+tbody tr:nth-child(even){background:rgba(127,160,140,.07)}
+.tabs a{min-height:var(--tap);transition:color .18s,background .18s,box-shadow .18s}
+.tabs a.active{font-weight:900}
+.risk,.notice{border-radius:var(--r-md);line-height:1.9}
+img,svg{max-width:100%}
+@media (max-width:480px){
+  section{padding:16px 13px;border-radius:16px}
+  section h2{font-size:16px}
+  .grid,.mktgrid{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+/* ===== بطاقة الحكم v19: ختم مميز، أقرب حد بلمحة، مسافة حد بأشرطة ===== */
+.audit-stamp{border:1px solid var(--stamp-line,var(--line2));border-radius:var(--r-lg);
+  padding:14px 15px 12px;margin:12px 0 4px;background:var(--deep);
+  font-size:13px;line-height:1.9;text-align:start;position:relative;overflow:hidden}
+.audit-stamp::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--emerald2,var(--emerald)),var(--gold))}
+.audit-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.audit-head .at{font-weight:900;font-size:14px}
+.audit-fp{margin-inline-start:auto;font-family:ui-monospace,Menlo,Consolas,monospace;
+  direction:ltr;unicode-bidi:embed;font-weight:800;font-size:12px;
+  border:1px dashed var(--line2);border-radius:999px;padding:1px 10px;color:var(--muted2)}
+.audit-nearest{border-radius:var(--r-md);padding:8px 12px;margin:0 0 10px;font-weight:800;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4)}
+.audit-nearest.near{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.55)}
+.audit-nearest.over{background:rgba(244,83,74,.14);border-color:rgba(244,83,74,.55)}
+.audit-nearest.none{background:rgba(127,160,140,.1);border-color:var(--line)}
+.audit-bars{display:grid;gap:9px;margin:2px 0 12px}
+.audit-bar .ab-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.audit-bar .ab-top b{font-variant-numeric:tabular-nums}
+.audit-track{height:9px;border-radius:999px;background:rgba(127,160,140,.22);overflow:hidden;margin-top:3px}
+.audit-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--emerald),var(--emerald2,var(--emerald)));
+  transition:width .5s var(--ease)}
+.audit-fill.near{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.audit-fill.over{background:linear-gradient(90deg,#dc2626,var(--red))}
+.audit-fill.missing{width:100%!important;background:repeating-linear-gradient(45deg,rgba(127,160,140,.35) 0 8px,rgba(127,160,140,.15) 8px 16px)}
+.audit-meta{display:grid;grid-template-columns:1fr;gap:5px 16px;margin-bottom:8px}
+@media (min-width:560px){.audit-meta{grid-template-columns:1fr 1fr}}
+.audit-meta .k,.audit-stamp .k{color:var(--muted);font-weight:700}
+.audit-diff{border-top:1px dashed var(--line);padding-top:8px;margin-bottom:6px}
+.audit-foot{font-size:11.5px;color:var(--muted);line-height:1.8}
+.radar-row .audit-stamp{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -461,7 +536,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v18 — قبل الإطلاق</span>
+  <span class="badge">معاينة v19 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -1069,21 +1144,46 @@ function auditStampData(it) {
 function auditStampHtml(it) {
   var a = auditStampData(it);
   function pc(x) { return (Math.round(x * 10000) / 100) + "٪"; }
-  var dist = a.distances.length ? a.distances.map(function (d) {
-    if (d.ratio === null) return d.label + ": <b>بند ناقص — لا مسافة محسوبة</b>";
-    return d.label + " " + pc(d.ratio) + " من حد " + pc(d.limit) + " — مسافة الحد <b>" +
-      (d.over ? "تجاوز بـ" + Math.abs(d.marginPts) : "تبقّى " + d.marginPts) + " نقطة</b>";
-  }).join(" · ")
-    : "لا نسب منشورة عندنا لهذا المصدر — مسافة الحد غير قابلة للحساب، ولا رقم مخترع";
-  return '<div class="audit-stamp"><span class="at">🧾 بطاقة حكم قابلة للتدقيق</span><br>' +
-    '<span class="k">المصدر:</span> ' + esc(a.source) + (a.sourceDate ? " — " + esc(a.sourceDate) : "") + "<br>" +
-    '<span class="k">نسخة المنهجية:</span> ' + esc(a.methodVersion) + "<br>" +
-    '<span class="k">بصمة المدخلات:</span> <span class="fp">' + a.fingerprint + '</span> <span class="k">(تتغير إن تغير أي مدخل منشور في البطاقة)</span><br>' +
-    '<span class="k">آخر إعادة فرز:</span> ' + esc(a.lastRescreen) + " · " +
-    '<span class="k">إعادة الفرز القادمة:</span> ' + esc(a.nextRescreen) + "<br>" +
-    '<span class="k">مسافة الحد:</span> ' + dist + "<br>" +
-    '<span class="k">سبب اختلاف الحكم بين المنهجيات:</span> ' + esc(a.diffReason) + "<br>" +
-    '<span class="k">الفرز الآلي والتصنيف المنسوب لمصدره ليسا فتوى ولا اعتمادًا شرعيًا خارجيًا ولا توصية شراء أو بيع.</span></div>';
+  var present = a.distances.filter(function (d) { return d.ratio !== null; });
+  var nearest = present.length ? present.reduce(function (m, d) {
+    return d.marginPts < m.marginPts ? d : m; }) : null;
+  var nearHtml;
+  if (!a.distances.length)
+    nearHtml = '<div class="audit-nearest none">مسافة الحد: لا نسب منشورة عندنا لهذا المصدر — غير قابلة للحساب، ولا رقم مخترع</div>';
+  else if (nearest && nearest.over)
+    nearHtml = '<div class="audit-nearest over">أقرب حد: ' + nearest.label + " تجاوز الحد بـ" +
+      Math.abs(nearest.marginPts) + " نقطة</div>";
+  else if (nearest)
+    nearHtml = '<div class="audit-nearest' + (nearest.ratio / nearest.limit >= 0.8 ? " near" : "") +
+      '">أقرب حد: ' + nearest.label + " — تبقّى " + nearest.marginPts + " نقطة عن حد " +
+      pc(nearest.limit) + "</div>";
+  else
+    nearHtml = '<div class="audit-nearest none">مسافة الحد: بنود ناقصة — لا مسافة محسوبة</div>';
+  var bars = a.distances.length ? '<div class="audit-bars">' + a.distances.map(function (d) {
+    if (d.ratio === null)
+      return '<div class="audit-bar"><div class="ab-top"><span>' + d.label +
+        '</span><b>بند ناقص — لا مسافة محسوبة</b></div>' +
+        '<div class="audit-track"><div class="audit-fill missing"></div></div></div>';
+    var pct = Math.min(100, Math.round(d.ratio / d.limit * 1000) / 10);
+    var cls = d.over ? " over" : (d.ratio / d.limit >= 0.8 ? " near" : "");
+    return '<div class="audit-bar"><div class="ab-top"><span>' + d.label + " " + pc(d.ratio) +
+      " من حد " + pc(d.limit) + '</span><b>مسافة الحد ' +
+      (d.over ? "تجاوز بـ" + Math.abs(d.marginPts) : "تبقّى " + d.marginPts) + ' نقطة</b></div>' +
+      '<div class="audit-track"><div class="audit-fill' + cls + '" style="width:' + pct + '%"></div></div></div>';
+  }).join("") + "</div>" : "";
+  return '<div class="audit-stamp"><div class="audit-head"><span class="at">🧾 بطاقة حكم قابلة للتدقيق</span>' +
+    '<span class="audit-fp" title="بصمة المدخلات — تتغير إن تغير أي مدخل منشور في البطاقة">' +
+    a.fingerprint + "</span></div>" + nearHtml + bars +
+    '<div class="audit-meta">' +
+    '<div><span class="k">المصدر:</span> ' + esc(a.source) +
+      (a.sourceDate ? " — " + esc(a.sourceDate) : "") + "</div>" +
+    '<div><span class="k">نسخة المنهجية:</span> ' + esc(a.methodVersion) + "</div>" +
+    '<div><span class="k">آخر إعادة فرز:</span> ' + esc(a.lastRescreen) + "</div>" +
+    '<div><span class="k">إعادة الفرز القادمة:</span> ' + esc(a.nextRescreen) + "</div></div>" +
+    '<div class="audit-diff"><span class="k">سبب اختلاف الحكم بين المنهجيات:</span> ' +
+    esc(a.diffReason) + "</div>" +
+    '<div class="audit-foot">بصمة المدخلات تتغير إن تغير أي مدخل منشور في البطاقة. ' +
+    "الفرز الآلي والتصنيف المنسوب لمصدره ليسا فتوى ولا اعتمادًا شرعيًا خارجيًا ولا توصية شراء أو بيع.</div></div>";
 }
 function doScreen() {
   var r = L.screenCompany({

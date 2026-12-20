@@ -200,6 +200,27 @@ html[data-theme="dark"] .trust-strip .chip:nth-child(1){background:rgba(20,184,1
 html[data-theme="dark"] .trust-strip .chip:nth-child(2){background:rgba(56,189,248,.16);color:#7dd3fc}
 html[data-theme="dark"] .trust-strip .chip:nth-child(3){background:rgba(240,185,11,.16);color:#f8d33a}
 html[data-theme="dark"] .trust-strip .chip:nth-child(4){background:rgba(167,139,250,.18);color:#c4b5fd}
+
+/* ===== v19 — إتقان صفحة البيع بنفس هوية الأداة ===== */
+:root{--r-md:14px;--r-lg:18px;--tap:44px;--ease:cubic-bezier(.22,.61,.36,1)}
+html{scroll-behavior:smooth}
+body{line-height:1.9;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(16,185,129,.35)}
+:focus-visible{outline:2px solid #e8b33c;outline-offset:2px;border-radius:6px}
+.card{border-radius:var(--r-lg);transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px)}
+.cta{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--r-md);transition:transform .18s var(--ease),filter .18s,box-shadow .18s}
+.cta:hover{filter:brightness(1.07)}
+.cta:active{transform:scale(.985)}
+.chip{border-radius:999px;font-weight:800}
+.meter{border-radius:999px;overflow:hidden}
+.meter .fill{border-radius:999px;transition:width .6s var(--ease)}
+img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
