@@ -434,6 +434,13 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
 #sec-learn .learn-check li{margin:4px 0}
 #sec-learn .learn-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 #sec-learn .learn-links a{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:800;text-decoration:none;color:inherit;background:var(--deep)}
+
+/* ===== v18 — بطاقة الحكم القابلة للتدقيق (اعتماد مالك 2026-12-20) ===== */
+.audit-stamp{border:1px dashed var(--line2,var(--line));border-radius:12px;padding:10px 12px;margin:10px 0 4px;background:var(--deep);font-size:12.5px;line-height:1.95;text-align:start}
+.audit-stamp .at{font-weight:900;font-size:13px}
+.audit-stamp .fp{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-weight:800}
+.audit-stamp .k{color:var(--muted)}
+.radar-row .audit-stamp{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -454,7 +461,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v17 — قبل الإطلاق</span>
+  <span class="badge">معاينة v18 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -687,7 +694,7 @@ radial-gradient(420px 220px at 8% -10%,rgba(20,184,166,.12),transparent 65%),var
   <section id="sec-radar">
     <h2><span class="ic">◎</span> رادار انقلاب الحكم</h2>
     <p>تابع أسهمًا من أكواننا المصنفة في الأسواق الثلاثة، فينبهك الرادار داخل التطبيق إذا <b>تغيّر تصنيف</b> سهم متابَع بين لقطة فرز وأخرى، ويحذّرك مبكرًا عند <b>قرب الانقلاب</b> بالأرقام: كم تبقّى على حدود AAOIFI (ديون 30٪ · ودائع 30٪ · دخل غير مباح 5٪) حيث تتوفر النسب. قائمتك وسجلّك على <b>جهازك فقط</b> — لا خادم ولا حساب.</p>
-    <p class="small">⚠️ الرادار يعرض تغيّر التصنيف والمسافة عن الحد فقط — <b>لا توصية بيع أو شراء أبدًا</b>، والفرز الآلي والتصنيفات المنسوبة لمصادرها <b>ليست فتوى</b>. إنذار «قرب الانقلاب» يظهر عند بلوغ أي نسبة 80٪ من حدّها فأكثر. النسب الرقمية لأمريكا فقط (SEC EDGAR)؛ السعودية ومصر تصنيفات بلا نسب منشورة عندنا فلا إنذار رقمي لهما.</p>
+    <p class="small">⚠️ الرادار يعرض تغيّر التصنيف والمسافة عن الحد فقط — <b>لا توصية بيع أو شراء أبدًا</b>، والفرز الآلي والتصنيفات المنسوبة لمصادرها <b>ليست فتوى</b>. إنذار «قرب الانقلاب» يظهر عند بلوغ أي نسبة 80٪ من حدّها فأكثر. النسب الرقمية لأمريكا فقط (SEC EDGAR)؛ السعودية ومصر تصنيفات بلا نسب منشورة عندنا فلا إنذار رقمي لهما. وكل بطاقة حكم هنا تحمل <b>ختم تدقيق</b>: المصدر وتاريخه، نسخة المنهجية، بصمة المدخلات، آخر إعادة فرز وموعد القادمة، مسافة الحد، وسبب اختلاف الحكم بين المنهجيات.</p>
     <div id="radarAlerts"></div>
     <h3 style="font-size:16px;margin:16px 0 4px">⭐ قائمة متابعتك</h3>
     <div id="radarWatched"></div>
@@ -980,6 +987,104 @@ function meter(label, ratio, limit) {
   return '<div class="meter' + (over ? " over" : "") + '"><div class="row"><span>' + label + '</span><span>' + p + '% / الحد ' + Math.round(limit * 100) + '%</span></div>' +
     '<div class="track"><div class="fill" style="width:' + w + '%"></div><div class="limit" style="inset-inline-start:' + (limit * 200) + '%"></div></div></div>';
 }
+
+/*AUDIT-CORE-START*/
+/* بطاقة الحكم القابلة للتدقيق v18 — ختم مصدر/منهجية/بصمة/حداثة/مسافة حد/سبب اختلاف.
+   البصمة تجزئة قصيرة للمدخلات المنشورة في البطاقة نفسها (لا بيانات خام). */
+var AUDIT_METHOD = {
+  US: { version: "AAOIFI 21 — فرزنا الآلي، سنة مالية موحدة من SEC EDGAR",
+        lastRescreen: "2026-12-13 (لقطة الفرز؛ إغلاق القيمة السوقية 2026-12-07)",
+        nextRescreen: "عند أول قوائم مالية جديدة للشركة، ومراجعتنا المخططة للقطة 2027-03-13",
+        diff: "المقام عندنا القيمة السوقية، فتتأرجح النسبة مع سعر السهم؛ جهات تقيس على إجمالي الموجودات أو متوسط قيمة سوقية قد تصل لحكم مختلف على الشركة نفسها." },
+  SA_MAQASID: { version: "مركز المقاصد — دراسة القوائم المالية 2025 (منشورة 2026-10-22)",
+        lastRescreen: "2026-10-22 (نشر الدراسة؛ استيرادنا 2026-12-12)",
+        nextRescreen: "عند صدور دراسة المقاصد التالية على قوائم 2026",
+        diff: "المقام إجمالي الموجودات لا القيمة السوقية، والبنوك خارج الدراسة أصلًا؛ فالحكم قد يختلف عن فرز AAOIFI على القيمة السوقية وعن هيئات البنوك نفسها." },
+  SA_RAJHI: { version: "الهيئة الشرعية للراجحي المالية — قائمة الربع الثالث 2026",
+        lastRescreen: "2026-Q3 (قائمة الهيئة؛ قراءتنا 2026-12-13)",
+        nextRescreen: "عند صدور قائمة الهيئة للربع الرابع 2026",
+        diff: "الحد 33٪ لا 30٪، والمقام القيمة السوقية ما لم تقل عن القيمة المؤسسية، والتصنيف ثنائي متوافق/غير متوافق؛ فالاختلاف عن المقاصد سببه الحد والمقام معًا." },
+  EG: { version: "مؤشر EGX33 Shariah — البورصة المصرية، مراجعة سبتمبر 2026",
+        lastRescreen: "2026-09-01 (سريان المراجعة؛ استيرادنا 2026-12-12)",
+        nextRescreen: "مراجعة المؤشر النصف سنوية التالية (فبراير 2027)",
+        diff: "عضوية مؤشر تختار الأكثر سيولة من المتوافقة بحدود 33٪/5٪/70٪؛ الخروج من المؤشر قد يكون لقلة السيولة لا لعدم التوافق، فهو «خارج المؤشر — بلا حكم» لا حكم بالتحريم." },
+  MANUAL: { version: "AAOIFI 21 — فرز آلي على مدخلاتك اليدوية في هذه الجلسة",
+        lastRescreen: "الآن، عند ضغطك زر الفرز",
+        nextRescreen: "عند تحديثك المدخلات أو صدور قوائم مالية جديدة للشركة",
+        diff: "المقام القيمة السوقية التي أدخلتها؛ جهات تقيس على الموجودات أو متوسط قيمة سوقية أو بحد 33٪ قد تختلف نتيجتها." }
+};
+function auditMethodKey(it) {
+  if (!it || !it.market) return "MANUAL";
+  if (it.market === "US") return "US";
+  if (it.market === "EG") return "EG";
+  if (it.market === "SA") return (it.symbol === "1120") ? "SA_RAJHI" : "SA_MAQASID";
+  return "MANUAL";
+}
+function auditFingerprint(parts) {
+  var s = parts.map(function (p) { return p == null ? "" : String(p); }).join("|");
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+function auditDistances(ratios) {
+  if (!ratios) return [];
+  var defs = [["debt", "الديون الربوية", 0.30], ["deposits", "الودائع الربوية", 0.30], ["np", "الدخل غير المباح", 0.05]];
+  var out = [];
+  defs.forEach(function (d) {
+    var r = ratios[d[0]];
+    if (typeof r !== "number") { out.push({ key: d[0], label: d[1], ratio: null, limit: d[2], marginPts: null }); return; }
+    out.push({ key: d[0], label: d[1], ratio: r, limit: d[2],
+               marginPts: Math.round((d[2] - r) * 10000) / 100, over: r > d[2] });
+  });
+  return out;
+}
+function auditDiffReason(it) {
+  var base = AUDIT_METHOD[auditMethodKey(it)].diff;
+  var c = (it && it.classification) || "";
+  if (c.indexOf("بيانات ناقصة") >= 0)
+    return "بند ناقص: لا حكم أصلًا حتى يكتمل البند الغائب من مصدره الرسمي، فلا يُقارن بحكم جهة أخرى. " + base;
+  if (c.indexOf("حكم خاص") >= 0)
+    return "قسم خاص بشركات القطاع العام عند المقاصد (فقرة 18) مع تطهير احتياطي، وتؤيد دخوله قائمة الراجحي المالية؛ جهات بلا هذا القسم قد تصنفه مختلطًا أو تستبعده. " + base;
+  if (c.indexOf("صندوق") >= 0)
+    return "حكم الصندوق بمنهجية مؤشره وإشرافه الشرعي الخاص (Yasaar) لا بفرزنا؛ اختلافه عن أي فرز سهم مفرد سببه منهجية المؤشر ومكوّناته.";
+  return base;
+}
+function auditStampData(it) {
+  var m = AUDIT_METHOD[auditMethodKey(it)];
+  var r = it.ratios || null;
+  return {
+    source: it.source || "مدخلات يدوية في هذه الجلسة",
+    sourceDate: it.sourceDate || "",
+    methodVersion: m.version,
+    fingerprint: auditFingerprint([it.id || it.symbol || "", it.classification || "",
+      r ? r.debt : "", r ? r.deposits : "", r ? r.np : "", it.sourceDate || "", m.version]),
+    lastRescreen: m.lastRescreen,
+    nextRescreen: m.nextRescreen,
+    distances: auditDistances(r),
+    diffReason: auditDiffReason(it)
+  };
+}
+/*AUDIT-CORE-END*/
+
+function auditStampHtml(it) {
+  var a = auditStampData(it);
+  function pc(x) { return (Math.round(x * 10000) / 100) + "٪"; }
+  var dist = a.distances.length ? a.distances.map(function (d) {
+    if (d.ratio === null) return d.label + ": <b>بند ناقص — لا مسافة محسوبة</b>";
+    return d.label + " " + pc(d.ratio) + " من حد " + pc(d.limit) + " — مسافة الحد <b>" +
+      (d.over ? "تجاوز بـ" + Math.abs(d.marginPts) : "تبقّى " + d.marginPts) + " نقطة</b>";
+  }).join(" · ")
+    : "لا نسب منشورة عندنا لهذا المصدر — مسافة الحد غير قابلة للحساب، ولا رقم مخترع";
+  return '<div class="audit-stamp"><span class="at">🧾 بطاقة حكم قابلة للتدقيق</span><br>' +
+    '<span class="k">المصدر:</span> ' + esc(a.source) + (a.sourceDate ? " — " + esc(a.sourceDate) : "") + "<br>" +
+    '<span class="k">نسخة المنهجية:</span> ' + esc(a.methodVersion) + "<br>" +
+    '<span class="k">بصمة المدخلات:</span> <span class="fp">' + a.fingerprint + '</span> <span class="k">(تتغير إن تغير أي مدخل منشور في البطاقة)</span><br>' +
+    '<span class="k">آخر إعادة فرز:</span> ' + esc(a.lastRescreen) + " · " +
+    '<span class="k">إعادة الفرز القادمة:</span> ' + esc(a.nextRescreen) + "<br>" +
+    '<span class="k">مسافة الحد:</span> ' + dist + "<br>" +
+    '<span class="k">سبب اختلاف الحكم بين المنهجيات:</span> ' + esc(a.diffReason) + "<br>" +
+    '<span class="k">الفرز الآلي والتصنيف المنسوب لمصدره ليسا فتوى ولا اعتمادًا شرعيًا خارجيًا ولا توصية شراء أو بيع.</span></div>';
+}
 function doScreen() {
   var r = L.screenCompany({
     name: document.getElementById("coName").value,
@@ -996,6 +1101,11 @@ function doScreen() {
     html += meter("الدخل غير المشروع / إجمالي الدخل", r.ratios.nonPermissibleIncome, L.AAOIFI_LIMITS.nonPermissibleIncome);
   }
   html += "<ul>" + r.reasons.map(function (x) { return "<li>" + x.text + "</li>"; }).join("") + "</ul>";
+  html += auditStampHtml({ id: "MANUAL:" + (document.getElementById("coName").value || ""),
+    classification: r.label, source: "مدخلاتك اليدوية في هذه الجلسة (لا مصدر خارجي)",
+    sourceDate: new Date().toISOString().slice(0, 10),
+    ratios: r.ratios && typeof r.ratios.debt === "number"
+      ? { debt: r.ratios.debt, deposits: r.ratios.deposits, np: r.ratios.nonPermissibleIncome } : null });
   html += '<p class="small">فرز آلي بمعيار AAOIFI 21 الموثق — ليس فتوى ولا توصية استثمارية.</p>';
   show("screenOut", cls, html);
   if (r.ratios && typeof r.ratios.nonPermissibleIncome === "number")
@@ -1804,7 +1914,7 @@ function radarToggleWatch(state, item, todayISO) {
       '<span class="ref-badge ' + esc(it.badge) + '">' + esc(it.classification) + "</span>" +
       '<button type="button" class="radar-watch' + (on ? " on" : "") + '" data-radar-toggle="' + esc(it.id) + '">' +
       (on ? "★ متابَع" : "☆ تابع") + "</button>" +
-      (showDist ? distHtml(it) : "") + "</div>";
+      (showDist ? distHtml(it) : "") + auditStampHtml(it) + "</div>";
   }
   function render() {
     var watched = state.watch.map(function (id) { return byId[id]; }).filter(Boolean);
@@ -1831,7 +1941,7 @@ function radarToggleWatch(state, item, todayISO) {
     document.getElementById("radarMarkets").innerHTML = ["US", "SA", "EG"].map(function (m) {
       var rows = RADAR_SNAPSHOT.items.filter(function (it) { return it.market === m; });
       return "<details" + (m === "US" ? " open" : "") + "><summary>" + esc(MKT[m]) + " — " + rows.length + " رمزًا</summary>" +
-        rows.map(function (it) { return rowHtml(it, m === "US"); }).join("") + "</details>";
+        rows.map(function (it) { return rowHtml(it, true); }).join("") + "</details>";
     }).join("");
     var log = state.log.slice().reverse();
     document.getElementById("radarLog").innerHTML = log.length ? log.map(function (e) {
