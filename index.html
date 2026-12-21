@@ -536,7 +536,7 @@ img,svg{max-width:100%}
   <div class="logo">ش</div>
   <h1>منصة الفرز الشرعي والتداول الورقي</h1>
   <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-  <span class="badge">معاينة v19 — قبل الإطلاق</span>
+  <span class="badge">معاينة v20 — قبل الإطلاق</span>
 </header>
 <div class="ticker-wrap" aria-label="شريط أسعار من لقطة حقيقية"><div class="ticker" id="tickerTape"></div></div>
 <div class="tape-meta" id="tapeMeta">شريط أسعار من لقطة بيانات حقيقية محفوظة عندنا — ليست أسعارًا حية لحظية.</div>
@@ -1340,7 +1340,8 @@ function loadDemo() {
       var q=null, n=0; snap.quotes.forEach(function(x){ if(x.symbol===c.idx) q=x; if((c.cls==='us'&&x.market==='US')||(c.cls==='sa'&&x.market==='SA')||(c.cls==='eg'&&x.market==='EG')) n++; });
       if(!q) return '';
       var ch=pct(q);
-      return '<div class="mkt '+c.cls+'"><h3>'+c.title+'</h3><div class="small">'+c.idxName+' · '+n+' رموز في اللقطة</div><div class="idx">'+fmt(q.price)+'</div><div class="chg '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'% عن إغلاق سابق '+fmt(q.prevClose)+' '+q.currency+'</div><div class="st">'+c.status+'<br>ختم اللقطة: '+snap.fetchedAtISO+'</div></div>';
+      var countLabel = n ? (n+' رموز في اللقطة') : 'مؤشر فقط — أسهم مصر مستبعدة من الشريط لأن مصدرها قديم (2024)';
+      return '<div class="mkt '+c.cls+'"><h3>'+c.title+'</h3><div class="small">'+c.idxName+' · '+countLabel+'</div><div class="idx">'+fmt(q.price)+'</div><div class="chg '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'% عن إغلاق سابق '+fmt(q.prevClose)+' '+q.currency+'</div><div class="st">'+c.status+'<br>وقت سوق المؤشر: '+(q.marketTimeISO||'—')+'<br>ختم جلب اللقطة: '+snap.fetchedAtISO+'</div></div>';
     }).join('');
   }
   if(cd && cd.candles){
