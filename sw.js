@@ -1,9 +1,14 @@
-/* Service Worker — أداة التداول الشرعية (PWA)
- * يخزّن هيكل التطبيق وملفاته للعمل دون اتصال. استراتيجية تحديث آمنة:
- * كاش مرقّم النسخة — عند تغيّر النسخة تُحذف الكاشات القديمة كاملة.
+/* Service Worker — أداة التداول الشرعية (PWA) v23
+ * إصلاح جذري للكاش (2026-12-22): النسخ القديمة كانت cache-first فالهاتف ظل على
+ * index.html القديمة رغم نشر نسخة أحدث. الآن:
+ * - التنقل وHTML: شبكة-أولًا دائمًا (تتجاوز كاش HTTP)، والكاش رجوعٌ دون اتصال فقط.
+ * - التهيئة المسبقة precache بطلبات cache:"reload" تتجاوز كاش HTTP.
+ * - بقية ملفات نفس الأصل: كاش مع تحديث خلفي (stale-while-revalidate).
+ * - عند التفعيل تُحذف كل الكاشات القديمة ويُستلم التحكم فورًا.
+ * لا يُمسح أي تخزين محلي أو رقم سري أو بيانات مستخدم أبدًا — الكاش هنا ملفات التطبيق فقط.
  */
 "use strict";
-var CACHE_NAME = "sharia-trading-v22";
+var CACHE_NAME = "sharia-trading-v23";
 var PRECACHE = [
   "./",
   "./index.html",
@@ -24,9 +29,14 @@ var PRECACHE = [
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(CACHE_NAME).then(function (cache) {
+      return Promise.all(PRECACHE.map(function (url) {
+        return fetch(new Request(url, { cache: "reload" })).then(function (res) {
+          if (res && res.ok) return cache.put(url, res);
+          return null;
+        }).catch(function () { return null; });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -40,22 +50,45 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+function isHtml(req, url) {
+  if (req.mode === "navigate") return true;
+  var accept = req.headers.get("accept") || "";
+  return accept.indexOf("text/html") > -1 || /\.html$/.test(url.pathname) || /\/$/.test(url.pathname);
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.ok && new URL(req.url).origin === self.location.origin) {
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; /* خارجي: يمر كما هو */
+  if (isHtml(req, url)) {
+    /* شبكة-أولًا: أحدث نسخة دائمًا عند وجود اتصال، والكاش دون اتصال فقط */
+    event.respondWith(
+      fetch(req.url, { cache: "reload", credentials: "same-origin" }).then(function (res) {
+        if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
         }
         return res;
       }).catch(function () {
-        if (req.mode === "navigate") return caches.match("./index.html");
-        return Response.error();
-      });
+        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match("./index.html");
+        });
+      })
+    );
+    return;
+  }
+  /* أصول ثابتة: كاش فوري مع تحديث خلفي من الشبكة */
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      var network = fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () { return hit || Response.error(); });
+      return hit || network;
     })
   );
 });

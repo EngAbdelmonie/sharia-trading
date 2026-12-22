@@ -222,6 +222,17 @@ img,svg{max-width:100%}
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="canonical" href="https://engabdelmonie.github.io/sharia-trading/landing-en.html">
+<link rel="alternate" hreflang="ar" href="https://engabdelmonie.github.io/sharia-trading/landing.html">
+<link rel="alternate" hreflang="en" href="https://engabdelmonie.github.io/sharia-trading/landing-en.html">
+<link rel="alternate" hreflang="x-default" href="https://engabdelmonie.github.io/sharia-trading/landing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Halal Virtual Investor">
+<meta property="og:title" content="The Shariah trading tool — AAOIFI screening number by number, in English and Arabic">
+<meta property="og:description" content="Screen any stock by the AAOIFI 21 standard number by number with a visible reason, calculate your purification and your zakat, and train with a paper portfolio with a transparently published record. Free tier and waitlist.">
+<meta property="og:url" content="https://engabdelmonie.github.io/sharia-trading/landing-en.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header>
@@ -243,7 +254,7 @@ img,svg{max-width:100%}
   <div class="hero-grid"><div class="hero">
     <span class="kicker">Shariah screening in English and Arabic — number by number with a visible reason</span>
     <h1>Before you buy any stock,<br>Know its Shariah ruling <span class="em">By numbers, not impression</span></h1>
-    <p class="lead">An Arabic tool that screens stocks by the AAOIFI 21 standard step by step, calculates your purification and your zakat, and trains you with a paper portfolio whose record is published transparently — with no profit promises and no personal recommendations.</p>
+    <p class="lead">A bilingual Arabic and English tool that screens stocks by the AAOIFI 21 standard step by step, calculates your purification and your zakat, and trains you with a paper portfolio whose record is published transparently — with no profit promises and no personal recommendations.</p>
     <div class="actions">
       <a class="cta" href="#waitlist">Join the waitlist</a>
       <a class="cta ghost" href="index.html">Try the tool</a>
@@ -356,7 +367,7 @@ img,svg{max-width:100%}
       <details><summary>Is the tool's ruling a Sharia fatwa?</summary><p>No. The verdict is an automated application of the rules of AAOIFI Shariah Standard No. 21 as published, showing the ratios, thresholds, and sources. Fatwa and final Shariah approval are the domain of a real Shariah supervisor, and his approval is a condition before full commercial launch.</p></details>
       <details><summary>Do you manage my money or execute my trades?</summary><p>Never. The tool is information, calculation and paper training only: no money management, no execution for others, no link to a brokerage account, and no personal investment recommendations. The buy and sell decision is yours alone.</p></details>
       <details><summary>Is profit guaranteed with the paper portfolio?</summary><p>There are no guaranteed-profit trades, and trading may lose capital. The paper portfolio is a simulation with no real money to measure the rules and record transparently, and its past performance does not guarantee any future performance.</p></details>
-      <details><summary>What markets are covered?</summary><p>Full ratio screening is currently available for selected US stocks and Sharia funds with verified data. Saudi Arabia and Egypt are in price-monitoring mode until their official Sharia lists are imported and verified — and we honestly declare “Incomplete data” instead of claiming a ruling without evidence.</p></details>
+      <details><summary>What markets are covered?</summary><p>Full ratio screening is currently available for selected US stocks and Sharia funds with verified data. Saudi Arabia and Egypt have imported reference lists with source-attributed classification and paper training portfolios, and we honestly declare “Incomplete data” where evidence is insufficient instead of claiming a ruling without evidence.</p></details>
       <details><summary>What about cryptocurrencies?</summary><p>Price and news monitoring only, with no trading at all, even on paper. Its ruling is subject to wide contemporary juristic disagreement, and leverage, futures, and derivatives are categorically prohibited in the tool's methodology, and AAOIFI equity screening does not apply to it.</p></details>
       <details><summary>When is the launch and how will I know?</summary><p>Launch in stages: a free tier first, after completing the Shariah and legal approval conditions and a commercial data source. Join the waitlist to receive the news, and follow the tool's page.</p></details>
     </div>
@@ -417,5 +428,29 @@ img,svg{max-width:100%}
 })();
 </script>
 <p style="text-align:center;padding:18px"><a href="landing.html">Arabic version</a> · <a href="index.html?lang=en">Open the tool in English</a></p>
+
+<script>
+/* HVI v23 service-worker update safety: reload exactly once when a new worker
+   takes control; register bypassing HTTP cache for sw.js. No data is cleared. */
+(function(){
+"use strict";
+if(!("serviceWorker" in navigator)) return;
+var hadController = !!navigator.serviceWorker.controller;
+var reloaded = false;
+navigator.serviceWorker.addEventListener("controllerchange", function(){
+  if(!hadController || reloaded) return;
+  try{
+    if(sessionStorage.getItem("hvi-sw-reloaded-v23")) return;
+    sessionStorage.setItem("hvi-sw-reloaded-v23", "1");
+  }catch(e){}
+  reloaded = true;
+  location.reload();
+});
+navigator.serviceWorker.register("sw.js", {updateViaCache:"none"})
+  .then(function(reg){ if(reg && reg.update) reg.update().catch(function(){}); })
+  .catch(function(){});
+})();
+</script>
+
 </body>
 </html>
