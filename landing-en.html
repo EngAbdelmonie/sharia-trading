@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" id="metaThemeColor" content="#092240">
+<script>/* The default is "Hybrid navy" and golden night is optional — same app save key */(function(){try{var t=localStorage.getItem("'stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<title>The Shariah trading tool — AAOIFI screening number by number in Arabic</title>
+<meta name="description" content="Screen any stock by the AAOIFI 21 standard number by number with a visible reason, calculate your purification and your zakat, and train with a paper portfolio with a transparently published record. Free tier and waitlist.">
+<style>
+:root{--bg:#eef2f7;--bg2:#dde7f2;--panel:#ffffff;--line:#d3deeb;--line2:#a9bed6;--text:#0f1f33;--muted:#5a6b80;--muted2:#33475e;--emerald:#0d9488;--emerald2:#0f766e;--gold:#b45309;--red:#d92d20;--radius:18px;--shadow:0 10px 28px rgba(11,37,69,.10);--deep:#f2f6fb;--header-bg:rgba(9,34,64,.97);--chip-bg:#d7f0ec;--chip-text:#0b5f57;--btn-bg:linear-gradient(135deg,#14b8a6,#0f766e);--btn-text:#ffffff;--logo-bg:linear-gradient(135deg,#14b8a6,#0f766e);--logo-text:#ffffff;--tile-ic-bg:#d7f0ec;--tile-ic-text:#0b6e64}
+html[data-theme="dark"]{--bg:#0b0e11;--bg2:#0e1216;--panel:#161b21;--line:#232a31;--line2:#333d46;--text:#eaecef;--muted:#9aa4ae;--muted2:#c3cad1;--emerald:#0ecb81;--emerald2:#2ebd85;--gold:#f0b90b;--red:#f6465d;--shadow:0 14px 34px rgba(0,0,0,.45);--deep:#12171d;--header-bg:rgba(11,14,17,.94);--chip-bg:rgba(240,185,11,.12);--chip-text:#f8d33a;--btn-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--btn-text:#1a1a1a;--logo-bg:linear-gradient(135deg,#f8d33a,#f0b90b);--logo-text:#1a1a1a;--tile-ic-bg:rgba(240,185,11,.14);--tile-ic-text:#f0b90b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:var(--text);font-size:16px;line-height:1.75;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;height:60px;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{height:60px;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--logo-bg);color:var(--logo-text);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:0 0 auto}
+header .name{font-weight:900;font-size:16px;white-space:nowrap}
+header nav{margin-inline-start:auto;display:flex;align-items:center;gap:14px}
+header nav a{color:var(--muted2);text-decoration:none;font-size:14px;font-weight:700}
+header nav a:hover{color:var(--emerald2)}
+html[data-theme="dark"] header nav a:hover{color:var(--gold)}
+@media(max-width:720px){header nav a.hidem{display:none}}
+.theme-toggle{width:auto;margin:0;padding:6px 12px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--panel);color:var(--text);border:1px solid var(--line2);cursor:pointer;font-family:inherit}
+.theme-toggle svg{width:16px;height:16px}
+@media(max-width:480px){.theme-toggle .tt-text{display:none}.theme-toggle{padding:6px 8px}}
+.cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;font-weight:900;font-size:16px;padding:13px 28px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(10,122,82,.25)}
+html[data-theme="dark"] .cta{box-shadow:0 8px 20px rgba(240,185,11,.25)}
+.cta.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line2);box-shadow:none}
+.hero{padding:52px 0 34px;text-align:center}
+.hero .kicker{display:inline-block;background:var(--chip-bg);color:var(--chip-text);font-weight:800;font-size:13px;border-radius:999px;padding:4px 16px}
+.hero h1{font-size:38px;font-weight:900;line-height:1.45;margin:16px auto 10px;max-width:760px}
+.hero h1 .em{color:var(--emerald2)}
+html[data-theme="dark"] .hero h1 .em{color:var(--gold)}
+.hero p.lead{color:var(--muted2);font-size:18px;max-width:680px;margin:0 auto}
+.hero .actions{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.trust-strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:22px}
+.trust-strip .chip{background:var(--chip-bg);color:var(--chip-text);font-weight:700;font-size:13px;border-radius:999px;padding:4px 14px}
+@media(max-width:640px){.hero{padding:36px 0 26px}.hero h1{font-size:28px}.hero p.lead{font-size:16px}}
+.verdict{max-width:640px;margin:30px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;text-align:start}
+.verdict h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.verdict .tag{background:var(--chip-bg);color:var(--chip-text);font-size:12px;font-weight:800;border-radius:999px;padding:2px 12px}
+.meter{margin:13px 0}
+.meter .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted2)}
+.meter .track{height:10px;border-radius:99px;background:var(--deep);border:1px solid var(--line);overflow:hidden;position:relative;margin-top:4px}
+.meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--emerald2))}
+.meter .limit{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
+.verdict .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+section{padding:40px 0 8px}
+section h2{font-size:26px;font-weight:900;text-align:center}
+section p.sub{text-align:center;color:var(--muted);max-width:640px;margin:6px auto 0}
+.grid{display:grid;gap:12px;margin-top:24px}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.grid.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid.c3,.grid.c2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card .ic{width:44px;height:44px;border-radius:50%;background:var(--tile-ic-bg);color:var(--tile-ic-text);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:10px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{color:var(--muted2);font-size:14.5px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--btn-bg);color:var(--btn-text);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;margin-bottom:10px}
+.free{max-width:760px;margin:24px auto 0;background:var(--panel);border:2px solid var(--emerald);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+html[data-theme="dark"] .free{border-color:var(--gold)}
+.free h3{font-size:20px;font-weight:900;text-align:center}
+.free ul{margin:14px 22px 4px;color:var(--muted2);font-size:15px}
+.free li{margin:6px 0}
+.free .soon{text-align:center;color:var(--muted);font-size:13.5px;margin-top:12px}
+form.wait{max-width:560px;margin:24px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+form.wait label{display:block;font-size:13.5px;font-weight:700;color:var(--muted2);margin:12px 0 4px}
+form.wait input,form.wait select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--panel);color:var(--text);font-family:inherit}
+html[data-theme="dark"] form.wait input,html[data-theme="dark"] form.wait select{background:var(--deep)}
+form.wait input:focus,form.wait select:focus{outline:2px solid var(--emerald);outline-offset:1px}
+html[data-theme="dark"] form.wait input:focus,html[data-theme="dark"] form.wait select:focus{outline-color:var(--gold)}
+form.wait .cta{width:100%;margin-top:18px}
+form.wait .privacy{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+#waitOk{display:none;max-width:560px;margin:24px auto 0;background:var(--chip-bg);color:var(--chip-text);border-radius:var(--radius);padding:20px;text-align:center;font-weight:800}
+.faq{max-width:760px;margin:24px auto 0;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{font-weight:800;cursor:pointer;font-size:15.5px}
+details p{color:var(--muted2);font-size:14.5px;margin-top:6px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 34px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+footer .attr{font-weight:900;color:var(--muted2);font-size:14.5px}
+footer a{color:var(--emerald2);font-weight:700}
+html[data-theme="dark"] footer a{color:var(--gold)}
+
+/* v2: styles of the strongest competitors' sales pages */
+.header-cta{background:var(--btn-bg);color:var(--btn-text)!important;font-weight:900;padding:8px 18px;border-radius:999px;font-size:14px;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;text-align:start;padding:48px 0 30px}
+.hero-grid .hero{padding:0;text-align:start}
+.hero-grid .hero h1{margin-inline:0}
+.hero-grid .hero p.lead{margin-inline:0}
+.hero-grid .actions{justify-content:flex-start}
+.hero-grid .trust-strip{justify-content:flex-start}
+.hero-grid .verdict{margin:0}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:34px 0 22px}.hero-grid .hero{text-align:center}.hero-grid .hero h1,.hero-grid .hero p.lead{margin-inline:auto}.hero-grid .actions,.hero-grid .trust-strip{justify-content:center}}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 4px}
+.proof .p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.proof .p b{display:block;font-size:17px;color:var(--emerald2)}
+html[data-theme="dark"] .proof .p b{color:var(--gold)}
+.proof .p span{font-size:12.5px;color:var(--muted)}
+@media(max-width:720px){.proof{grid-template-columns:1fr 1fr}}
+.verdict .badge{display:inline-block;background:var(--chip-bg);color:var(--chip-text);font-weight:900;font-size:13px;border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.final-cta{margin:48px 0 8px;background:var(--btn-bg);border-radius:22px;padding:36px 24px;text-align:center;color:var(--btn-text)}
+.final-cta h2{font-size:26px;font-weight:900}
+.final-cta p{opacity:.92;margin:8px auto 20px;max-width:560px}
+.final-cta .cta{background:var(--panel);color:var(--text);box-shadow:none}
+.sticky-cta{display:none}
+@media(max-width:720px){.sticky-cta{display:flex;position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:var(--btn-bg);color:var(--btn-text);font-weight:900;font-size:16px;border-radius:14px;padding:14px;justify-content:center;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.25)}body{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v10 Hybrid navy — navy header in light mode only */
+html:not([data-theme="dark"]) header{color:#ffffff;border-bottom:2px solid #14b8a6}
+html:not([data-theme="dark"]) header .name{color:#ffffff}
+html:not([data-theme="dark"]) header nav a{color:#c3d5ea}
+html:not([data-theme="dark"]) header nav a:hover{color:#2dd4bf}
+html:not([data-theme="dark"]) .theme-toggle{background:rgba(255,255,255,.10);color:#ffffff;border-color:rgba(255,255,255,.35)}
+html:not([data-theme="dark"]) .cta{box-shadow:0 8px 20px rgba(13,148,136,.30)}
+html:not([data-theme="dark"]) .verdict .badge{background:rgba(4,120,87,.12);color:#04402c}
+
+/* ===== v11 — multiple colours over the hybrid navy (owner request 2026-12-11) ===== */
+html:not([data-theme="dark"]) header{border-bottom:0;background-color:var(--header-bg);
+background-image:linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7,#7c3aed);
+background-size:100% 3px;background-repeat:no-repeat;background-position:bottom}
+.logo{background:linear-gradient(135deg,#0d9488,#0284c7 55%,#7c3aed)}
+/* Hero: soft colour glows + gradient title */
+html:not([data-theme="dark"]) body{background:
+radial-gradient(560px 300px at 92% 0%,rgba(20,184,166,.16),transparent 65%),
+radial-gradient(560px 300px at 4% 0%,rgba(2,132,199,.15),transparent 65%),
+radial-gradient(520px 280px at 50% 420px,rgba(245,158,11,.12),transparent 65%),var(--bg)}
+.hero .kicker{background:linear-gradient(90deg,#d7f0ec,#dbeafe);color:#0b4f57}
+.hero h1 .em{background:linear-gradient(90deg,#0d9488,#0284c7,#7c3aed);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .hero h1 .em{background:linear-gradient(90deg,#f8d33a,#f0b90b);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Verdict card: gradient top bar and coloured counters */
+.verdict{border-top:5px solid transparent;
+background:linear-gradient(var(--panel),var(--panel)) padding-box,
+linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7) border-box}
+.verdict .meter:nth-of-type(1) .fill{background:linear-gradient(90deg,#38bdf8,#0369a1)}
+.verdict .meter:nth-of-type(2) .fill{background:linear-gradient(90deg,#2dd4bf,#0f766e)}
+.verdict .meter:nth-of-type(3) .fill{background:linear-gradient(90deg,#fbbf24,#d97706)}
+/* Proof bar: a top border and a colour for each element */
+.proof .p{border-top:4px solid var(--line2)}
+.proof .p:nth-child(1){border-top-color:#14b8a6}.proof .p:nth-child(1) b{color:#0f766e}
+.proof .p:nth-child(2){border-top-color:#0284c7}.proof .p:nth-child(2) b{color:#0369a1}
+.proof .p:nth-child(3){border-top-color:#f59e0b}.proof .p:nth-child(3) b{color:#b45309}
+.proof .p:nth-child(4){border-top-color:#7c3aed}.proof .p:nth-child(4) b{color:#6d28d9}
+/* Section headings: a gradient line under the heading */
+section h2:after{content:"";display:block;width:84px;height:4px;border-radius:99px;margin:10px auto 0;
+background:linear-gradient(90deg,#14b8a6,#10b981,#f59e0b,#0284c7)}
+/* How it works steps */
+#how .step:nth-child(1) .num{background:linear-gradient(135deg,#2dd4bf,#0d9488);color:#fff}
+#how .step:nth-child(2) .num{background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff}
+#how .step:nth-child(3) .num{background:linear-gradient(135deg,#fbbf24,#d97706);color:#fff}
+#how .step:nth-child(1){border-top:4px solid #14b8a6}
+#how .step:nth-child(2){border-top:4px solid #0284c7}
+#how .step:nth-child(3){border-top:4px solid #f59e0b}
+/* The six features: an icon and a coloured border for each card */
+#features .card{border-top:4px solid var(--line2)}
+#features .card .ic{color:#ffffff;box-shadow:0 6px 14px rgba(11,37,69,.18)}
+#features .card:nth-child(1){border-top-color:#10b981}#features .card:nth-child(1) .ic{background:linear-gradient(135deg,#34d399,#047857)}
+#features .card:nth-child(2){border-top-color:#f59e0b}#features .card:nth-child(2) .ic{background:linear-gradient(135deg,#fbbf24,#d97706)}
+#features .card:nth-child(3){border-top-color:#7c3aed}#features .card:nth-child(3) .ic{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+#features .card:nth-child(4){border-top-color:#14b8a6}#features .card:nth-child(4) .ic{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
+#features .card:nth-child(5){border-top-color:#0284c7}#features .card:nth-child(5) .ic{background:linear-gradient(135deg,#38bdf8,#0369a1)}
+#features .card:nth-child(6){border-top-color:#e11d48}#features .card:nth-child(6) .ic{background:linear-gradient(135deg,#fb7185,#be123c)}
+/* Trust and governance: coloured side border */
+#trust .card{border-inline-start:5px solid var(--line2)}
+#trust .card:nth-child(1){border-inline-start-color:#14b8a6}
+#trust .card:nth-child(2){border-inline-start-color:#f59e0b}
+#trust .card:nth-child(3){border-inline-start-color:#e11d48}
+#trust .card:nth-child(4){border-inline-start-color:#0284c7}
+/* Free tier and waitlist: soft tints */
+html:not([data-theme="dark"]) .free{background:linear-gradient(165deg,#e6f7f4,#ffffff 62%);border-color:#14b8a6}
+html:not([data-theme="dark"]) .wait{background:linear-gradient(165deg,#e4f2fb,#ffffff 62%);border-top:4px solid #0284c7}
+.free li::marker{color:#0d9488}
+.free li:nth-child(2)::marker{color:#d97706}
+.free li:nth-child(3)::marker{color:#0284c7}
+.free li:nth-child(4)::marker{color:#7c3aed}
+/* Frequently asked questions */
+.faq details{border-inline-start:4px solid #14b8a6}
+.faq details:nth-of-type(2){border-inline-start-color:#0284c7}
+.faq details:nth-of-type(3){border-inline-start-color:#f59e0b}
+.faq details:nth-of-type(4){border-inline-start-color:#10b981}
+.faq details:nth-of-type(5){border-inline-start-color:#7c3aed}
+.faq details:nth-of-type(6){border-inline-start-color:#e11d48}
+/* Closing call: rich gradient from navy to turquoise */
+.final-cta{background:linear-gradient(135deg,#092240,#0d5c63 45%,#0d9488 80%,#10b981);color:#ffffff}
+.final-cta .cta{background:linear-gradient(135deg,#fbbf24,#d97706);color:#ffffff;
+box-shadow:0 10px 24px rgba(217,119,6,.35)}
+/* Colored trust badges */
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(1){background:#d7f0ec;color:#0b5f57}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(2){background:#dbeafe;color:#1e40af}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(3){background:#fef3c7;color:#92400e}
+html:not([data-theme="dark"]) .trust-strip .chip:nth-child(4){background:#ede9fe;color:#5b21b6}
+html[data-theme="dark"] .trust-strip .chip:nth-child(1){background:rgba(20,184,166,.16);color:#5eead4}
+html[data-theme="dark"] .trust-strip .chip:nth-child(2){background:rgba(56,189,248,.16);color:#7dd3fc}
+html[data-theme="dark"] .trust-strip .chip:nth-child(3){background:rgba(240,185,11,.16);color:#f8d33a}
+html[data-theme="dark"] .trust-strip .chip:nth-child(4){background:rgba(167,139,250,.18);color:#c4b5fd}
+
+/* ===== v19 — Refining the sales page with the tool's own identity ===== */
+:root{--r-md:14px;--r-lg:18px;--tap:44px;--ease:cubic-bezier(.22,.61,.36,1)}
+html{scroll-behavior:smooth}
+body{line-height:1.9;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(16,185,129,.35)}
+:focus-visible{outline:2px solid #e8b33c;outline-offset:2px;border-radius:6px}
+.card{border-radius:var(--r-lg);transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px)}
+.cta{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--r-md);transition:transform .18s var(--ease),filter .18s,box-shadow .18s}
+.cta:hover{filter:brightness(1.07)}
+.cta:active{transform:scale(.985)}
+.chip{border-radius:999px;font-weight:800}
+.meter{border-radius:999px;overflow:hidden}
+.meter .fill{border-radius:999px;transition:width .6s var(--ease)}
+img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">H</div>
+    <div class="name">The Shariah Trading Tool</div>
+    <nav aria-label="Page sections">
+      <a class="hidem" href="#how">How it works</a>
+      <a class="hidem" href="#features">Features</a>
+      <a class="hidem" href="#trust">Why trust</a>
+      <a class="hidem" href="#faq">Frequently asked questions</a>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch between dark and light mode"></button>
+      <a class="header-cta" href="#waitlist">Join free</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-grid"><div class="hero">
+    <span class="kicker">Shariah screening in Arabic — number by number with a visible reason</span>
+    <h1>Before you buy any stock,<br>Know its Shariah ruling <span class="em">By numbers, not impression</span></h1>
+    <p class="lead">An Arabic tool that screens stocks by the AAOIFI 21 standard step by step, calculates your purification and your zakat, and trains you with a paper portfolio whose record is published transparently — with no profit promises and no personal recommendations.</p>
+    <div class="actions">
+      <a class="cta" href="#waitlist">Join the waitlist</a>
+      <a class="cta ghost" href="index.html">Try the tool</a>
+    </div>
+    <div class="trust-strip" aria-label="Trust controls">
+      <span class="chip">AAOIFI 21 — number by number</span>
+      <span class="chip">A source and date for every number</span>
+      <span class="chip">Automated screening is not a fatwa</span>
+      <span class="chip">Paper — with no real money and no promise of profit</span>
+    </div>
+
+    </div>
+    <div class="verdict" aria-label="Illustrative example of a screening verdict card">
+      <span class="badge">The verdict appears like this — reasoned with numbers</span>
+      <h3>Verdict card — this is how you see the result <span class="tag">Illustrative example with the standard's limits</span></h3>
+      <div class="meter"><div class="row"><span>Riba debts out of market capitalization</span><span>Maximum 30%</span></div><div class="track"><div class="fill" style="width:18%"></div><div class="limit" style="inset-inline-start:30%"></div></div></div>
+      <div class="meter"><div class="row"><span>riba-based deposits of market value</span><span>Maximum 30%</span></div><div class="track"><div class="fill" style="width:12%"></div><div class="limit" style="inset-inline-start:30%"></div></div></div>
+      <div class="meter"><div class="row"><span>Impermissible income out of total income</span><span>Maximum 5%</span></div><div class="track"><div class="fill" style="width:3%"></div><div class="limit" style="inset-inline-start:5%"></div></div></div>
+      <p class="note">Every ratio is shown with its value, its limit, its source and its date, and the final verdict is reasoned: Pure, or Mixed and purifiable, or Non-compliant, or Incomplete data — we neither hide the gap nor dress it up.</p>
+    </div>
+    </div>
+  </div>
+
+  <div class="proof" aria-label="Trust evidence">
+    <div class="p"><b>AAOIFI 21</b><span>A published Shariah standard we apply number by number</span></div>
+    <div class="p"><b>Published log</b><span>Paper portfolio with a transparent profit-and-loss log</span></div>
+    <div class="p"><b>With no money management</b><span>Information, calculation, and training only</span></div>
+    <div class="p"><b>Not a fatwa</b><span>A named Shariah supervisor is a condition before launch</span></div>
+  </div>
+
+  <section id="how">
+    <h2>How does it work?</h2>
+    <p class="sub">Three steps from question to a conscious decision.</p>
+    <div class="grid c3">
+      <div class="card step"><div class="num">1</div><h3>Check the share</h3><p>Enter the company data or choose it from the lists, and its activity and financial ratios will pass through the rules of AAOIFI Shariah Standard 21 one by one.</p></div>
+      <div class="card step"><div class="num">2</div><h3>Read the verdict and its reason</h3><p>A reasoned ruling with ratios, limits, sources and dates — you know why the stock passed or failed, not just a green or red color.</p></div>
+      <div class="card step"><div class="num">3</div><h3>Purify and train</h3><p>Calculate your profit purification amount and your wealth zakat, and train with a paper portfolio under strict risk rules before you risk your real money.</p></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What do you find inside the tool?</h2>
+    <p class="sub">One system in Arabic, from screening to purification to safe training.</p>
+    <div class="grid c3">
+      <div class="card"><div class="ic">✓</div><h3>AAOIFI screening number by number</h3><p>Company activity first, then debts, deposits and impermissible income with their Shariah limits, and a reasoned ruling for every stock and fund.</p></div>
+      <div class="card"><div class="ic">✦</div><h3>Purification calculator</h3><p>The Purification amount due on your dividends and profits under the two well-known formulas, with visible steps, not a black box.</p></div>
+      <div class="card"><div class="ic">☾</div><h3>Zakat on wealth</h3><p>Cash, gold, silver, trade goods, investments and debts, with clear nisab and hawl — an assisting estimate, not a fatwa.</p></div>
+      <div class="card"><div class="ic">▲</div><h3>A paper portfolio with a published log</h3><p>Automated paper operation under declared capital-preservation rules, with its log published transparently as it is — profit and loss — without embellishment.</p></div>
+      <div class="card"><div class="ic">◈</div><h3>Personal financial intelligence</h3><p>A score for your financial health from your own numbers: savings, investment, emergency fund and debts, with recommendations ranked by impact.</p></div>
+      <div class="card"><div class="ic">▦</div><h3>Markets and news with their sources</h3><p>Market snapshots documented with their date and news tagged with its source — no fictitious prices and no invented headlines.</p></div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <h2>Why trust us?</h2>
+    <p class="sub">Trust with us is a declared methodology, not slogans.</p>
+    <div class="grid c2">
+      <div class="card"><h3>A documented methodology, not a black box</h3><p>The screening rules, their limits, the sources of the numbers and their dates are visible in every verdict, and you can recalculate yourself and verify.</p></div>
+      <div class="card"><h3>Not a fatwa — and we say it clearly</h3><p>Screening is an automated application of a published standard, not a fatwa issued by us. Approval by a real, named Shariah supervisor is in progress and is a condition before full commercial launch.</p></div>
+      <div class="card"><h3>No money management and no personal recommendations</h3><p>The tool is for information, calculation and training only: we do not manage your money, execute your trades, or sell signals — your decision remains yours alone.</p></div>
+      <div class="card"><h3>Transparent published paper record</h3><p>Our paper portfolio works under announced rules and its record is shown as it is, so you measure the tool by its documented performance, not by its promises.</p></div>
+    </div>
+  </section>
+
+  <section id="free">
+    <h2>Start free</h2>
+    <p class="sub">A free tier at launch so you can measure the tool yourself before any commitment.</p>
+    <div class="free">
+      <h3>The free tier includes</h3>
+      <ul>
+        <li>Screening stocks and their reasoned verdict with ratios and limits.</li>
+        <li>The two purification and wealth zakat calculators.</li>
+        <li>Follow the published paper portfolio record.</li>
+        <li>Financial intelligence and market news with their sources.</li>
+      </ul>
+      <p class="soon">Additional subscriber benefits to be announced later after approval — no prices published before they are officially approved.</p>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <h2>Waitlist</h2>
+    <p class="sub">Register your interest to be the first to hear about the launch. Registration in this preview is local to your device only and is not sent to any party.</p>
+    <form class="wait" id="waitForm" novalidate>
+      <label for="wName">Name</label>
+      <input id="wName" name="name" type="text" autocomplete="name" placeholder="Your good name">
+      <label for="wEmail">Email address</label>
+      <input id="wEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+      <label for="wMarket">Your primary market</label>
+      <select id="wMarket" name="market">
+        <option value="gulf">Gulf</option>
+        <option value="egypt">Egypt</option>
+        <option value="world">The world</option>
+      </select>
+      <label for="wInterest">What matters most to you</label>
+      <select id="wInterest" name="interest">
+        <option value="screening">Sharia stock screening</option>
+        <option value="purify-zakat">Purification and Zakat</option>
+        <option value="paper">Paper portfolio and training</option>
+        <option value="all">The whole tool</option>
+      </select>
+      <button class="cta" type="submit">Register my interest</button>
+      <p class="privacy">In this preview your registration is saved on your device only and does not leave it. At the official launch the full privacy policy will be announced before any data is collected.</p>
+    </form>
+    <div id="waitOk" role="status">Your interest has been registered on this device ✓ — thank you for your trust; we will announce the launch here first.</div>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is the tool's ruling a Sharia fatwa?</summary><p>No. The verdict is an automated application of the rules of AAOIFI Shariah Standard No. 21 as published, showing the ratios, thresholds, and sources. Fatwa and final Shariah approval are the domain of a real Shariah supervisor, and his approval is a condition before full commercial launch.</p></details>
+      <details><summary>Do you manage my money or execute my trades?</summary><p>Never. The tool is information, calculation and paper training only: no money management, no execution for others, no link to a brokerage account, and no personal investment recommendations. The buy and sell decision is yours alone.</p></details>
+      <details><summary>Is profit guaranteed with the paper portfolio?</summary><p>There are no guaranteed-profit trades, and trading may lose capital. The paper portfolio is a simulation with no real money to measure the rules and record transparently, and its past performance does not guarantee any future performance.</p></details>
+      <details><summary>What markets are covered?</summary><p>Full ratio screening is currently available for selected US stocks and Sharia funds with verified data. Saudi Arabia and Egypt are in price-monitoring mode until their official Sharia lists are imported and verified — and we honestly declare “Incomplete data” instead of claiming a ruling without evidence.</p></details>
+      <details><summary>What about cryptocurrencies?</summary><p>Price and news monitoring only, with no trading at all, even on paper. Its ruling is subject to wide contemporary juristic disagreement, and leverage, futures, and derivatives are categorically prohibited in the tool's methodology, and AAOIFI equity screening does not apply to it.</p></details>
+      <details><summary>When is the launch and how will I know?</summary><p>Launch in stages: a free tier first, after completing the Shariah and legal approval conditions and a commercial data source. Join the waitlist to receive the news, and follow the tool's page.</p></details>
+    </div>
+  </section>
+  <div class="final-cta">
+    <h2>Start by knowing your stock's verdict — free at launch</h2>
+    <p>Join the waitlist to receive news of the free tier first, and try the tool yourself before any commitment.</p>
+    <a class="cta" href="#waitlist">Join the waitlist</a>
+  </div>
+</main>
+<a class="sticky-cta" href="#waitlist">Join the waitlist — free</a>
+
+<footer>
+  <div class="wrap">
+    <div class="attr">One of the Idarly projects, owned and managed by Engineer Abdelmoniem Darwish</div>
+    <div>Automated screening under AAOIFI Standard 21 is not a fatwa, and paper trading is a simulation with no real money, no promise of profit and no investment recommendations. There are no guaranteed-profit trades, and trading can lose capital.</div>
+    <div><a href="index.html">Open the tool</a> · <a href="#waitlist">Waitlist</a> · <a href="#faq">Frequently asked questions</a></div>
+  </div>
+</footer>
+
+<script>
+/* Dark/light mode toggle — the same app save key */
+(function(){
+  var KEY='stt:theme';
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.8 8.8 0 0 1 9.5 3.4a.6.6 0 0 0-.8-.8 10.2 10.2 0 1 0 12.7 12.7.6.6 0 0 0-.8-.8z"/></svg>';
+  var btn=document.getElementById('themeToggle');
+  function current(){ return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  function paint(){ if(btn) btn.innerHTML=(current()==='light'?MOON+'<span class="tt-text">Night</span>':SUN+'<span class="tt-text">Light</span>'); }
+  function apply(t){
+    if(t==='dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+    else { document.documentElement.removeAttribute('data-theme'); }
+    var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content', t==='dark' ? '#0b0e11' : '#092240');
+    try{ localStorage.setItem(KEY,t); }catch(e){}
+    paint();
+  }
+  if(btn){ btn.addEventListener('click', function(){ apply(current()==='light' ? 'dark' : 'light'); }); }
+  paint();
+})();
+/* Waitlist in the preview: local saving on the device only — with no external sending at all */
+(function(){
+  var form=document.getElementById('waitForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=document.getElementById('wEmail').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ document.getElementById('wEmail').focus(); return; }
+    try{
+      var list=JSON.parse(localStorage.getItem('stt:waitlist')||'[]');
+      list.push({name:document.getElementById('wName').value.trim(),email:email,
+        market:document.getElementById('wMarket').value,interest:document.getElementById('wInterest').value,
+        at:new Date().toISOString()});
+      localStorage.setItem('stt:waitlist',JSON.stringify(list));
+    }catch(err){}
+    form.style.display='none';
+    document.getElementById('waitOk').style.display='block';
+  });
+})();
+</script>
+<p style="text-align:center;padding:18px"><a href="landing.html">Arabic version</a> · <a href="index.html?lang=en">Open the tool in English</a></p>
+</body>
+</html>
