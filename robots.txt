@@ -5,4 +5,6 @@ Disallow: /sharia-trading/index.html
 Disallow: /sharia-trading/$
 Allow: /sharia-trading/landing.html
 Allow: /sharia-trading/landing-en.html
+Allow: /sharia-trading/privacy-en.html
+Allow: /sharia-trading/terms-en.html
 Sitemap: https://engabdelmonie.github.io/sharia-trading/sitemap.xml

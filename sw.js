@@ -1,4 +1,4 @@
-/* Service Worker — أداة التداول الشرعية (PWA) v23
+/* Service Worker — أداة التداول الشرعية (PWA) v24 — manifest إنجليزي وصفحتا خصوصية/شروط إنجليزية (محلي بلا نشر)
  * إصلاح جذري للكاش (2026-12-22): النسخ القديمة كانت cache-first فالهاتف ظل على
  * index.html القديمة رغم نشر نسخة أحدث. الآن:
  * - التنقل وHTML: شبكة-أولًا دائمًا (تتجاوز كاش HTTP)، والكاش رجوعٌ دون اتصال فقط.
@@ -8,11 +8,12 @@
  * لا يُمسح أي تخزين محلي أو رقم سري أو بيانات مستخدم أبدًا — الكاش هنا ملفات التطبيق فقط.
  */
 "use strict";
-var CACHE_NAME = "sharia-trading-v23";
+var CACHE_NAME = "sharia-trading-v24";
 var PRECACHE = [
   "./",
   "./index.html",
   "./landing.html", "./landing-en.html",
+  "./privacy-en.html", "./terms-en.html",
   "./logic.js",
   "./auto-engine.js",
   "./funds.js",
@@ -20,6 +21,7 @@ var PRECACHE = [
   "./chart-data.js",
   "./news-data.js",
   "./manifest.webmanifest",
+  "./manifest-en.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
