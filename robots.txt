@@ -3,6 +3,17 @@
 User-agent: *
 Disallow: /sharia-trading/index.html
 Disallow: /sharia-trading/$
+Disallow: /sharia-trading/chart.html
+Disallow: /sharia-trading/screen.html
+Disallow: /sharia-trading/portfolio.html
+Disallow: /sharia-trading/auto.html
+Disallow: /sharia-trading/funds.html
+Disallow: /sharia-trading/lists.html
+Disallow: /sharia-trading/radar.html
+Disallow: /sharia-trading/learn.html
+Disallow: /sharia-trading/course.html
+Disallow: /sharia-trading/calculators.html
+Disallow: /sharia-trading/news.html
 Allow: /sharia-trading/landing.html
 Allow: /sharia-trading/landing-en.html
 Allow: /sharia-trading/privacy-en.html
