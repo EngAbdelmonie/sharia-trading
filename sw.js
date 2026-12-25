@@ -8,7 +8,7 @@
  * لا يُمسح أي تخزين محلي أو رقم سري أو بيانات مستخدم أبدًا — الكاش هنا ملفات التطبيق فقط.
  */
 "use strict";
-var CACHE_NAME = "sharia-trading-v30";
+var CACHE_NAME = "sharia-trading-v31";
 var PRECACHE = [
   "./",
   "./index.html",
@@ -25,6 +25,8 @@ var PRECACHE = [
   "./news.html",
   "./landing.html", "./landing-en.html",
   "./privacy-en.html", "./terms-en.html",
+  "./app-shared.css",
+  "./app-shared.js",
   "./logic.js",
   "./auto-engine.js",
   "./funds.js",
