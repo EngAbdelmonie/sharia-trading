@@ -8,7 +8,7 @@
  * لا يُمسح أي تخزين محلي أو رقم سري أو بيانات مستخدم أبدًا — الكاش هنا ملفات التطبيق فقط.
  */
 "use strict";
-var CACHE_NAME = "sharia-trading-v31";
+var CACHE_NAME = "sharia-trading-v32";
 var PRECACHE = [
   "./",
   "./index.html",
@@ -35,11 +35,11 @@ var PRECACHE = [
   "./news-data.js",
   "./manifest.webmanifest",
   "./manifest-en.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/icon-32.png"
+  "./icons/icon-192.svg",
+  "./icons/icon-512.svg",
+  "./icons/icon-maskable-512.svg",
+  "./icons/apple-touch-icon.svg",
+  "./icons/icon-32.svg"
 ];
 
 self.addEventListener("install", function (event) {
