@@ -255,19 +255,25 @@ img,svg,table,video{max-width:100%}
 .sticky-cta{max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center;white-space:normal}
 .fold-toggle-v35{font-family:inherit;font-size:13px;font-weight:800;padding:6px 16px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;margin:10px auto;display:block}
 @media(max-width:767px){header .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:6px;padding-bottom:6px}header{height:auto}}
+</style><style>/* v38 hub destination cards (landing/legal pages) */
+.hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.hub-cards a{display:block;background:#FCFAF5;border:1px solid #E0D9C6;border-radius:14px;padding:16px;color:inherit;text-decoration:none}
+.hub-cards b{display:block;font-size:17px;margin-bottom:4px}
+.hub-cards span{opacity:.75;font-size:14px}
+@media(max-width:640px){.hub-cards{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <header>
-  <div class="wrap"><nav class="hist-nav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; رجوع</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="تقديم للصفحة التالية">تقديم &#8250;</button></nav><span class="badge badge-v37">معاينة v37 — قبل الإطلاق</span>
+  <div class="wrap"><nav class="hist-nav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; رجوع</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="تقديم للصفحة التالية">تقديم &#8250;</button></nav><span class="badge badge-v37">معاينة v38 — قبل الإطلاق</span>
     <div class="logo">ت</div>
     <div class="name">تحرّي تريدنج</div>
     <nav aria-label="أقسام الصفحة">
-      <a class="hidem" href="#how">كيف تعمل</a>
-      <a class="hidem" href="#features">المزايا</a>
-      <a class="hidem" href="#trust">لماذا تثق</a>
-      <a class="hidem" href="#faq">الأسئلة الشائعة</a>
+      <a class="hidem" href="landing-how.html">كيف تعمل</a>
+      <a class="hidem" href="landing-features.html">المزايا</a>
+      <a class="hidem" href="landing-trust.html">لماذا تثق</a>
+      <a class="hidem" href="landing-faq.html">الأسئلة الشائعة</a>
       <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل بين الوضع الليلي والنهاري"></button>
-      <a class="header-cta" href="#waitlist">انضم مجانًا</a>
+      <a class="header-cta" href="landing-free.html#waitlist">انضم مجانًا</a>
     </nav>
   </div>
 </header>
@@ -278,7 +284,7 @@ img,svg,table,video{max-width:100%}
     <h1>قبل ما تشتري أي سهم،<br>اعرف حكمه الشرعي <span class="em">بالأرقام لا بالانطباع</span></h1>
     <p class="lead">أداة عربية وإنجليزية تفحص الأسهم بمعيار AAOIFI 21 خطوة بخطوة، وتحسب تطهيرك وزكاتك، وتدرّبك بمحفظة ورقية سجلّها منشور بشفافية — بلا وعود ربح وبلا توصيات شخصية.</p>
     <div class="actions">
-      <a class="cta" href="#waitlist">انضم لقائمة الانتظار</a>
+      <a class="cta" href="landing-free.html#waitlist">انضم لقائمة الانتظار</a>
       <a class="cta ghost" href="index.html">جرّب الأداة</a>
     </div>
     <div class="trust-strip" aria-label="ضوابط الثقة">
@@ -307,106 +313,19 @@ img,svg,table,video{max-width:100%}
     <div class="p"><b>ليس فتوى</b><span>مشرف شرعي باسمه شرط قبل الإطلاق</span></div>
   </div>
 
-  <section id="how">
-    <h2>كيف تعمل؟</h2>
-    <p class="sub">ثلاث خطوات من السؤال إلى القرار الواعي.</p>
-    <div class="grid c3">
-      <div class="card step"><div class="num">1</div><h3>افحص السهم</h3><p>أدخل بيانات الشركة أو اخترها من القوائم، فيمرّ نشاطها ونسبها المالية على قواعد المعيار الشرعي 21 لأيوفي واحدةً تلو الأخرى.</p></div>
-      <div class="card step"><div class="num">2</div><h3>اقرأ الحكم وسببه</h3><p>حكم مسبَّب بالنسب والحدود والمصادر والتواريخ — تعرف لماذا اجتاز السهم أو سقط، لا مجرد لون أخضر أو أحمر.</p></div>
-      <div class="card step"><div class="num">3</div><h3>طهّر وتدرّب</h3><p>احسب مبلغ تطهير أرباحك وزكاة مالك، وتدرّب بمحفظة ورقية بقواعد مخاطر صارمة قبل أن تخاطر بمالك الحقيقي.</p></div>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>ماذا تجد داخل الأداة؟</h2>
-    <p class="sub">منظومة واحدة بالعربية، من الفرز إلى التطهير إلى التدريب الآمن.</p>
-    <div class="grid c3">
-      <div class="card"><div class="ic">✓</div><h3>فرز AAOIFI بالأرقام</h3><p>نشاط الشركة أولًا، ثم الديون والودائع والدخل غير المشروع بحدودها الشرعية، وحكم مسبَّب لكل سهم وصندوق.</p></div>
-      <div class="card"><div class="ic">✦</div><h3>حاسبة التطهير</h3><p>مبلغ التطهير المستحق عن توزيعاتك وأرباحك بالصيغتين المعروفتين، بخطوات ظاهرة لا صندوق أسود.</p></div>
-      <div class="card"><div class="ic">☾</div><h3>زكاة المال</h3><p>نقد وذهب وفضة وعروض تجارة واستثمارات وديون، بنصاب وحول واضحين — تقدير مساعد لا فتوى.</p></div>
-      <div class="card"><div class="ic">▲</div><h3>محفظة ورقية بسجل منشور</h3><p>تشغيل ورقي آلي بقواعد حفظ رأس مال معلنة، وسجلّه يُنشر بشفافية كما هو — ربحًا وخسارة — بلا تجميل.</p></div>
-      <div class="card"><div class="ic">◈</div><h3>ذكاء مالي شخصي</h3><p>درجة لصحتك المالية من أرقامك أنت: ادخار واستثمار وطوارئ وديون، بتوصيات مرتبة بالأثر.</p></div>
-      <div class="card"><div class="ic">▦</div><h3>أسواق وأخبار بمصادرها</h3><p>لقطات أسواق موثقة بتاريخها وأخبار موسومة بمصدرها — لا أسعار وهمية ولا عناوين مخترعة.</p></div>
-    </div>
-  </section>
-
-  <section id="trust">
-    <h2>لماذا تثق؟</h2>
-    <p class="sub">الثقة عندنا منهجية معلنة، لا شعارات.</p>
-    <div class="grid c2">
-      <div class="card"><h3>منهجية موثقة لا صندوق أسود</h3><p>قواعد الفرز وحدودها ومصادر الأرقام وتواريخها ظاهرة في كل حكم، وتستطيع إعادة الحساب بنفسك والتحقق.</p></div>
-      <div class="card"><h3>ليس فتوى — ونقولها بوضوح</h3><p>الفرز تطبيق آلي لمعيار منشور، لا فتوى صادرة لنا. اعتماد مشرف شرعي حقيقي باسمه قيد الإتمام وشرط قبل الإطلاق التجاري الكامل.</p></div>
-      <div class="card"><h3>لا إدارة أموال ولا توصيات شخصية</h3><p>الأداة معلومة وحساب وتدريب فقط: لا ندير مالك، لا ننفّذ صفقاتك، لا نبيع إشارات — قرارك يبقى لك وحدك.</p></div>
-      <div class="card"><h3>سجل ورقي منشور بشفافية</h3><p>محفظتنا الورقية تعمل بقواعد معلنة وسجلّها يظهر كما هو، فتقيس الأداة على أدائها الموثق لا على وعودها.</p></div>
-    </div>
-  </section>
-
-  <section id="free">
-    <h2>ابدأ مجانًا</h2>
-    <p class="sub">طبقة مجانية عند الإطلاق لتقيس الأداة بنفسك قبل أي التزام.</p>
-    <div class="free">
-      <h3>الطبقة المجانية تشمل</h3>
-      <ul>
-        <li>فحص الأسهم وحكمها المسبَّب بالنسب والحدود.</li>
-        <li>حاسبتا التطهير وزكاة المال.</li>
-        <li>متابعة سجل المحفظة الورقية المنشور.</li>
-        <li>الذكاء المالي وأخبار الأسواق بمصادرها.</li>
-      </ul>
-      <p class="soon">مزايا إضافية للمشتركين تُعلن لاحقًا بعد اعتمادها — لا أسعار منشورة قبل اعتمادها رسميًا.</p>
-    </div>
-  </section>
-
-  <section id="waitlist">
-    <h2>قائمة الانتظار</h2>
-    <p class="sub">سجّل اهتمامك ليصلك خبر الإطلاق أولًا. التسجيل في هذه المعاينة محلي على جهازك فقط ولا يُرسل لأي جهة.</p>
-    <form class="wait" id="waitForm" novalidate>
-      <label for="wName">الاسم</label>
-      <input id="wName" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
-      <label for="wEmail">البريد الإلكتروني</label>
-      <input id="wEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-      <label for="wMarket">سوقك الأساسي</label>
-      <select id="wMarket" name="market">
-        <option value="gulf">الخليج</option>
-        <option value="egypt">مصر</option>
-        <option value="world">العالم</option>
-      </select>
-      <label for="wInterest">أكثر ما يهمك</label>
-      <select id="wInterest" name="interest">
-        <option value="screening">فرز الأسهم الشرعي</option>
-        <option value="purify-zakat">التطهير والزكاة</option>
-        <option value="paper">المحفظة الورقية والتدريب</option>
-        <option value="all">كل الأداة</option>
-      </select>
-      <button class="cta" type="submit">سجّل اهتمامي</button>
-      <p class="privacy">في هذه المعاينة يُحفظ تسجيلك على جهازك فقط ولا يغادره. عند الإطلاق الرسمي ستُعلن سياسة الخصوصية كاملة قبل جمع أي بيانات.</p>
-    </form>
-    <div id="waitOk" role="status">تم تسجيل اهتمامك على هذا الجهاز ✓ — شكرًا لثقتك، وسنعلن الإطلاق هنا أولًا.</div>
-  </section>
-
-  <section id="faq">
-    <h2>الأسئلة الشائعة</h2>
-    <div class="faq">
-      <details><summary>هل حكم الأداة فتوى شرعية؟</summary><p>لا. الحكم تطبيق آلي لقواعد المعيار الشرعي رقم 21 لأيوفي كما هي منشورة، مع إظهار النسب والحدود والمصادر. الفتوى والاعتماد الشرعي النهائي من اختصاص مشرف شرعي حقيقي، واعتماده شرط قبل الإطلاق التجاري الكامل.</p></details>
-      <details><summary>هل تديرون أموالي أو تنفّذون صفقاتي؟</summary><p>أبدًا. الأداة معلومة وحساب وتدريب ورقي فقط: لا إدارة أموال، لا تنفيذ للغير، لا ربط بحساب وساطة، ولا توصيات استثمارية شخصية. قرار الشراء والبيع قرارك وحدك.</p></details>
-      <details><summary>هل الربح مضمون مع المحفظة الورقية؟</summary><p>لا توجد صفقات مضمونة الربح، والتداول قد يخسّر رأس المال. المحفظة الورقية محاكاة بلا مال حقيقي لقياس القواعد والسجل بشفافية، وأداؤها الماضي لا يضمن أي أداء مستقبلي.</p></details>
-      <details><summary>ما الأسواق المشمولة؟</summary><p>الفرز الكامل بالنسب متاح حاليًا لأسهم أمريكية مختارة وصناديق شرعية موثقة البيانات. السعودية ومصر لهما قوائم مرجعية مستوردة بتصنيف منسوب لمصدره ومحافظ ورقية للتدريب، ونعلن «بيانات ناقصة» بصدق حيث لا دليل كافيًا بدل ادعاء حكم بلا دليل.</p></details>
-      <details><summary>ماذا عن العملات المشفرة؟</summary><p>مراقبة أسعار وأخبار فقط، بلا أي تداول ولو ورقيًا. حكمها محل خلاف فقهي معاصر واسع، والرافعة والعقود الآجلة والمشتقات محظورة قطعًا في منهج الأداة، وفرز AAOIFI للأسهم لا ينطبق عليها.</p></details>
-      <details><summary>متى الإطلاق وكيف أعرف؟</summary><p>الإطلاق على مراحل: طبقة مجانية أولًا بعد استكمال شروط الاعتماد الشرعي والقانوني ومصدر البيانات التجاري. سجّل في قائمة الانتظار ليصلك الخبر، وتابع صفحة الأداة.</p></details>
-    </div>
-  </section>
-  <div class="final-cta">
+  <section><h2>أقسام الصفحة</h2><div class="hub-cards"><a href="landing-how.html"><b>كيف تعمل؟</b><span>ثلاث خطوات من السؤال إلى القرار الواعي</span></a><a href="landing-features.html"><b>ماذا تجد داخل الأداة؟</b><span>الفرز والحاسبات والرادار والكورس</span></a><a href="landing-trust.html"><b>لماذا تثق؟</b><span>مصادر موثقة وشفافية بلا وعود</span></a><a href="landing-free.html"><b>ابدأ مجانًا وقائمة الانتظار</b><span>الطبقة المجانية والتسجيل</span></a><a href="landing-faq.html"><b>الأسئلة الشائعة</b><span>إجابات قصيرة واضحة</span></a></div></section><div class="final-cta">
     <h2>ابدأ بمعرفة حكم سهمك — مجانًا عند الإطلاق</h2>
     <p>انضم لقائمة الانتظار ليصلك خبر الطبقة المجانية أولًا، وجرّب الأداة بنفسك قبل أي التزام.</p>
-    <a class="cta" href="#waitlist">انضم لقائمة الانتظار</a>
+    <a class="cta" href="landing-free.html#waitlist">انضم لقائمة الانتظار</a>
   </div>
 </main>
-<a class="sticky-cta" href="#waitlist">انضم لقائمة الانتظار — مجانًا</a>
+<a class="sticky-cta" href="landing-free.html#waitlist">انضم لقائمة الانتظار — مجانًا</a>
 
 <footer>
   <div class="wrap">
     <div class="attr">أحد مشاريع إدارلي Idarly، يملكها ويديرها المهندس عبدالمنعم درويش</div>
     <div>الفرز الآلي وفق معيار AAOIFI 21 ليس فتوى، والتداول الورقي محاكاة بلا مال حقيقي ولا وعد بربح ولا توصيات استثمارية. لا توجد صفقات مضمونة الربح، والتداول قد يخسّر رأس المال.</div>
-    <div><a href="index.html">فتح الأداة</a> · <a href="#waitlist">قائمة الانتظار</a> · <a href="#faq">الأسئلة الشائعة</a> · <a href="privacy-en.html">Privacy (English)</a> · <a href="terms-en.html">Terms and disclaimer (English)</a></div>
+    <div><a href="index.html">فتح الأداة</a> · <a href="landing-free.html#waitlist">قائمة الانتظار</a> · <a href="landing-faq.html">الأسئلة الشائعة</a> · <a href="privacy-en.html">Privacy (English)</a> · <a href="terms-en.html">Terms and disclaimer (English)</a></div>
   </div>
 <div><a href="pricing.html">الباقات</a> · <a href="login.html">تسجيل الدخول</a></div></footer>
 
@@ -485,5 +404,5 @@ var btn=document.createElement("button");btn.type="button";btn.className="fold-t
 function paint(){btn.textContent=body.hidden?"افتح القسم ▾":"أغلق القسم ▴";btn.setAttribute("aria-expanded",String(!body.hidden));}
 btn.addEventListener("click",function(){body.hidden=!body.hidden;paint();});
 body.hidden=mobile;sec.appendChild(btn);sec.appendChild(body);paint();});})();
-</script></body>
+</script><script>/* v38: old section anchors moved to their own short pages */(function(){var m={"how": "landing-how.html", "features": "landing-features.html", "trust": "landing-trust.html", "free": "landing-free.html", "waitlist": "landing-free.html", "faq": "landing-faq.html"};var h=(location.hash||"").slice(1);if(m[h])location.replace(m[h]+"#"+h);})();</script></body>
 </html>

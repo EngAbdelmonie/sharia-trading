@@ -255,19 +255,25 @@ img,svg,table,video{max-width:100%}
 .sticky-cta{max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center;white-space:normal}
 .fold-toggle-v35{font-family:inherit;font-size:13px;font-weight:800;padding:6px 16px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;margin:10px auto;display:block}
 @media(max-width:767px){header .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:6px;padding-bottom:6px}header{height:auto}}
+</style><style>/* v38 hub destination cards (landing/legal pages) */
+.hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.hub-cards a{display:block;background:#FCFAF5;border:1px solid #E0D9C6;border-radius:14px;padding:16px;color:inherit;text-decoration:none}
+.hub-cards b{display:block;font-size:17px;margin-bottom:4px}
+.hub-cards span{opacity:.75;font-size:14px}
+@media(max-width:640px){.hub-cards{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <header>
-  <div class="wrap"><nav class="hist-nav" aria-label="Browser navigation"><button type="button" class="hist-btn" onclick="history.back()" aria-label="Back to previous page">&#8249; Back</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="Forward to next page">Forward &#8250;</button></nav><span class="badge badge-v37">Preview v37 — before launch</span>
+  <div class="wrap"><nav class="hist-nav" aria-label="Browser navigation"><button type="button" class="hist-btn" onclick="history.back()" aria-label="Back to previous page">&#8249; Back</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="Forward to next page">Forward &#8250;</button></nav><span class="badge badge-v37">Preview v38 — before launch</span>
     <div class="logo">T</div>
     <div class="name">Taharri Trading</div>
     <nav aria-label="Page sections">
-      <a class="hidem" href="#how">How it works</a>
-      <a class="hidem" href="#features">Features</a>
-      <a class="hidem" href="#trust">Why trust</a>
-      <a class="hidem" href="#faq">Frequently asked questions</a>
+      <a class="hidem" href="landing-en-how.html">How it works</a>
+      <a class="hidem" href="landing-en-features.html">Features</a>
+      <a class="hidem" href="landing-en-trust.html">Why trust</a>
+      <a class="hidem" href="landing-en-faq.html">Frequently asked questions</a>
       <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch between dark and light mode"></button>
-      <a class="header-cta" href="#waitlist">Join free</a>
+      <a class="header-cta" href="landing-en-free.html#waitlist">Join free</a>
     </nav>
   </div>
 </header>
@@ -278,7 +284,7 @@ img,svg,table,video{max-width:100%}
     <h1>Before you buy any stock,<br>Know its Shariah ruling <span class="em">By numbers, not impression</span></h1>
     <p class="lead">A bilingual Arabic and English tool that screens stocks by the AAOIFI 21 standard step by step, calculates your purification and your zakat, and trains you with a paper portfolio whose record is published transparently — with no profit promises and no personal recommendations.</p>
     <div class="actions">
-      <a class="cta" href="#waitlist">Join the waitlist</a>
+      <a class="cta" href="landing-en-free.html#waitlist">Join the waitlist</a>
       <a class="cta ghost" href="index.html">Try the tool</a>
     </div>
     <div class="trust-strip" aria-label="Trust controls">
@@ -307,108 +313,21 @@ img,svg,table,video{max-width:100%}
     <div class="p"><b>Not a fatwa</b><span>A named Shariah supervisor is a condition before launch</span></div>
   </div>
 
-  <section id="how">
-    <h2>How does it work?</h2>
-    <p class="sub">Three steps from question to a conscious decision.</p>
-    <div class="grid c3">
-      <div class="card step"><div class="num">1</div><h3>Check the share</h3><p>Enter the company data or choose it from the lists, and its activity and financial ratios will pass through the rules of AAOIFI Shariah Standard 21 one by one.</p></div>
-      <div class="card step"><div class="num">2</div><h3>Read the verdict and its reason</h3><p>A reasoned ruling with ratios, limits, sources and dates — you know why the stock passed or failed, not just a green or red color.</p></div>
-      <div class="card step"><div class="num">3</div><h3>Purify and train</h3><p>Calculate your profit purification amount and your wealth zakat, and train with a paper portfolio under strict risk rules before you risk your real money.</p></div>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>What do you find inside the tool?</h2>
-    <p class="sub">One system in English and Arabic, from screening to purification to safe training.</p>
-    <div class="grid c3">
-      <div class="card"><div class="ic">✓</div><h3>AAOIFI screening by the numbers</h3><p>Company activity first, then debts, deposits and impermissible income with their Shariah limits, and a reasoned ruling for every stock and fund.</p></div>
-      <div class="card"><div class="ic">✦</div><h3>Purification calculator</h3><p>The Purification amount due on your dividends and profits under the two well-known formulas, with visible steps, not a black box.</p></div>
-      <div class="card"><div class="ic">☾</div><h3>Zakat on wealth</h3><p>Cash, gold, silver, trade goods, investments and debts, with clear nisab and hawl — an assisting estimate, not a fatwa.</p></div>
-      <div class="card"><div class="ic">▲</div><h3>A paper portfolio with a published log</h3><p>Automated paper operation under declared capital-preservation rules, with its log published transparently as it is — profit and loss — without embellishment.</p></div>
-      <div class="card"><div class="ic">◈</div><h3>Personal financial intelligence</h3><p>A score for your financial health from your own numbers: savings, investment, emergency fund and debts, with recommendations ranked by impact.</p></div>
-      <div class="card"><div class="ic">▦</div><h3>Markets and news with their sources</h3><p>Market snapshots documented with their date and news tagged with its source — no fictitious prices and no invented headlines.</p></div>
-    </div>
-  </section>
-
-  <section id="trust">
-    <h2>Why trust us?</h2>
-    <p class="sub">Trust with us is a declared methodology, not slogans.</p>
-    <div class="grid c2">
-      <div class="card"><h3>A documented methodology, not a black box</h3><p>The screening rules, their limits, the sources of the numbers and their dates are visible in every verdict, and you can recalculate yourself and verify.</p></div>
-      <div class="card"><h3>Not a fatwa — and we say it clearly</h3><p>Screening is an automated application of a published standard, not a fatwa issued by us. Approval by a real, named Shariah supervisor is in progress and is a condition before full commercial launch.</p></div>
-      <div class="card"><h3>No money management and no personal recommendations</h3><p>The tool is for information, calculation and training only: we do not manage your money, execute your trades, or sell signals — your decision remains yours alone.</p></div>
-      <div class="card"><h3>Transparent published paper record</h3><p>Our paper portfolio works under announced rules and its record is shown as it is, so you measure the tool by its documented performance, not by its promises.</p></div>
-    </div>
-  </section>
-
-  <section id="free">
-    <h2>Start free</h2>
-    <p class="sub">A free tier at launch so you can measure the tool yourself before any commitment.</p>
-    <div class="free">
-      <h3>The free tier includes</h3>
-      <ul>
-        <li>Screening stocks and their reasoned verdict with ratios and limits.</li>
-        <li>The two purification and wealth zakat calculators.</li>
-        <li>Follow the published paper portfolio record.</li>
-        <li>Financial intelligence and market news with their sources.</li>
-      </ul>
-      <p class="soon">Additional subscriber benefits to be announced later after approval — no prices published before they are officially approved.</p>
-    </div>
-  </section>
-
-  <section id="waitlist">
-    <h2>Waitlist</h2>
-    <p class="sub">Register your interest to be the first to hear about the launch. Registration in this preview is local to your device only and is not sent to any party.</p>
-    <form class="wait" id="waitForm" novalidate>
-      <label for="wName">Name</label>
-      <input id="wName" name="name" type="text" autocomplete="name" placeholder="Your good name">
-      <label for="wEmail">Email address</label>
-      <input id="wEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-      <label for="wMarket">Your primary market</label>
-      <select id="wMarket" name="market">
-        <option value="gulf">Gulf</option>
-        <option value="egypt">Egypt</option>
-        <option value="world">The world</option>
-      </select>
-      <label for="wInterest">What matters most to you</label>
-      <select id="wInterest" name="interest">
-        <option value="screening">Sharia stock screening</option>
-        <option value="purify-zakat">Purification and Zakat</option>
-        <option value="paper">Paper portfolio and training</option>
-        <option value="all">The whole tool</option>
-      </select>
-      <button class="cta" type="submit">Register my interest</button>
-      <p class="privacy">In this preview your registration is saved on your device only and does not leave it. At the official launch the full privacy policy will be announced before any data is collected.</p>
-    </form>
-    <div id="waitOk" role="status">Your interest has been registered on this device ✓ — thank you for your trust; we will announce the launch here first.</div>
-  </section>
-
-  <section id="faq">
-    <h2>Frequently asked questions</h2>
-    <div class="faq">
-      <details><summary>Is the tool's ruling a Sharia fatwa?</summary><p>No. The verdict is an automated application of the rules of AAOIFI Shariah Standard No. 21 as published, showing the ratios, thresholds, and sources. Fatwa and final Shariah approval are the domain of a real Shariah supervisor, and his approval is a condition before full commercial launch.</p></details>
-      <details><summary>Do you manage my money or execute my trades?</summary><p>Never. The tool is information, calculation and paper training only: no money management, no execution for others, no link to a brokerage account, and no personal investment recommendations. The buy and sell decision is yours alone.</p></details>
-      <details><summary>Is profit guaranteed with the paper portfolio?</summary><p>There are no guaranteed-profit trades, and trading may lose capital. The paper portfolio is a simulation with no real money to measure the rules and record transparently, and its past performance does not guarantee any future performance.</p></details>
-      <details><summary>What markets are covered?</summary><p>Full ratio screening is currently available for selected US stocks and Sharia funds with verified data. Saudi Arabia and Egypt have imported reference lists with source-attributed classification and paper training portfolios, and we honestly declare “Incomplete data” where evidence is insufficient instead of claiming a ruling without evidence.</p></details>
-      <details><summary>What about cryptocurrencies?</summary><p>Price and news monitoring only, with no trading at all, even on paper. Its ruling is subject to wide contemporary juristic disagreement, and leverage, futures, and derivatives are categorically prohibited in the tool's methodology, and AAOIFI equity screening does not apply to it.</p></details>
-      <details><summary>When is the launch and how will I know?</summary><p>Launch in stages: a free tier first, after completing the Shariah and legal approval conditions and a commercial data source. Join the waitlist to receive the news, and follow the tool's page.</p></details>
-    </div>
-  </section>
-  <div class="final-cta">
+  <section><h2>Page sections</h2><div class="hub-cards"><a href="landing-en-how.html"><b>How does it work?</b><span>Three steps from question to a conscious decision</span></a><a href="landing-en-features.html"><b>What do you find inside the tool?</b><span>Screening, calculators, radar and course</span></a><a href="landing-en-trust.html"><b>Why trust us?</b><span>Documented sources and transparency, no promises</span></a><a href="landing-en-free.html"><b>Start free and the waitlist</b><span>The free tier and sign-up</span></a><a href="landing-en-faq.html"><b>Frequently asked questions</b><span>Short, clear answers</span></a></div></section><div class="final-cta">
     <h2>Start by knowing your stock's verdict — free at launch</h2>
     <p>Join the waitlist to receive news of the free tier first, and try the tool yourself before any commitment.</p>
-    <a class="cta" href="#waitlist">Join the waitlist</a>
+    <a class="cta" href="landing-en-free.html#waitlist">Join the waitlist</a>
   </div>
 </main>
-<a class="sticky-cta" href="#waitlist">Join the waitlist — free</a>
+<a class="sticky-cta" href="landing-en-free.html#waitlist">Join the waitlist — free</a>
 
 <footer>
   <div class="wrap">
     <div class="attr">One of the Idarly projects, owned and managed by Engineer Abdelmoniem Darwish</div>
     <div>Automated screening under AAOIFI Standard 21 is not a fatwa, and paper trading is a simulation with no real money, no promise of profit and no investment recommendations. There are no guaranteed-profit trades, and trading can lose capital.</div>
-    <div><a href="index.html">Open the tool</a> · <a href="#waitlist">Waitlist</a> · <a href="#faq">Frequently asked questions</a> · <a href="privacy-en.html">Privacy policy</a> · <a href="terms-en.html">Terms and disclaimer</a></div>
+    <div><a href="index.html">Open the tool</a> · <a href="landing-en-free.html#waitlist">Waitlist</a> · <a href="landing-en-faq.html">Frequently asked questions</a> · <a href="privacy-en.html">Privacy policy</a> · <a href="terms-en.html">Terms and disclaimer</a></div>
   </div>
-<div><a href="pricing.html">الباقات</a> · <a href="login.html">تسجيل الدخول</a></div></footer>
+<div><a href="pricing.html">Pricing</a> · <a href="login.html">Log in</a></div></footer>
 
 <script>
 /* Dark/light mode toggle — the same app save key */
@@ -487,5 +406,5 @@ var btn=document.createElement("button");btn.type="button";btn.className="fold-t
 function paint(){btn.textContent=body.hidden?"Open section ▾":"Close section ▴";btn.setAttribute("aria-expanded",String(!body.hidden));}
 btn.addEventListener("click",function(){body.hidden=!body.hidden;paint();});
 body.hidden=mobile;sec.appendChild(btn);sec.appendChild(body);paint();});})();
-</script></body>
+</script><script>/* v38: old section anchors moved to their own short pages */(function(){var m={"how": "landing-en-how.html", "features": "landing-en-features.html", "trust": "landing-en-trust.html", "free": "landing-en-free.html", "waitlist": "landing-en-free.html", "faq": "landing-en-faq.html"};var h=(location.hash||"").slice(1);if(m[h])location.replace(m[h]+"#"+h);})();</script></body>
 </html>
