@@ -1,4 +1,4 @@
-/* Service Worker — أداة التداول الشرعية (PWA) v25 — عدّاد قياس معطّل حتى توكن المالك + إنجليزي وصفحتا خصوصية/شروط إنجليزية (محلي بلا نشر)
+/* Service Worker — تحرّي تريدنج (PWA) v35 — عدّاد قياس معطّل حتى توكن المالك + إنجليزي وصفحتا خصوصية/شروط إنجليزية (محلي بلا نشر)
  * إصلاح جذري للكاش (2026-12-22): النسخ القديمة كانت cache-first فالهاتف ظل على
  * index.html القديمة رغم نشر نسخة أحدث. الآن:
  * - التنقل وHTML: شبكة-أولًا دائمًا (تتجاوز كاش HTTP)، والكاش رجوعٌ دون اتصال فقط.
@@ -8,7 +8,7 @@
  * لا يُمسح أي تخزين محلي أو رقم سري أو بيانات مستخدم أبدًا — الكاش هنا ملفات التطبيق فقط.
  */
 "use strict";
-var CACHE_NAME = "sharia-trading-v34";
+var CACHE_NAME = "sharia-trading-v35";
 var PRECACHE = [
   "./",
   "./index.html",
@@ -27,6 +27,7 @@ var PRECACHE = [
   "./privacy-en.html", "./terms-en.html",
   "./app-shared.css",
   "./app-shared.js",
+  "./landing-i18n.js",
   "./logic.js",
   "./auto-engine.js",
   "./funds.js",

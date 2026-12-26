@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="تحرّي تريدنج">
 <title>تسجيل الدخول — تحرّي تريدنج</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="icons/brand-mark-light.svg"><style>body{margin:0;background:#F5F1E8;color:#252A28;font-family:'Segoe UI',Tahoma,sans-serif}
 header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#FCFAF5;border-bottom:1px solid #E0D9C6}
@@ -23,24 +24,44 @@ footer{text-align:center;color:#85877F;font-size:12px;padding:18px;line-height:1
 .auth img{width:56px;height:56px}
 .sbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
 .g{background:#fff;border:1px solid #C9BFA3;color:#252A28}.f{background:#1877F2;border:1px solid #1877F2;color:#fff}
-</style></head><body>
-<header><img src="icons/brand-mark-light.svg" alt=""><div><b data-ar="تحرّي تريدنج" data-en="Taharri Trading">تحرّي تريدنج</b><small data-ar="منصة التداول الشرعي" data-en="Sharia Trading Platform">منصة التداول الشرعي</small></div>
+</style><style id="v35-style">
+/* v35: back/forward + badge + overflow guard (standalone pages) */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,table,video{max-width:100%}
+.hist-nav{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
+.hist-btn{font-family:inherit;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.hist-btn:hover{background:#263D32;color:#F5F1E8}
+.badge-v35{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid #AD9569;color:#8A744A;white-space:nowrap}
+.sticky-cta{max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center;white-space:normal}
+.fold-toggle-v35{font-family:inherit;font-size:13px;font-weight:800;padding:6px 16px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;margin:10px auto;display:block}
+@media(max-width:767px){header .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:6px;padding-bottom:6px}header{height:auto}}
+</style><script>/* v35: honour ?lang= before first paint */(function(){var m=/[?&]lang=(en|ar)/.exec(location.search);if(m){document.documentElement.lang=m[1];document.documentElement.dir=m[1]==="en"?"ltr":"rtl";}})();</script></head><body>
+<header><nav class="hist-nav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; رجوع</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="تقديم للصفحة التالية">تقديم &#8250;</button></nav><span class="badge badge-v35">معاينة v35 — قبل الإطلاق</span><img src="icons/brand-mark-light.svg" alt=""><div><b data-ar="تحرّي تريدنج" data-en="Taharri Trading">تحرّي تريدنج</b><small data-ar="منصة التداول الشرعي" data-en="Sharia Trading Platform">منصة التداول الشرعي</small></div>
 <button class="lang" id="langBtn">English</button></header>
 <main><div class="auth"><img src="icons/brand-mark-light.svg" alt="">
 <h1 data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</h1>
 <p class="sub" data-ar="ادخل بحسابك لحفظ محفظتك الورقية وإعداداتك." data-en="Sign in to save your paper portfolio and settings.">ادخل بحسابك لحفظ محفظتك الورقية وإعداداتك.</p>
 <button class="sbtn g" id="googleBtn"><span>G</span><span data-ar="الدخول بجوجل" data-en="Continue with Google">الدخول بجوجل</span></button>
 <button class="sbtn f" id="fbBtn"><span>f</span><span data-ar="الدخول بفيسبوك" data-en="Continue with Facebook">الدخول بفيسبوك</span></button>
+<div class="note" id="authAlert" role="alert" hidden style="background:#FBEAEA;border-color:#E5B4B4;font-weight:700"></div>
 <div class="note" id="authNote" data-ar="الدخول بجوجل وفيسبوك يُفعَّل فور ربط خدمة المصادقة — الواجهة جاهزة، والربط خطوة إعداد واحدة. حتى ذلك الحين قفل PIN الحالي يحمي الجهاز." data-en="Google and Facebook sign-in activate once the authentication service is connected — this interface is ready and connection is one setup step. Until then the current PIN lock protects this device.">الدخول بجوجل وفيسبوك يُفعَّل فور ربط خدمة المصادقة — الواجهة جاهزة، والربط خطوة إعداد واحدة. حتى ذلك الحين قفل PIN الحالي يحمي الجهاز.</div>
 <p><a href="pricing.html" data-ar="شوف الباقات" data-en="See plans">شوف الباقات</a> · <a href="index.html" data-ar="رجوع للمنصة" data-en="Back to platform">رجوع للمنصة</a></p>
 </div></main>
 <footer><span data-ar="أحد مشاريع إدارلي Idarly — الفرز الآلي ليس فتوى، تشغيل ورقي" data-en="An Idarly project — automated screening is not a fatwa, paper trading">أحد مشاريع إدارلي Idarly — الفرز الآلي ليس فتوى، تشغيل ورقي</span></footer>
 <script>
-var lang='ar';
-function note(){var n=document.getElementById('authNote');n.style.outline='2px solid #AD9569';n.scrollIntoView({behavior:'smooth',block:'center'})}
+var lang=(/[?&]lang=en/.test(location.search)?'en':'ar');
+var ALERT={ar:'الدخول بجوجل وفيسبوك لسه مش مفعّل: بانتظار ربط Firebase Authentication. مفيش حساب اتعمل ولا بيانات اتبعتت — قفل PIN الحالي هو حماية الجهاز دلوقتي.',
+en:'Google and Facebook sign-in are not active yet: waiting for Firebase Authentication to be connected. No account was created and no data was sent — the current PIN lock protects this device for now.'};
+function note(){var a=document.getElementById('authAlert');a.textContent=ALERT[lang];a.hidden=false;
+var n=document.getElementById('authNote');n.style.outline='2px solid #AD9569';a.scrollIntoView({behavior:'smooth',block:'center'})}
 document.getElementById('googleBtn').addEventListener('click',note);
 document.getElementById('fbBtn').addEventListener('click',note);
-document.getElementById('langBtn').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';
-document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';this.textContent=lang==='ar'?'English':'عربي';
-document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en})});
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.getElementById('langBtn').textContent=lang==='ar'?'English':'عربي';
+document.title=lang==='ar'?'تسجيل الدخول — تحرّي تريدنج':'Sign in — Taharri Trading';
+document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en});
+var a=document.getElementById('authAlert');if(!a.hidden)a.textContent=ALERT[lang];}
+document.getElementById('langBtn').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';applyLang()});
+applyLang();
 </script></body></html>

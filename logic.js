@@ -48,7 +48,7 @@
         text: "النشاط الأساسي محرّم/مستبعد شرعًا بحسب قائمة أنشطة AAOIFI المستبعدة" });
       return { verdict: "non_compliant", label: "غير متوافق", ratios: ratios, reasons: reasons };
     }
-    if (input.activity !== "permissible") {
+    if (input.activity !== "permissible" && String(input.activity || "").indexOf("permissible_") !== 0) {
       reasons.push({ key: "activity", ok: false, text: "نشاط الشركة غير مُدخل/غير مصنّف — بيانات ناقصة" });
       return { verdict: "insufficient_data", label: "بيانات ناقصة", ratios: ratios, reasons: reasons };
     }

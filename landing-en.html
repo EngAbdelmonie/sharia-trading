@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Taharri Trading">
 <meta name="theme-color" id="metaThemeColor" content="#092240">
-<script>/* The default is "Hybrid navy" and golden night is optional — same app save key */(function(){try{var t=localStorage.getItem("'stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
+<script>/* The default is "Hybrid navy" and golden night is optional — same app save key */(function(){try{var t=localStorage.getItem('stt:theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0b0e11');}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.svg">
-<title>The Shariah trading tool — AAOIFI screening number by number, in English and Arabic</title>
+<title>Taharri Trading — AAOIFI screening number by number, in English and Arabic</title>
 <meta name="description" content="Screen any stock by the AAOIFI 21 standard number by number with a visible reason, calculate your purification and your zakat, and train with a paper portfolio with a transparently published record. Free tier and waitlist.">
 <style>
 :root{--bg:#eef2f7;--bg2:#dde7f2;--panel:#ffffff;--line:#d3deeb;--line2:#a9bed6;--text:#0f1f33;--muted:#5a6b80;--muted2:#33475e;--emerald:#0d9488;--emerald2:#0f766e;--gold:#b45309;--red:#d92d20;--radius:18px;--shadow:0 10px 28px rgba(11,37,69,.10);--deep:#f2f6fb;--header-bg:rgba(9,34,64,.97);--chip-bg:#d7f0ec;--chip-text:#0b5f57;--btn-bg:linear-gradient(135deg,#14b8a6,#0f766e);--btn-text:#ffffff;--logo-bg:linear-gradient(135deg,#14b8a6,#0f766e);--logo-text:#ffffff;--tile-ic-bg:#d7f0ec;--tile-ic-text:#0b6e64}
@@ -228,7 +229,7 @@ img,svg{max-width:100%}
 <link rel="alternate" hreflang="x-default" href="https://engabdelmonie.github.io/sharia-trading/landing.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taharri Trading">
-<meta property="og:title" content="The Shariah trading tool — AAOIFI screening number by number, in English and Arabic">
+<meta property="og:title" content="Taharri Trading — AAOIFI screening number by number, in English and Arabic">
 <meta property="og:description" content="Screen any stock by the AAOIFI 21 standard number by number with a visible reason, calculate your purification and your zakat, and train with a paper portfolio with a transparently published record. Free tier and waitlist.">
 <meta property="og:url" content="https://engabdelmonie.github.io/sharia-trading/landing-en.html">
 <meta property="og:locale" content="en_US">
@@ -242,12 +243,24 @@ img,svg{max-width:100%}
 body{background:#F5F1E8;color:#252A28}
 h1,h2,h3{font-family:Georgia,"Playfair Display","Noto Naskh Arabic","Traditional Arabic",serif}
 .card{background:#FCFAF5;border:1px solid #E0D9C6;border-radius:14px;box-shadow:0 6px 20px rgba(38,61,50,.08)}
+</style><style id="v35-style">
+/* v35: back/forward + badge + overflow guard (standalone pages) */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,table,video{max-width:100%}
+.hist-nav{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
+.hist-btn{font-family:inherit;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.hist-btn:hover{background:#263D32;color:#F5F1E8}
+.badge-v35{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid #AD9569;color:#8A744A;white-space:nowrap}
+.sticky-cta{max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center;white-space:normal}
+.fold-toggle-v35{font-family:inherit;font-size:13px;font-weight:800;padding:6px 16px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;margin:10px auto;display:block}
+@media(max-width:767px){header .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:6px;padding-bottom:6px}header{height:auto}}
 </style></head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="logo">H</div>
-    <div class="name">The Shariah Trading Tool</div>
+  <div class="wrap"><nav class="hist-nav" aria-label="Browser navigation"><button type="button" class="hist-btn" onclick="history.back()" aria-label="Back to previous page">&#8249; Back</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="Forward to next page">Forward &#8250;</button></nav><span class="badge badge-v35">Preview v35 — before launch</span>
+    <div class="logo">T</div>
+    <div class="name">Taharri Trading</div>
     <nav aria-label="Page sections">
       <a class="hidem" href="#how">How it works</a>
       <a class="hidem" href="#features">Features</a>
@@ -462,5 +475,17 @@ navigator.serviceWorker.register("sw.js", {updateViaCache:"none"})
 </script>
 
 <script src="analytics.js" defer></script>
-</body>
+<script>/* v35: long landing sections fold on mobile (content kept, openable) */
+(function(){var mobile=window.innerWidth<=767;
+["how","features","trust","free"].forEach(function(id){var sec=document.getElementById(id);if(!sec||sec.dataset.v35fold)return;sec.dataset.v35fold="1";
+var kids=Array.prototype.slice.call(sec.children);var keep=0;
+kids.forEach(function(k,i){if(k.tagName==="H2"||(k.tagName==="P"&&k.className==="sub"))keep=i+1;});
+if(keep>=kids.length)return;
+var body=document.createElement("div");body.className="fold-body-v35";
+kids.slice(keep).forEach(function(k){body.appendChild(k);});
+var btn=document.createElement("button");btn.type="button";btn.className="fold-toggle-v35";
+function paint(){btn.textContent=body.hidden?"Open section ▾":"Close section ▴";btn.setAttribute("aria-expanded",String(!body.hidden));}
+btn.addEventListener("click",function(){body.hidden=!body.hidden;paint();});
+body.hidden=mobile;sec.appendChild(btn);sec.appendChild(body);paint();});})();
+</script></body>
 </html>
