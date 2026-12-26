@@ -861,3 +861,27 @@ main>section.dir-section{grid-column:1/-1}
  .page-dir .dir-desc{font-size:11px}
  .page-dir .dir-ic{width:27px;height:27px}
 }
+
+/* ===== v39: كل صفحة تملأ الشاشة عرضًا — لا نصف عرض ولا فراغ جانبي ولا محتوى مصغر ===== */
+main{max-width:none!important;width:100%;grid-template-columns:1fr!important;margin:0!important}
+main>section,main>div,main>article{grid-column:1/-1!important;width:100%;max-width:none}
+@media(min-width:1024px){main{padding:16px 18px 28px}}
+@media(min-width:768px) and (max-width:1023px){main{padding:14px 12px 26px}}
+@media(max-width:767px){
+ main{padding:10px 8px 84px;gap:10px}
+ section{padding:16px 14px}
+ section h2{font-size:18px}
+ section p,section li{font-size:15px;line-height:1.75}
+ button,.btn{font-size:15px;min-height:46px}
+ input,select,textarea{font-size:15px;min-height:46px}
+ table{font-size:14px}
+ .news-item a{font-size:16px}
+}
+.fold-grid{grid-template-columns:1fr}
+@media(min-width:768px){.fold-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1200px){.fold-grid{grid-template-columns:repeat(3,1fr)}}
+#sec-course .fold-grid{grid-template-columns:1fr}
+@media(min-width:768px){#sec-course .fold-grid{grid-template-columns:repeat(3,1fr)}}
+#newsList{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:768px){#newsList{grid-template-columns:1fr 1fr}}
+.news-item{width:100%}
