@@ -3,59 +3,65 @@
    هذه لقطة بتاريخ جمعها — ليست بثًا حيًا؛ التطبيق يجلب حيًا عند فتح صفحة الأخبار ويعرض وقت الجلب،
    وهذه اللقطة احتياط صادق التاريخ عند تعذر الحي. */
 window.NEWS_SNAPSHOT = {
- "builtAt": "2026-12-26 11:36 UTC — من Google News RSS",
+ "builtAt": "2026-12-27 05:39 UTC — من Google News RSS",
  "markets": {
   "us": [
    {
-    "t": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control? - Forex.com",
-    "s": "Forex.com",
-    "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPa0xWUWFuQnVVb0gtU3hDRW5WdldSSGQ2T1YwdE9IcW1fcUxVVEJLWGhIRzdMb3NxUUIxbUltdkVOUnR0YUhJTENIWGVLZmIwcW9Ib0dyM1dhVFB0Y1Y0SEJmRi10YnpZS21jNjE1U01NWGVacEpkMWZ6M2VnM3NEQmpLcHhvTmRsRlhyNWViNlJaMU9VYlRZS2x2eUpBR2hFX1ppZ2N2ZVAxT0NNZnBYc0NfZlA0WDVRR0E2Y19nTEQtNnU3ejdPTGk2X1poeFRSX3p3dmFmaTY?oc=5",
-    "d": "20261226T045758Z"
+    "t": "S&P 500 Price Prediction: Can the Index Reach 9,000 in 2027? - Coinpaper",
+    "s": "Coinpaper",
+    "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdl8zN082VzRGUDJBUnZNV3VYaHhBM0dQRVRLY0RnUWRyOUNJMXhzZkZ3U1hsSW5JNkNGc2JBZ1J2bDZabnV1V3ZzRU9WT3h1M3JGQ3hsUE5WQWhmRXpEWGxTV3VFaVBoWnAzM2I3RXB6VnBYbmtmRGZYUXNpQkRGZkZ5b0V4M01WYzQ4N2dXUjVRcUoy?oc=5",
+    "d": "20261226T225409Z"
    },
    {
-    "t": "Oil rises 41% as Thai stocks beat Wall Street and Bitcoin falls 43% - Nation Thailand",
-    "s": "Nation Thailand",
-    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFB3RXc5ODd5SWpGWFJNN214VG5EdlNhUUx4Vk1IdWdfWW1WdW4xTXlkeUFjemxoQjVnSGRZdmVOdnkzRUZNazF4c0xBU1FGVWpKT2JDOUs3Y0NKN1BXeGdydkNqZEVzWEVhSzlEaG9Ya2tPQQ?oc=5",
-    "d": "20261226T031200Z"
-   },
-   {
-    "t": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It's Dragging the Whole Market Down - 24/7 Wall St.",
+    "t": "Regional Bank Stocks Just Hit Their Weakest Point vs. the S&P 500 in KRE's 20-Year History - 24/7 Wall St.",
     "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNckFpa2VOdTBieU9qYUhlOE1xUW8wUlFOSFEtcFN6N2NrdWEyM3VKV0JtbXMwZUplemw1aGhYSmdEXzZiYUtBdTJibU85QWF5NXVZaTNvMnJPd0lRaWNpZkNORnMxWXczaG9BMXZZellaQnZQTEg5bUhKRmthZUF5b05JdWtxZ3U1X2VhNE9mdUpHTzZlNTZQa01abG93LU0tRFFkcmExUng3ZHFZc3F0UThVaXhvOU42U1dINVVDa0haUTZkenZyX0psNWYzQQ?oc=5",
-    "d": "20261225T210200Z"
+    "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZjR0UHpLV1R0S0x4Zl94eXBDWVBadFh0M0JWTHE2UFZhcm9IUFYwM05NODNWTk1EVmpqZk1LbW8zd0phRENLdlR5QVVHdHNBNkZFWGpiZ3NQMDBMUkhtcnVvcC1TVWpKWWUzeDJidy1QSW9ZdHJHSlNUYnNvLXJGT1B1cEhvLXhkc19kWjJrTTdVdDVoX2dmUEtLbWZFdWplV3V6aG5fc3UyU1FLM2FjeHFsVGNsTmNwQlBoNWVqd05FSURCcDhDRXRLQQ?oc=5",
+    "d": "20261226T174300Z"
    },
    {
-    "t": "A 74-Year-Old Widow in Fresno, California Put $250,000 in an S&P 500 Index Fund, Moved Across Town and Never Touched It. The State Sold Her Shares, and the $146,000 They Have Gained Since Is Gone - 24/7 Wall St.",
-    "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNWE0wd24tRWNzZ2JHeDNBVjBOSEppOFM5LWdOVHpWQm91U05tdXpXdW4xR3R3ZGszcFhBQXcyZTgtVll5aDQzdlZNR05jTVU4U0ZTUWFCZEZJQzE2RC0xRUlDSHZaOWpNaU1lVTZyWUk1blNfM1FNODA1TzN4ZmhET0wzaXZ4ZXJSQlUwWnhyMjlCTGMzNWFkRGJhc0l6elZydmJYQVBDSlgtNkFKbkRLSFhLcDJKS1FkWVdleG1IZllPQ1RzaUxfcTdYdWpYT0JZWkREbTl1aGdHeXROUU5Db3FRMkswajR2MXNZS21yMGQ5TDd3bTVUdHdtX3ZBUUphcnlzUnVXZFlMMmtMQnNwSndnT1ZlTTRTc3FQSGtiekE2Y1ZiR3F1by1MeEhBTV8xb19tejc4Xzh3SkdRVlVWM3NWbnZuVEtyNFlvZ3Jpaw?oc=5",
-    "d": "20261225T201700Z"
+    "t": "Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More. - The Motley Fool",
+    "s": "The Motley Fool",
+    "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU2dRSUdUaEd4MW1sX05ZalpwNmtDT3ZRREVqek9qaXlNUWJuem12SDJxQ1VOY1Y2ZV9vczVkaGhfQlFVazRvcm5QZUt3b2s3WHVpTl9MWTVEOVQ0TEJhUTZLYlVTZzljTjhlS05raTYxUFB5SUVmclNHSDFEZC1TcHRPdFNGQ3B3bXpjUDFMVXFmR0JSMENMR1lkTDN2aC1pUl9rc2Z0S1ZZeU9jZlpyOFhwRllzazZNNzVEdlU2c0hjY2piQmUwLUNQcWlYUQ?oc=5",
+    "d": "20261226T163002Z"
    },
    {
-    "t": "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 - 24/7 Wall St.",
-    "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWl9HRjRldUxJV2FQcnhEb3NRbnp1MW5OQ0tiMGdVTnBCZFpTY2FLN295a3o1MXpxMzRLLWdzbEdSTGY2NG1HOGVjczdRNmtfSjBqX1VhNFpJVUJtVWVacXkxV3JucEo3T1lBNXcwWDNsLXNBclJYd2V6STdKd0tOVy1KeHBuRFZkczNiSUR3a1Q1U0RpNlN6UkF3dC1WWjVx?oc=5",
-    "d": "20261225T200200Z"
+    "t": "Truist says Wall Street’s 24% S&P 500 target for 2027 is less stretched than it looks - PrimeXBT",
+    "s": "PrimeXBT",
+    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUlNyRUJqdm9ESk1fUkRpZmlDWEVlajRQQ0NDX2RqUWxCNUJ6N01veHJJVndqeVVYWktIZUhLSEdwN1Z1b2RyOTBWR2lqTENUeGtkdEttMUlBY2J0S1NtazR5djExb011dWZJOS1VblNTdjdHaHU1MW52TnBZaEo4RzhScDRhanhBN091STRFODVrYWFJMUE2QU93MFppRkZGTEVMSHFXSHFHU1U?oc=5",
+    "d": "20261226T160208Z"
    },
    {
-    "t": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows - 24/7 Wall St.",
-    "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUFQzdHFJOXV0TXlId2d2ZmcwLTB1dHFmYnNSTnN4QjZxa3ZCOHFsR3dDM3l4WnFEZFZFSmxTUnhNV2xzZjJJWXVvZlhraER6cmV6ODQwZUV5R09HVUVHVTRrRXRkT2lxa0dIM0hGZjQxQUZCQ2VTLWc5cFZUMERiR0ttZDVhVDdkNFh3empGcWhoRERqZ0pvNEMzdkNiaEVMRFFRVlpVVVZMTDZN?oc=5",
-    "d": "20261225T183200Z"
+    "t": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year - Yahoo Finance",
+    "s": "Yahoo Finance",
+    "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeDNkVmdhMkZWYjhJbVp5dUxfMlFMdlQ4MHdkYkJKV3FWTGFQSFRMUWlkUzZDalhva2s5bmJzMlFaSm1FdzBGTENaOFpjLWRlVTF0MURoQVFyRG5IaUVvck9fRGVMOXRReTRDbWcxU3hxd25MZmhhdnlOd19vWDBpY2RWQVZKNzQ2UThkblpYb2Y?oc=5",
+    "d": "20261226T150829Z"
    },
    {
-    "t": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns - BeInCrypto",
-    "s": "BeInCrypto",
-    "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBfQUpTdko2YVk3anE2QkZiT2ROejJ4Wmg5Qzl1T3VrYWx4RmZzTXNBcDByUnNBUVpRNDlhS01mRnlRdGhLcjVMXzRTRGNKakpvQThyeUlCNkFMVzdNdkxwdi11NA?oc=5",
-    "d": "20261225T163257Z"
+    "t": "Margin Debt Retreats From $1.5 Trillion Record as Wall Street Weighs 2027 Pullback Risk - BigGo Finance",
+    "s": "BigGo Finance",
+    "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1FdWd5aUFwU21xYVNmMkZEeVA3NzJDY2pyWmQ4NmlsZkNQN0d4RU9sWms1Sjgyb2pJU0Q5Tlc2ekpGdkZnUW9kQnpXNjlYNE5haVBQM3dyN0JIaUdocWJyNGtpcS1EaHZQRHNkSGp5dXRabUYwclE?oc=5",
+    "d": "20261226T145500Z"
    },
    {
-    "t": "Why The Santa Claus Rally Is Make-Or-Break For The 2026 Stock Market - Forbes",
-    "s": "Forbes",
-    "u": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSDU4bGN5OV9tcXJrTHRYNmtJVmpTNEJhMkRGS0JRTUlKSl9haWpwNWJKbGdFYV9WNVI2TXQ2cjJUSERkRll2NmlWMVYxd2hnbHNaS1c0bmpINnN2NUlsT3Fua084bGo2dTRTNWYtaUR3VmNEeEZEeV8tZVZOYTh6UTBDNFd0MHM1S0VKUmJaY2V5N2Mybm5McTdiN2RQQ3ljdk5NX205QmhldmNjQS1hOVU1YVFsMjlmZ2xkU1lhUzl0dkZjVUJtMjNBWUhpREVlYzJXYVlyVmZmaXQwcS0yQ09yNA?oc=5",
-    "d": "20261225T130000Z"
+    "t": "Will the Stock Market Crash Under President Donald Trump in 2027? History Weighs In With an Unpleasant Answer. - The Globe and Mail",
+    "s": "The Globe and Mail",
+    "u": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQU0Y1V0pUX2NXUkNvUmlIazEtblk2cm1xYzVuNEtCRE5tTVJlVVp2N0sxMlhnM1VPWlNMUXZKbkw2c1VTYlQxbHRlZWdmUzhjVnhnc202Z184UW95SFVMT1lVMnJBUmptblpHYVJRU0VpN3I1WVhDUHFVcExQN1E5UTNKek9JZ3RPYmwyVUR4bVZMS2V1ZTZDRTZyREVjVGhhcGRmOVZ0dWNxTk5SWUZnemZlSTdOdHBIcC1IdWZkXzJPQjk0VWVkZEV2U0VrVmE3alpvS0JtREtIUzRHTlI3NnBnemJmZjlBVnFrYUNNWDQ2SkdpVlNMY0o0dVlmN0xCNEJiSDJSUE16MjNObVdKZjM1eEx4V0QxY3pFOWFoM2M?oc=5",
+    "d": "20261226T142557Z"
    }
   ],
   "sa": [
+   {
+    "t": "ضخوا 272 مليوناً بالسوق السعودي.. الأجانب يرفعون ملكيتهم في 130 شركة - عكاظ",
+    "s": "عكاظ",
+    "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TQjRqX01wcXR3UmtmeEdlc2JGZ05CMDlYdHA4MlZ1WTJFQmp5T2dCWnNxVXpyVVZzWlBVZTdJS0ZjT2lBc09WSUhVNjg4bTJpRGVwT9IBVEFVX3lxTE1udWQyakpjN1E5NERUMDVxbVdQUTlGeW9EQThfNEdoV0c0UlRWWEtwMjUzeDhPY09ZbVo0MHh4LTBtUjVVTm5TbU5HZm9JX3VQalk3ag?oc=5",
+    "d": "20261226T110800Z"
+   },
+   {
+    "t": "سهم الكابلات السعودية يسجل أعلى سعر خلال 52 أسبوعًا - الاقتصاد اليوم",
+    "s": "الاقتصاد اليوم",
+    "u": "https://news.google.com/rss/articles/CBMizgJBVV95cUxNM1lnRTRWRGEtN0NSbjNWbTdRdTRhTE0wZF9EQWZqOXljS0k4TERobjBUZ1BUb1hqYmhobEQwWW80UV91aWRxRVBZOUc3aG1KY0lHZWx5ZkRnY05wVDNQU200NDNCR2ZBN3lRblZDYVVueXhLSkg0TDE3ZXNfWkJiWjFuaE1IOGNKMXlNM3JoRmQzejl1c2ZHenNsd1hreXRwelJoTWtOUnFtc1J3UnlJMWNwNlRNNUhxV0JlckkydXhwLV94SjcxdWtrVnR1UTlrOVhaNEZDam9VSF81NFljN1FtMHljRWRISFhKTFhCWDJmVmpiUXlxQktBLWF5QTNpUXhRSVBMRmxtUDZQaGpXcWk0QXV6S1RObFNZNTEtQjVtV2Y3UlVZUGN3TmFwbW9ITUVoTzNMTnpjdWxwLWtISWNJY05QWHhOM2pqY3d3?oc=5",
+    "d": "20261226T054030Z"
+   },
    {
     "t": "Saudi Real Estate Co. Market Cap – TADAWUL:4020 - TradingView",
     "s": "TradingView",
@@ -63,122 +69,122 @@ window.NEWS_SNAPSHOT = {
     "d": "20261225T003559Z"
    },
    {
-    "t": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.09% - Investing.com",
-    "s": "Investing.com",
-    "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONk5PeUxXclB6cEo2ZnMtNEMtQTNic3BTNmNlR3dnMUF4SzlscWtjeTFLZFRFT1FXYnE4ZVE5WnhQOEUyZEJiLUhmaWZRR05keWJSUnBIRFNEMVJ3bXpjZG5JYVplbnBKUjBYWjlBVmp3U1VrZjVnQUZiaUhOaGRaek5HSTNuSkRMYVJhQVNXMUQ4cHZqN3hZVlQ1VGVmZkd4NnVKOGh4c0F1UW5oRE0wck9ydVNHb1NZU1VnUmEyTjc1TVJ4QWc?oc=5",
-    "d": "20261224T175205Z"
+    "t": "الأسهم السعودية تبدد مكاسبها وتتراجع للأسبوع الثالث على التوالي - الشرق بلومبرغ",
+    "s": "الشرق بلومبرغ",
+    "u": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNV2xlN2c4bmhTSF9IdDV1dTBpUkxGZXhzS2d4eGRHQjZPejN4WUV4c0hfVlE2eHkzaURIYjFSa2xORUx4aTQ0azFlSW1tMDVZR2x2aFBBa2U2R3J1R0pwaEtVNE40NG4tMUJqZEg5MVdEZVJwZ0hJTjVVcTR0YnhIYjJSaUFWU21RZWZNYkVWaW9ZbVd0eE0tZUU5ZTk3cHgzSjU1QklzMEhTYmQ2ZUFnZGtSNXRHNmNEZ09lTk1XZXJ4d3J5SDFPcWZUeHpIMXZVNjktMzl4MVZvUEswczdWRk5HWUNreU5LODFuT29ZcEhYZk8tRTJzS2tLOVY2dElLeGFSS0trRGoxNGcwbW5zMkd6VEdLclUzUGtwdDdfYzhLbnVrQVZ4eFRiOEJ5MjVLM0VRQ3YyelV2dmJNNXpFeUZack12QVVIZkc0?oc=5",
+    "d": "20261224T231031Z"
+   },
+   {
+    "t": "إدراج وبدء تداول أسهم شركة \"مصنع مياه الجوف الصحية\" في السوق الموازية .. الأربعاء - صحيفة مال",
+    "s": "صحيفة مال",
+    "u": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNM1Jjd3lZTmgxNlRwVTV3NVVZd2prU0g5LWhVeEFLeFdYUWRXM1Y0bE1FeW80SjQzdkxHdERVZU96Z2toWmtzZ1ZKUm1zY19uNGtkMkpXRU83elc1ZzRUTkNndXhKTnF6ZnJMUFRMVFc2WThETkNtNU1EOXJBdGhFWGFfN0JtaVprODBUU0txa3FlNy1UMzBiRTZrd0Fzb3ptOHNrcjBSMUI0dDRwU0gxUW8yRjVrcERCQmx0alc2dGhGQUZXTnNpWC1pUXpJajBwY3ZqZEkxN2V1b0xuZWdCWlo1eFRPM3Jmclgwa0xuM2owdUthdVhtWW5GNUtXVTV4TFJwN3p6d0xmV19Wd095cg?oc=5",
+    "d": "20261224T192221Z"
+   },
+   {
+    "t": "(مال) ترصد ..سوق الأسهم السعودية يتجه لتسجيل أدنى إغلاق سنوي منذ 2020 و219 شركة تتراجع و54 ترتفع وسهم يكسب 90%..ومكرر ربح 43 شركة دون 10 و82 شركة تتداول باقل من قيمتها الدفترية - صحيفة مال",
+    "s": "صحيفة مال",
+    "u": "https://news.google.com/rss/articles/CBMi5ANBVV95cUxPVE04REl4Y0FYMEFZUERFUUZ0NWFGbDJjcHlhRFMtN0FuU1h1Q3U3aEJsQnpqcmEzTXRVMTVld0xFMFpTRHhpLVZVQjRGd2pTVkVhZ0RhSzhzZHJWZkVaQlYwWE9WbDF1Q2lUVW5iT1hpQmJ3aU9tc2wxMy01QkRxYVVyVGJxaHpJaVI4NFM1ZHFLcXAySlhpeUlKQkRldEExSFotX2haN3dkZ1hNZ2xmRlNSOEkza3dwbXhDZGR5UThSb196V2pxSnpIUXpPSjFzeGV0dTRDcFBNNll2eTQ4TUd3VU1HaG1Db3cxRElOYmstVlhOZ1hkWV9wclV2cFE2OHBUZzdxZS11ZXhsRVZ0Mmc1aHNzbzhIZ0w1SFpYd3M0Sl9JQmVuNlFQU2dDRWVjOEdWcG11QUFQREd3MnZyY0k4VVFybGl0Q3ZUT2hFaGVzMXBvRUVfNDFpWmRfdGtXeXk5aVVQWUYwWHpvbXRuZmdTaFEyUHA5Q25YdE1vQnBHc3R1dWdqb2RrUFR3cTgwTUpiQS1xbUZzblVjMkYxc3kxRmE4QWs3cmxYSGduZnZaTHM3dVpLX1VHZEF3a2RjaElmcGZJNHRuME93bk9aT0plcHhxZHRHNGdCZWJDRG5wS212?oc=5",
+    "d": "20261224T165724Z"
    },
    {
     "t": "Saudi Advanced Industries Co. Market Cap – TADAWUL:2120 - TradingView",
     "s": "TradingView",
     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBDd3Y3eTN5bUJNUW1vNTIxNjduUWVtZjhNV05VWEpESTRkWElmSzVsM3JkOU5VYWFUYzFrUlZXTHNVWFA1YnFLNktrLWlzLTdtRkZhMkFkVGxOTmp0Y1pGMmxJWkdacW1nWEQ4bTBtQVc5a19ibjlhejZkYw?oc=5",
     "d": "20261224T154326Z"
-   },
-   {
-    "t": "Saudi Arabia shares lower at close of trade; Tadawul All Share down 0.09% - Investing.com UK",
-    "s": "Investing.com UK",
-    "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNHJOZU5BZ0tGR2gzbUEzdk1tM1ZxaVZWS0JOeHdSR1JDeTVpdmpxTjlSOUlrSmxEblJVMFc1bVZ3aHpuQUxvbmxId1Z0aS1COTBHSVQ5MGtOUUhreHFqbkxzMDN4NkRSZWxlUGlpYTZzRGFyTVZCT2NSN0Zrd2lXSThwazNtT2hfTEt0VGpvaGNXNG1tSmU2VnRYM1U2bERXNUNQNDQ5cDY3QVlSLTJGemNreW1MR3dqZmdMcHFSWElpREll?oc=5",
-    "d": "20261224T124500Z"
-   },
-   {
-    "t": "Tadawul Edges Down as Saudi Shares Post Modest Decline - Business Upturn",
-    "s": "Business Upturn",
-    "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTDlKa3ZwZ2tRYjMyS1BaQ0oxSkx0Zkg3NG1uc1BRLXZQY01NWURtcXNnYVRPYTNGaUg5TUtVc213U1hwQXJVRDZsMzZNTWozV2VkNjlKRmFJSkl6OS1LUjR6clM2ZUQ2SlVqdUZ2UUx0M0E0ZFNFZG1JME1SUjJuNzJvcVYxZjREQWVCX25PR1FIaFNYVHNld3dZc1J2SEREVXJEM3RNMmtRWmR4Q0RJMWt5eWR5WDY4?oc=5",
-    "d": "20261224T115908Z"
-   },
-   {
-    "t": "Mobile Telecommunications Company Saudi Arabia Market Cap – TADAWUL:7030 - TradingView",
-    "s": "TradingView",
-    "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LNURBV3YwaGk2VWM3aDBXYVpSV0tUT1oxVmdZcnQybmFOQTFaNXhobUYyZUZPaXQ3bXBEaG5FbDhuLWhhS3lKbzFYb3Y1WjVFRXlsLWYxVFA5MVpGTlhBaVpkUjN4MTEwRVROVmZQSUxFMF9CdTZHeE1jYw?oc=5",
-    "d": "20261224T103937Z"
-   },
-   {
-    "t": "Saudi Arabia Refineries Co. Market Cap – TADAWUL:2030 - TradingView",
-    "s": "TradingView",
-    "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9jUEhGX1pRZldkYVpFRTFjMXlpb1pMMXltZUsxZzJHQjU1UjVDSjQ5T2s1TjFZZURPQW81cm8xS3NldGJfSmhuY1gzdExYYmZvYkNIRWM2UlRhSWVhb2QzdWVObWlzSVotZkp2UEJNT2JCbmc1eGNoNHp2Yw?oc=5",
-    "d": "20261224T021506Z"
-   },
-   {
-    "t": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.52% - Investing.com",
-    "s": "Investing.com",
-    "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOeVF4R21ZRTBuRmJ0ZGVvdEhYNmNuUmVLTmlZZ0lSTkJDTVdrTk1aVlA3dGR4MmdSVE90MUl3TU9iR192Z3BxQUIxdFBSU2g5bzlnZHg0WUs5MXNSZHJHdENOakxmWnRSU1B1TjVhMUp2Ui1YWWFYdjJJa0tFZTRDRDNOVUpxT3l3SnNhbDViMDRXaTEtTjhyWnBzN2lMaWZacWtLS3c1Z2ozSEFHR0VlTHZOTTN5MWNNSUVfODRFMVNRQnBXa2c?oc=5",
-    "d": "20261224T001034Z"
    }
   ],
   "eg": [
    {
-    "t": "EGX to list EMPC’s capital increase shares on December 13 - آراب فاينانس",
-    "s": "آراب فاينانس",
-    "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQOWlyMHIyTFJMSXBhVTFrUnpiMjhOREQyMEVIT09EN3hMeUJMNDlWTGwzclNJeUNVRUpISU5QUHlWdkxON2pEejg4dHlzc09jRGpNVTZMR253amFMLXRLWFdaVjlBT0VEdDlPUGhRdURjTFFCbU1wMkIzZG85aVNfMElvV2RTQ0xlUXRZRDdQMzVGNDA3SXpRVGhYTlJpczljUWMyTg?oc=5",
-    "d": "20261225T005906Z"
+    "t": "البورصة تراهن على استعادة ثقة المستثمرين الأجانب خلال 2027 - جريدة البورصة",
+    "s": "جريدة البورصة",
+    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56azZJNXJKcGtlOUgzOHRoNmFxTnVNc1NOb3ZNdDhtcGFmX1dFN29samFzTlptY29TMl9MWW9QWU5UTlBLTmpOOGVuOVV3Q19RY2FJdFd3?oc=5",
+    "d": "20261226T212055Z"
    },
    {
-    "t": "EGX30 slips 0.09% as Egypt’s stock market gains EGP 12.9B - Business Today Egypt",
-    "s": "Business Today Egypt",
-    "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQ18tYW9qZ29HbE5yNENaSTdsdDNzUVd0SUhkeEhtbElrMXlhUG1mcFdBTGpyY1NXT3FJVTBPYy01YThxM0VyTXl5M2Q0aXRUcEVYOVpsa1RyUktiRkM5S1Y1eUc1WlA2eDd5MGU0ZXB0dVdUdmJBeEhtTFJKdGVDN01EVVJoQ0JxUEdvaXJLaVVRZmZWWF81b3hDaDdpWlUwbi04bmxUWDBvQ1Fj?oc=5",
-    "d": "20261225T003621Z"
+    "t": "البورصة تختبر استعادة الاتجاه الصاعد مع إجازات الكريسماس - جريدة البورصة",
+    "s": "جريدة البورصة",
+    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fVmxuYkFGVTh5YlV6TUZvTUc5SUpjbWVtNUszeEc0ZVJqRktqLXlidGxFMUMwd2JXbVdSZTRjeHBqVnN5UW5RLUNTZ3Z3UGZQcjY4SHdR?oc=5",
+    "d": "20261226T185855Z"
    },
    {
-    "t": "Egypt Plans to Privatize Stock Exchange Through 2027 Share Offering - Sada Elbalad English",
-    "s": "Sada Elbalad English",
-    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE12WEZ0clVPam5vaWNMRGlsOGNmbTVxcTB1cy02WkZ6TGFyWW85R3Zva2dnd2FuSUdTaTE1aHl4SzBXOFoybkY0RFZ4Vkh5dU1yS3M1LTc5U052ZVlVQ2M1cXNvQXlzSVZibGVNa05kOGx0LXVy?oc=5",
-    "d": "20261224T202514Z"
+    "t": "العقارات تتصدر تداولات البورصة المصرية أسبوعيًا ومكاسب في رأس المال السوقي - بوابة الأهرام",
+    "s": "بوابة الأهرام",
+    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MV0pOdUZSS0RoSFVYdVd2QmhWenVPWWk1VXM4R0V3ZzZ5bzE0dnc4SFh0a3l6eUVzM2t5aDkwblhiZ0lqS3JWUlkwSzBBWmNGLUJJV2hB?oc=5",
+    "d": "20261226T173300Z"
    },
    {
-    "t": "Egyptian Stock Market Closes Thursday Mixed as EGX30 Slips 0.09% - Sada Elbalad English",
-    "s": "Sada Elbalad English",
-    "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRzNmcmZfYXBnOTJmbG1JY1NqdWVYY0ZJSjJEMjB4T2RyYlNPajBFU0c2SEQxbHlkUmF2VjE3SmhxT3MyeTktX0lzWjY5V0JCRXpOb2J4bGkzSXBDOVhCSHFYR1F6WmdTZjdCZy1RU0xXalJCWm9fY3ozSUhPdC1KWDZpUzJnZw?oc=5",
-    "d": "20261224T161834Z"
+    "t": "خبراء يتوقعون أداء البورصة المصرية خلال الأسبوع الأخير من 2026 - مجلة البوصلة الاقتصادية",
+    "s": "مجلة البوصلة الاقتصادية",
+    "u": "https://news.google.com/rss/articles/CBMiogRBVV95cUxQeklHSXlxZVVTR3hrTVpwZEFnRzJ1dVhISkJYUVZVNTQzMFo2RXFiVUd2NWVPek5qaDBRR2toZ2tmZFI0RV9ZZWx5M0tYY0twLUo5V3NrTEtpZ3Y0ZFI4bC0ydFRFYWI5LWF1RGwzbl9QM2h4YTZoSjB5MlR4VGR0eFBPQXQwSXlQcWlKOE8xVkZOV3ZNY2M2b2wxSnlzblZTWlN5aGRiM1ZNNnhBUU9jT1BCSjNVTHl6Rm42eU9RSHlaWEFhV3FjdVIydGNlNFB6eElVaXF1UTVlM19rTy1QQzVOVWttdUdPc2ppcVBNakZ0ZUR1SXAwckYwUHNBY2FaNzB5YWRkU0M0azI2Nktpcjk3dFdzWVZVbUZxNXh2bVRiREVkdklYbVYwcXFHZnNzc3JSbTAwS095NVJVZjdWOUp2Q1VSakpFdHM1d01VQ3dWNnhhQzVlN0gtTDhxaGRKNkthQ19TMkY4STcxQXRYRlV2bEN1VmVfU1hDUHlKWDV6WkxMRTFwSmVjNVIwcE9qUVpqbmZnWm9tMEVFNnlXdVdTOGZ6VkhjMFFPMmdoQVZuUzdYcUQ2UWZDUGxlem5GcjdsaTZMckNfNW1paTJtaTRHc3lkWk5YRFJOWEJkUERkLTRaYmFXMjRGU1FZc3hLVWtvdExRVEJaejU2NlZWN2l2aDhfOE1MTG54Q1pKQ0N0MnhqTzVJNTdlX2wtX1dEV3c?oc=5",
+    "d": "20261226T154638Z"
+   },
+   {
+    "t": "أدوات الدين تستحوذ على 95.88% من تداولات البورصة المصرية بقيمة 568.2 مليار جنيه - Pioneers Misr",
+    "s": "Pioneers Misr",
+    "u": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1sMl9yUE5mUlNYcF9XcFNOSlFMVWVjSy1Mcm9RZDV5Y2djdXZjcy1ybW5hd3Blem01VmhxbmxsbzMzd0htT1lZ?oc=5",
+    "d": "20261226T112048Z"
+   },
+   {
+    "t": "المطورون العرب تتصدر الأسهم النشطة بالبورصة المصرية بتداولات 1.7 مليار جنيه خلال أسبوع - Pioneers Misr",
+    "s": "Pioneers Misr",
+    "u": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFB3Sll4dFl1T3RyaXI2UDJreERYMkhDNi1rVklpV3JCdzcwUUFKeFNiX0JWeFB1QjBEcTBIaHJBVHppZUJsNGRZ?oc=5",
+    "d": "20261226T111048Z"
+   },
+   {
+    "t": "العقارات تتصدر تداولات القطاعات بالبورصة بقيمة 5.60 مليار جنيه خلال أسبوع - جريدة المال",
+    "s": "جريدة المال",
+    "u": "https://news.google.com/rss/articles/CBMilwNBVV95cUxPaFpSRWZQZHl1UzJZX2lLNy1UWnVsU19ob1IzY3l1ZVVybmdqQjhiWVRZdUIwUDdqRFIzX2VKSEJRTF9DV2MzMGhQRGdoS1ZJVi1uYUN0UW5jem8wRXpkcXdieEZCRUlfeDBtVnR0ekQ5bFI1VjA1Z3k4TXNVcUlPWFV2a0FQVWVwWE4zVTFSTWRxM05EM3JZQ3NJQ0tGVEJyZC1IN3ctMUVYY21rbmhFWjVtUWUyQ2s1ZUZKTV9vb0pPYUJLX3V1ZTBBV1EtQW8yZjJvd3ptbW9hZEN5aG52NUFXemhlUDBJVi1EQU1BZXRrUUVsNDdvcHg5ekxfZzR4ZGZHbEZmSmtJNlQwd09kSWRzOXBnQldJUTdoS1M1NnQySXhmY09NQmhfam0tczdrSGtLZFl2djA3Y1h0ZTJGUEtaZ2VyT2JQX0VZb1h6UzN0dU5neEx3RzJhX1BXT2U1SXRMVDNtd0JSVW9PeVBQWFdKRVhRZDYxSExPOGE4TGJIYmtCTUJaZ01IWFFrZGVUM3lWTmNUVQ?oc=5",
+    "d": "20261226T091610Z"
+   },
+   {
+    "t": "أكبر توزيعات فى تاريخ البورصة المصرية.. 101.6 مليار جنيه للمساهمين فى 2026 - اليوم السابع",
+    "s": "اليوم السابع",
+    "u": "https://news.google.com/rss/articles/CBMitANBVV95cUxNMHphbWlzYXVWZVJieFFlNVg0bWFBRFRUalZMZ0o5eDlfcUJvMUNoZ2FLNkxhQnN6UHhMWDBEVkxFSm51ZDVYN3c4NnVYM0lCa0JrazdDN3dyZ1ZhZm5rajVfWm9HQjRTZVIxVU1UWmI3Vk1rdlRGZjBlbXllbFFCZzJZX05vQkJuODlLd3l4dm55ZkJ0VWdDOHdDTFU2RjhJLVg1VVpESnp4bDJoaS1ZRzZyaHpkVVl0ekp3M0d6aWNhLVFyaG5hNklOcGkwR25PY1o2RWowQU1DLXVvb0FqZmZPdVVPSkRNNHpRa0xPSnkyS1phdHdBdjVBZFNXSmcyLXYtQnZxN0dzUm9fdkhrckxUMlVsY1AxWkpvT1FybEtwTDBsdVhVbTNNQVdVeHVRbUJxNzlEZjU0Z05jMVJ6bUFYWkFKdUVqWFNxWV82eGhUcnlHUnpfSDg1S1ZUblJMdi11aFZuQ0REcmtXaVdEeGV1YU9hZllnV256RXUySzQxMmt2TXpfUGk3cEdIbHFuNXFNTVpfTHoxdUJOV1BlSHFlT0NOMEpCWkwyMWVQd0FFVFN20gGvA0FVX3lxTE9LbUVESm5fYlZ0WUFOU25LQ3QwdHJySTVUZC1SLWh2UjBaMmdPRzBoanhocTZ5OEtQcUNtcHk4MFFkRV9fOW01eC1vM2lUNG5YeEowNFp2Nk9COTlGS3NIMTFuTjFaRW5tRVRTUUxaYkdZTTlxU0dGak9XWVhIR242UFBQNkp6ZVFiaUdWazhLZ2hBR0dURjZnNjdSbDFldEVEVUJmenhHcjA0NHRFVzhCcFZqMXI4aGs0Mm5GclFYU3VoNF9DUkg5MnlYa0pmRWlBalZtOVI4b21ZUkZQLU01bWxfOVdqOVpjQWc4M09VdDNjUlhPbXpWdHUxRVc3WTlGZnhVMnJyNnpZU1NzM0xMYkRxV1ozVE0tUkdpWm40ZkIzY1pPV0pGQi01YUtTaFFmd2FwTExBYkNMaUhTWUZCTl85SjRjQnVCemxzLS1QZDI4eEJqNVpWbG13QmhHc25rM3BsT3JyVFdLY2lQbmNfTUtBZmRqVkJxck5xeEJzREJYZFUtb0I1REowR0FkcUphZk1OZ01KeXNRUWJjYmwzR3FfRkw3ZEc0alNhamFv?oc=5",
+    "d": "20261226T070000Z"
    }
   ],
   "crypto": [
    {
-    "t": "BTC price range on Dec 26, 2026 at 7am EST Crypto Prediction Market - Robinhood",
-    "s": "Robinhood",
-    "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZFZ5Mkpsb2w1MGtHNVhPZG1PQ2pkM2xCclBGY3ZZclpuNHI5V2VreVByUjNIY01UVERkNDNvdFFuVEJJSmMwSzlwVk90S24wbEN1MWFXMHg4MVdtS3dwRUV6czVKSUJ1MGx3TzJyc1hkU185bU5Obmx4UTQ5OHFKaE1vcVQ5aEw5dGg1d2lzZmdhVVlfVlBaU3ZRZ3BicVpjQkpXVEltbnpsazh0c1pFZkpaenpLZw?oc=5",
-    "d": "20261226T110320Z"
+    "t": "Bitcoin ETF short interest hits record high, raising questions about a bottom - Crypto Briefing",
+    "s": "Crypto Briefing",
+    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mWXFYSDBFb0NtdzJzUU1TWEZIMkktOVR4RmZzX3JYUjNoS09IV3psWUlGcy1tUjFpa293anNidGd4SG1EUFNlMmtBY2xreUF2aHBEdERhOGo2aFcyR1JINkdjRGRRY3RaZzdnUGxyb05vQV9p?oc=5",
+    "d": "20261226T225653Z"
    },
    {
-    "t": "Bitcoin slips below $50,000 as ether leads December's crypto recovery - www.techi.com",
-    "s": "www.techi.com",
-    "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wb0NkNUJudHhNR2hGMmlKekhpSjNuYUVhSlVlZWsxR2JKTUN1Wm5JNXB3cEZZN0N5c1JHV3poZm9aRlNEMkxObnZtVjBJZXVMTVRqa2l2Njh1LTVZaWVURHMtaG1zRU5IVnZOUmJERXRCRDl3cjhRS1JB?oc=5",
-    "d": "20261226T091446Z"
+    "t": "Crypto Market Today, Dec. 26: Crypto Markets Show Signs of Life as Bitcoin Holds Near $50,000 Heading Into 2027 - Nasdaq",
+    "s": "Nasdaq",
+    "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMkoxNWx0bDBkNHU3R2dOY0hfWjF5YUV2MlJPODQ1NFJldlVUMTB2dk95UkF6TzZHVVNPZGtpOFpxUEUwaWFCQTd2X25JeWVOd29OTVRWMV9wNk5OOWlEZEhFX3VaT0pQaWtDQ1gzTXE1Vm5UTWZXX0JaSWxKcmx6d29wUEtqYnZQYTVEbHZoLVFHSEowWHpodm4tT0RBdDFjSE0yV0pLVy1DTkE3eGhCTzZaajM2eEptcTNYSDkxaw?oc=5",
+    "d": "20261226T221600Z"
    },
    {
-    "t": "Crypto market December 26, 2026: Bitcoin at $49,300 after Coinbase exploit - CryptoTicker.io",
-    "s": "CryptoTicker.io",
-    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1reXFEaHdfdHhMbFVTcGlDUWNObmxJeE5fWmlVTWZuYktRb1piaW9ONUZob256N2RtS0F3YmFRQlZqekpXZVNGOThzanlTQWlWZF9SU1lZSUt5Wnh3VTBTUVhNYllmaEtUaGc?oc=5",
-    "d": "20261226T081453Z"
+    "t": "Bitcoin was calmer than chip stocks on 46% of trading days this year, Coinbase says - Crypto Briefing",
+    "s": "Crypto Briefing",
+    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wS1k1QTRXLWxrcjVPeGM4aTNuTUlTWGJHY1hsVGpyYUMzZ2JhdUtwRHZURGVmd0xobW1UZVVLZmFwRF85X3h2U3FjOXZ1WFU2U1R5bjhxa1hPSm5hRXZZcF9Id3VqZG93X3J0eC1RTFhSN0VI?oc=5",
+    "d": "20261226T220838Z"
    },
    {
-    "t": "VR up +27.17%, BTC -1.35%, Canton is The Coin of The Day - Daily Market Update for Dec 26, 2026 - CoinCodex",
-    "s": "CoinCodex",
-    "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNamU0bWg0XzlyMlB0YXoyUkpFN3c4a08tMERxN0F4X3pZMVdEQnktc3FBZnh5RmJOUWlwMHdKQ2hGYnBwTXFuSk1aR1RlblNVbWt2WTlKRDZGZk1la1hIakpudE5SSml1Zl9zZ01BS1BGN3BJSE12TG5US2NSeUdjRzBkZw?oc=5",
-    "d": "20261226T060003Z"
+    "t": "Adam Back urges Strategy to spend $3 billion on about 50,000 Bitcoin - Crypto Briefing",
+    "s": "Crypto Briefing",
+    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBiTEw1RThIMlN5R2tyM09CeGR2REs2Nkwxa2dyQ2xLelRra0MzVXBUeVJXZDQ3WWFTUllsZzlRM0dzYko2akZTMERyZm9NSjVyS1dEcXFqUlo5dU5VOWZsRGVyaVBSbTNrVVpjY2hRU3NTUVNk?oc=5",
+    "d": "20261226T220736Z"
    },
    {
-    "t": "Coin Edition’s 2026 Crypto Review: Did Institutional Bitcoin Adoption Pass the Bear Market Test? - Cryptonews.net",
-    "s": "Cryptonews.net",
-    "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5FX3UzV2lrUmg3WHEwajBPSUpuU1M0ZzdEZlFnNjl6WXFFOElLMm5FXzdabHFGWFNxb1IzY2QzWm1WWE5UREpGSnJMdWJKWEN6YVBaUXdMUG8?oc=5",
-    "d": "20261226T054504Z"
+    "t": "Bitcoin hovers near $50,000 after brief holiday push above the mark - Crypto Briefing",
+    "s": "Crypto Briefing",
+    "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBZN19xUVUzVVg1QXd1NkV4VlhxeDNIcldXc2djQVA0M21rejV3SXJwNkpUYmk5SU41YXpvOTBhZ2VOOG9pN08wV2xkdzBhbzhaV1Backk2UWlUWlU2N3Q3bVJvZTZ4cHNuQkZnQUg2MFhSd3YxOFpqdzFCQlc0UQ?oc=5",
+    "d": "20261226T220042Z"
    },
    {
-    "t": "XRP surges in value as cryptocurrency market recovers after crash - The Sun",
-    "s": "The Sun",
-    "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeUZaS081Y1hwamJ6ZHBENVBwb2RXMUdwdF9zR1NSdFlwN0M4NEc0eEs2cDRzWUJKYmtMWklGeHZucUVTUXZzempyYzZQWVlQVlQtYUpFaDlFdElPcmQtRUtfNklleS1nTHR1aWRweXotWS1qSVNWTDB3bFRJUFBxMFJsbkMtVjVFaVBRZkgwbmdabEhFR2JBMU1KZXJIRnlBVGVnUw?oc=5",
-    "d": "20261225T210000Z"
+    "t": "Has Litecoin Ever Kept Up With Bitcoin Over an Entire Market Cycle? - 24/7 Wall St.",
+    "s": "24/7 Wall St.",
+    "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaXlWUnRwMHhIeXhGbGpVT2JDZ3dueVJEcTZ2TEV6emlKejYweVlOdDMzd2xhanFMZ2w0SEJBYWxmWU5haE9ZWnJyWWo1MGJiUjdUWGpOX2lDaWU0RnVZUk5fbEtuS0MtdmVJa0k2ZE9GOXQxRU9iZDBYOW12MlpfODBjTzNBWl9UYnNCZ3cxOGxhanpUY3VfZ2pPZmZkUVlGRXZmRXlkTXVDamZXUmY5a3BsQ2hMVjRfQXJ3eFBDbzQ4Vkk?oc=5",
+    "d": "20261226T213300Z"
    },
    {
-    "t": "Coinbase Expects Federal Reserve Interest Rates and Quantum Computing Security to Impact Bitcoin Price in 2027 - Crowdfund Insider",
-    "s": "Crowdfund Insider",
-    "u": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQMHF2Z2lPaVE3X29lVWc2SVAyMWl5aERCMHhINmlpa0VxdWxsTUpPdW9ZcThXQnlXakZpT2hpb3JSdGtRUkU2ZmhSckFTcUowNDJDeGlLd3V2a05COGVYUWVfdDctbFI2U3NOQ3ZsWjhXOUxKQmR1WkZteWpNMEM1dXFrdlZQaENNRFh2LW96Y01zYXI3R3FMSC1Ccy1RaHp5UnVfOVlxXzRmMzJmQ29GRFcyY0c0T2ozQ2wzNUh2T09NcDJpWEhlN0x3UzQ0WGVCMmhmcUpyd1FUcXJTdXBvNG1HNXNsSXhNT05TRXBRTFE?oc=5",
-    "d": "20261225T204245Z"
-   },
-   {
-    "t": "Satoshi Nakamoto Mystery Suddenly Deepens As Bitcoin Price Braces For Massive 2027 ‘Shock’ - Forbes",
-    "s": "Forbes",
-    "u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNUk9hVjFocW9UbkNLTU1yVFBMVk5LQmdlNV81QWlfQTF1ZVBFejJxZkhkRzVjUUNDUGJWQjJXUVZUNlVmQi1ZZVhCLWN3RG1WbUEzMUNuenlvOWY5WEFkTGxud2d3eThKaDdRekxPem5yLTk1TUZacjZLdDR4WVRUNEdhYVdNTnFuMHdibThBMEFrMEJVMERVck9hRWhXM0IzT19ONnJ4eFhIUXluc0tFV0NhQzc3SXpZYXVSaHVHYTA5b2h6VXdIV1JzVnZnTmtOQ3E1Yi1tZTNEY2FV?oc=5",
-    "d": "20261225T200743Z"
+    "t": "Crypto Market 2026 Scoreboard: Bitcoin Down 43%, Ether 47%, XRP 56% With Five Days Left - FinanceFeeds",
+    "s": "FinanceFeeds",
+    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONVZ4cF9Xci04UnFoLXZsRE9yRVBSSkdIY2ZqNGFMeDYzU1VaTnphWWNhVHNZeHl0QzdiZDhKLVRaTVNidlRZRk9PaHNKdjc5b0dPZDR4eVRYQ19BQ0dNS3Y4QmRiZE1mSkhWSUNMWUhvNFdmaHlkWjhCOVdUMnFtbkhKYTJTOENTbWhTRE16WkpPS0c4eXdPejhaZ2Mxejc3dHZheGVONmp0TEU?oc=5",
+    "d": "20261226T210815Z"
    }
   ]
  }
