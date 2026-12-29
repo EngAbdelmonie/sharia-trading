@@ -37,8 +37,22 @@ img,svg,table,video{max-width:100%}
 .sticky-cta{max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center;white-space:normal}
 .fold-toggle-v35{font-family:inherit;font-size:13px;font-weight:800;padding:6px 16px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;margin:10px auto;display:block}
 @media(max-width:767px){header .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:6px;padding-bottom:6px}header{height:auto}}
+.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:767px){.paygrid{grid-template-columns:1fr}}
+.paycard{background:#FCFAF5;border:1px solid #E0D9C6;border-radius:14px;padding:18px}
+.paycard h3{margin:0 0 6px;font-size:16px;color:#263D32}
+.paycard p{margin:0;font-size:13.5px;line-height:1.9;color:#4A4F4A}
+.sec{max-width:1100px;margin:26px auto 0;padding:0 4px}
+.sec h2{font-size:20px;color:#263D32;text-align:center}
+.steps{font-size:14px;line-height:2.1;padding-inline-start:22px}
+.actbox{background:#FCFAF5;border:1px solid #E0D9C6;border-radius:14px;padding:20px;margin-top:14px;text-align:center}
+.actbox input{width:min(420px,100%);padding:12px;border:1px solid #C9BFA3;border-radius:10px;font-size:15px;text-align:center;letter-spacing:1px;text-transform:uppercase;background:#fff;color:#252A28}
+.actbox button{display:block;margin:12px auto 0;background:#263D32;color:#F5F1E8;border:0;border-radius:10px;padding:12px 34px;font-weight:700;font-size:15px;cursor:pointer}
+.actbox .clear{background:transparent;color:#8A744A;border:1px solid #AD9569;padding:8px 20px;font-size:13px}
+#subStatus{font-weight:700;margin-top:12px;line-height:1.9}
+
 </style><script>/* v35: honour ?lang= before first paint */(function(){var m=/[?&]lang=(en|ar)/.exec(location.search);if(m){document.documentElement.lang=m[1];document.documentElement.dir=m[1]==="en"?"ltr":"rtl";}})();</script></head><body>
-<header><nav class="hist-nav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; رجوع</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="تقديم للصفحة التالية">تقديم &#8250;</button></nav><span class="badge badge-v37">معاينة v39 — قبل الإطلاق</span><img src="icons/brand-mark-light.svg" alt=""><div><b data-ar="تحرّي تريدنج" data-en="Taharri Trading">تحرّي تريدنج</b><small data-ar="منصة التداول الشرعي" data-en="Sharia Trading Platform">منصة التداول الشرعي</small></div>
+<header><nav class="hist-nav" id="histNav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" id="histBack" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; <span data-ar="رجوع" data-en="Back">رجوع</span></button><button type="button" class="hist-btn" id="histFwd" onclick="history.forward()" aria-label="تقديم للصفحة التالية"><span data-ar="تقديم" data-en="Forward">تقديم</span> &#8250;</button></nav><span class="badge badge-v37" data-ar="معاينة v39 — قبل الإطلاق" data-en="v39 preview — pre-launch">معاينة v39 — قبل الإطلاق</span><img src="icons/brand-mark-light.svg" alt=""><div><b data-ar="تحرّي تريدنج" data-en="Taharri Trading">تحرّي تريدنج</b><small data-ar="منصة التداول الشرعي" data-en="Sharia Trading Platform">منصة التداول الشرعي</small></div>
 <button class="lang" id="langBtn">English</button></header>
 <main><h1 data-ar="الباقات" data-en="Plans">الباقات</h1>
 <p class="sub" data-ar="عند تفعيل الاشتراكات: تجربة مجانية 14 يومًا للباقات المدفوعة بلا بطاقة — استرداد كامل خلال 14 يومًا من الاشتراك. تداول ورقي تعليمي، ليس فتوى ولا وعد ربح." data-en="Once subscriptions activate: 14-day free trial on paid plans, no card — full refund within 14 days. Paper educational trading, not a fatwa and no profit promise.">عند تفعيل الاشتراكات: تجربة مجانية 14 يومًا للباقات المدفوعة بلا بطاقة — استرداد كامل خلال 14 يومًا من الاشتراك. تداول ورقي تعليمي، ليس فتوى ولا وعد ربح.</p>
@@ -57,19 +71,111 @@ img,svg,table,video{max-width:100%}
 <a class="cta wa" data-plan-ar="الاحترافية" data-plan-en="Pro" href="#" data-ar="اطلب الاشتراك" data-en="Request subscription">اطلب الاشتراك</a></div>
 </div>
 <div class="note" data-ar="طلب الاشتراك يتم عبر واتساب، ويُفعَّل بعد تأكيد الدفع بقناة الدفع المعتمدة عند الإطلاق. لا توجد أرقام حسابات علنية هنا، ولا وعد بأي ربح — الأداة فرز وتدريب ورقي تعليمي وليست فتوى." data-en="Subscription requests go through WhatsApp and activate after payment confirmation via the approved payment channel at launch. No public account numbers here, and no profit promise — this is screening and paper educational training, not a fatwa.">طلب الاشتراك يتم عبر واتساب، ويُفعَّل بعد تأكيد الدفع بقناة الدفع المعتمدة عند الإطلاق. لا توجد أرقام حسابات علنية هنا، ولا وعد بأي ربح — الأداة فرز وتدريب ورقي تعليمي وليست فتوى.</div>
+
+<section class="sec" id="paySection">
+<h2 data-ar="إزاي تدفع وتفعّل" data-en="How to pay and activate">إزاي تدفع وتفعّل</h2>
+<ol class="steps">
+<li data-ar="اختار باقتك وسوقك والفترة من فوق، واضغط «اطلب الاشتراك» — هيفتح واتساب برسالة جاهزة فيها الباقة والسوق والسعر." data-en="Pick your plan, market and period above, then tap Request subscription — WhatsApp opens with a ready message carrying the plan, market and price.">اختار باقتك وسوقك والفترة من فوق، واضغط «اطلب الاشتراك» — هيفتح واتساب برسالة جاهزة فيها الباقة والسوق والسعر.</li>
+<li data-ar="هنرد عليك بقناة الدفع المناسبة لسوقك وبياناتها على الخاص — مفيش أرقام حسابات منشورة على الصفحة." data-en="We reply privately with the payment channel that fits your market and its details — no account numbers are published on this page.">هنرد عليك بقناة الدفع المناسبة لسوقك وبياناتها على الخاص — مفيش أرقام حسابات منشورة على الصفحة.</li>
+<li data-ar="ادفع وابعت لنا إثبات الدفع على نفس محادثة الواتساب." data-en="Pay and send us the payment proof in the same WhatsApp chat.">ادفع وابعت لنا إثبات الدفع على نفس محادثة الواتساب.</li>
+<li data-ar="بعد ما نأكد وصول الدفع فعلًا، هنبعتلك رمز تفعيل — الصقه في خانة التفعيل تحت، وباقتك تشتغل على جهازك فورًا." data-en="Once we confirm the payment actually arrived, we send you an activation code — paste it in the activation box below and your plan starts on your device right away.">بعد ما نأكد وصول الدفع فعلًا، هنبعتلك رمز تفعيل — الصقه في خانة التفعيل تحت، وباقتك تشتغل على جهازك فورًا.</li>
+</ol>
+<div class="paygrid">
+<div class="paycard"><h3>PayPal</h3><p data-ar="متاح عند الطلب عبر واتساب — هنبعتلك بيانات الدفع على الخاص بعد تأكيد الباقة والسوق." data-en="Available on request via WhatsApp — we send the payment details privately after confirming your plan and market.">متاح عند الطلب عبر واتساب — هنبعتلك بيانات الدفع على الخاص بعد تأكيد الباقة والسوق.</p></div>
+<div class="paycard"><h3 data-ar="تحويل بنكي" data-en="Bank transfer">تحويل بنكي</h3><p data-ar="متاح عند الطلب عبر واتساب بالجنيه أو الريال أو الدولار حسب سوقك — البيانات على الخاص فقط، مش منشورة هنا." data-en="Available on request via WhatsApp in EGP, SAR or USD depending on your market — details are shared privately only, never published here.">متاح عند الطلب عبر واتساب بالجنيه أو الريال أو الدولار حسب سوقك — البيانات على الخاص فقط، مش منشورة هنا.</p></div>
+<div class="paycard"><h3 data-ar="إنستاباي (مصر)" data-en="InstaPay (Egypt)">إنستاباي (مصر)</h3><p data-ar="للسوق المصري عند الطلب عبر واتساب — هنبعتلك بيانات التحويل على الخاص بعد تأكيد الباقة." data-en="For the Egypt market, on request via WhatsApp — we send the transfer details privately after confirming your plan.">للسوق المصري عند الطلب عبر واتساب — هنبعتلك بيانات التحويل على الخاص بعد تأكيد الباقة.</p></div>
+</div>
+<div class="note" data-ar="التفعيل بيتم بعد تأكيد وصول الدفع، مش بمجرد إرسال صورة الإثبات. وحالة الباقة بتتحفظ على جهازك كخطوة أولى — وهننقلها لحسابك لما الدخول بالحساب يتفعّل. الاسترداد الكامل متاح خلال 14 يومًا من الاشتراك." data-en="Activation happens after we confirm the payment arrived, not merely when a proof image is sent. Plan status is stored on your device as a first step — it moves to your account once account sign-in activates. Full refund is available within 14 days of subscribing.">التفعيل بيتم بعد تأكيد وصول الدفع، مش بمجرد إرسال صورة الإثبات. وحالة الباقة بتتحفظ على جهازك كخطوة أولى — وهننقلها لحسابك لما الدخول بالحساب يتفعّل. الاسترداد الكامل متاح خلال 14 يومًا من الاشتراك.</div>
+</section>
+<section class="sec" id="activateSection">
+<h2 data-ar="تفعيل الباقة برمز" data-en="Activate with a code">تفعيل الباقة برمز</h2>
+<div class="actbox">
+<label for="codeInput" data-ar="الصق رمز التفعيل اللي وصلك بعد تأكيد الدفع" data-en="Paste the activation code you received after payment confirmation">الصق رمز التفعيل اللي وصلك بعد تأكيد الدفع</label>
+<input id="codeInput" type="text" autocomplete="off" spellcheck="false" placeholder="THR-…">
+<button type="button" id="activateBtn" data-ar="فعّل الباقة" data-en="Activate plan">فعّل الباقة</button>
+<div id="subStatus" role="status"></div>
+<button type="button" class="clear" id="clearSubBtn" hidden data-ar="إلغاء التفعيل على الجهاز ده" data-en="Remove activation from this device">إلغاء التفعيل على الجهاز ده</button>
+</div>
+</section>
 </main><footer><span data-ar="أحد مشاريع إدارلي Idarly — الفرز الآلي ليس فتوى، تشغيل ورقي" data-en="An Idarly project — automated screening is not a fatwa, paper trading">أحد مشاريع إدارلي Idarly — الفرز الآلي ليس فتوى، تشغيل ورقي</span><br><a href="login.html" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</a> · <a href="landing.html" data-ar="الصفحة التعريفية" data-en="About">الصفحة التعريفية</a></footer>
 <script>
 var market='gulf',period='m',lang=(/[?&]lang=en/.test(location.search)?'en':'ar');
+var MARKET={eg:{ar:'مصر',en:'Egypt'},gulf:{ar:'الخليج',en:'Gulf'},world:{ar:'العالم',en:'World'}};
+var PERIOD={m:{ar:'شهري',en:'Monthly'},y:{ar:'سنوي',en:'Yearly'}};
+var PLAN={basic:{ar:'الأساسية',en:'Basic'},pro:{ar:'الاحترافية',en:'Pro'}};
+var T={
+ codeOk:{ar:'اتفعّلت باقتك على الجهاز ده:',en:'Your plan is now active on this device:'},
+ until:{ar:'حتى',en:'until'},
+ codeBad:{ar:'الرمز ده مش صحيح — راجعه حرف حرف، أو كلّمنا واتساب لو وصلك كده مننا.',en:'That code is not valid — check it character by character, or message us on WhatsApp if we sent it to you this way.'},
+ codeExpired:{ar:'الرمز ده منتهي الصلاحية — كلّمنا واتساب لتجديد الاشتراك.',en:'That code has expired — message us on WhatsApp to renew.'},
+ codeEmpty:{ar:'الصق رمز التفعيل الأول.',en:'Paste the activation code first.'},
+ subActive:{ar:'باقتك المفعّلة على الجهاز ده:',en:'Your plan active on this device:'},
+ subNone:{ar:'مفيش باقة مدفوعة مفعّلة على الجهاز ده لسه.',en:'No paid plan is active on this device yet.'},
+ subCleared:{ar:'اتلغى التفعيل على الجهاز ده.',en:'Activation removed from this device.'}
+};
+/* Activation code: THR-<B|P>-<YYYYMMDD expiry>-<6-char check>.
+   First-step on-device check only; server verification arrives with accounts. */
+function codeCheck(planCode,expiry){
+ var seed='taharri-sub-v1|'+planCode+'|'+expiry,h1=5381,h2=52711,i,c;
+ for(i=0;i<seed.length;i++){c=seed.charCodeAt(i);h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0;}
+ var raw=(h1.toString(36)+h2.toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,'');
+ while(raw.length<6)raw+='0';
+ return raw.slice(0,6);
+}
+function parseCode(raw){
+ var m=/^THR-([BP])-(\d{8})-([A-Z0-9]{6})$/.exec(String(raw||'').trim().toUpperCase());
+ if(!m)return null;
+ if(codeCheck(m[1],m[2])!==m[3])return null;
+ var expiry=m[2].slice(0,4)+'-'+m[2].slice(4,6)+'-'+m[2].slice(6,8);
+ var d=new Date(expiry+'T23:59:59');
+ if(isNaN(d.getTime()))return null;
+ return {plan:m[1]==='P'?'pro':'basic',expires:expiry,expired:d<new Date()};
+}
+function subState(){try{var s=JSON.parse(localStorage.getItem('taharri:sub')||'null');
+ if(s&&s.plan&&s.expires&&new Date(s.expires+'T23:59:59')>=new Date())return s;}catch(e){}return null;}
+function renderSub(msg){
+ var st=document.getElementById('subStatus'),sub=subState();
+ document.getElementById('clearSubBtn').hidden=!sub;
+ if(msg){st.textContent=msg;return;}
+ st.textContent=sub?(T.subActive[lang]+' '+(PLAN[sub.plan]?PLAN[sub.plan][lang]:sub.plan)+' '+T.until[lang]+' '+sub.expires):T.subNone[lang];
+}
+document.getElementById('activateBtn').addEventListener('click',function(){
+ var v=document.getElementById('codeInput').value;
+ if(!v.trim()){renderSub(T.codeEmpty[lang]);return;}
+ var parsed=parseCode(v);
+ if(!parsed){renderSub(T.codeBad[lang]);return;}
+ if(parsed.expired){renderSub(T.codeExpired[lang]);return;}
+ try{localStorage.setItem('taharri:sub',JSON.stringify({plan:parsed.plan,expires:parsed.expires,
+  code:v.trim().toUpperCase(),activatedAt:new Date().toISOString()}));}catch(e){}
+ document.getElementById('codeInput').value='';
+ renderSub(T.codeOk[lang]+' '+PLAN[parsed.plan][lang]+' '+T.until[lang]+' '+parsed.expires);
+ document.getElementById('clearSubBtn').hidden=false;
+});
+document.getElementById('clearSubBtn').addEventListener('click',function(){
+ try{localStorage.removeItem('taharri:sub');}catch(e){}
+ renderSub(T.subCleared[lang]);
+ document.getElementById('clearSubBtn').hidden=true;
+});
+function priceText(a){
+ var card=a.closest?a.closest('.plan'):null;
+ var el=card?card.querySelector('.price'):null;
+ return el?el.textContent.trim():'';
+}
 function render(){document.querySelectorAll('.price[data-eg-m]').forEach(function(e){var v=e.dataset[market+period.charAt(0).toUpperCase()]||e.dataset[market+'M'];e.textContent=lang==='en'?v.replace('جنيه','EGP').replace('ريال','SAR'):v});
 document.querySelectorAll('.wa').forEach(function(a){var plan=lang==='ar'?a.dataset.planAr:a.dataset.planEn;
-var msg=lang==='ar'?('أنا جاي من صفحة باقات تحرّي تريدنج وعايز أشترك في باقة '+plan):('I came from the Taharri Trading plans page and want the '+plan+' plan');
+var msg=lang==='ar'
+ ?('أنا جاي من صفحة باقات تحرّي تريدنج وعايز أشترك في باقة '+plan+' — السوق: '+MARKET[market].ar+' — الفترة: '+PERIOD[period].ar+' — السعر المعروض: '+priceText(a)+'. ابعتولي قناة الدفع المناسبة وبياناتها على الخاص')
+ :('I came from the Taharri Trading plans page and want the '+plan+' plan — Market: '+MARKET[market].en+' — Period: '+PERIOD[period].en+' — Displayed price: '+priceText(a)+'. Please send me the suitable payment channel and its details privately');
 a.href='https://wa.me/201156307605?text='+encodeURIComponent(msg)})}
 document.getElementById('marketSwitch').addEventListener('click',function(e){if(e.target.dataset.m){market=e.target.dataset.m;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===e.target)});render()}});
 document.getElementById('periodSwitch').addEventListener('click',function(e){if(e.target.dataset.p){period=e.target.dataset.p;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===e.target)});render()}});
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.getElementById('langBtn').textContent=lang==='ar'?'English':'عربي';
 document.title=lang==='ar'?'الباقات — تحرّي تريدنج':'Plans — Taharri Trading';
-document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en});render()}
+document.getElementById('histNav').setAttribute('aria-label',lang==='ar'?'التنقل في المتصفح':'Browser navigation');
+document.getElementById('histBack').setAttribute('aria-label',lang==='ar'?'رجوع للصفحة السابقة':'Back to previous page');
+document.getElementById('histFwd').setAttribute('aria-label',lang==='ar'?'تقديم للصفحة التالية':'Forward to next page');
+document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en});render();renderSub()}
 document.getElementById('langBtn').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';applyLang()});
 applyLang();
-</script></body></html>
+</script><script src="analytics.js" defer></script></body></html>

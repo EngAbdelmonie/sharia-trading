@@ -1,6 +1,23 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="تحرّي تريدنج">
 <title>تسجيل الدخول — تحرّي تريدنج</title><meta name="robots" content="noindex,nofollow">
+<script>
+/* ============================================================
+   إعداد الدخول — خطوة المالك الواحدة / Sign-in setup — the one owner step
+   الصق إعداد مشروع Firebase هنا (من Firebase Console ← إعدادات المشروع ← تطبيقاتك ← الويب)
+   Paste the Firebase project config here (Firebase Console > Project settings > Your apps > Web).
+   فارغ = أزرار جوجل/فيسبوك ترد بتنبيه صادق ولا يُرسَل شيء.
+   Empty = Google/Facebook buttons reply with an honest notice and nothing is sent.
+   هذا الإعداد ليس سرًّا (يظهر في أي موقع يستعمل Firebase) — لا تضع هنا أي مفتاح خاص.
+   This config is not a secret (it is public in every Firebase web app) — never put a private key here.
+   ============================================================ */
+window.TAHARRI_FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+</script>
 <link rel="icon" href="icons/brand-mark-light.svg"><style>body{margin:0;background:#F5F1E8;color:#252A28;font-family:'Segoe UI',Tahoma,sans-serif}
 header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#FCFAF5;border-bottom:1px solid #E0D9C6}
 header img{width:32px;height:32px}header b{font-size:16px;color:#263D32}header small{display:block;color:#8A744A;font-size:11px}
@@ -37,13 +54,19 @@ img,svg,table,video{max-width:100%}
 .fold-toggle-v35{font-family:inherit;font-size:13px;font-weight:800;padding:6px 16px;border-radius:999px;border:1px solid #AD9569;background:transparent;color:inherit;cursor:pointer;margin:10px auto;display:block}
 @media(max-width:767px){header .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:6px;padding-bottom:6px}header{height:auto}}
 </style><script>/* v35: honour ?lang= before first paint */(function(){var m=/[?&]lang=(en|ar)/.exec(location.search);if(m){document.documentElement.lang=m[1];document.documentElement.dir=m[1]==="en"?"ltr":"rtl";}})();</script></head><body>
-<header><nav class="hist-nav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; رجوع</button><button type="button" class="hist-btn" onclick="history.forward()" aria-label="تقديم للصفحة التالية">تقديم &#8250;</button></nav><span class="badge badge-v37">معاينة v39 — قبل الإطلاق</span><img src="icons/brand-mark-light.svg" alt=""><div><b data-ar="تحرّي تريدنج" data-en="Taharri Trading">تحرّي تريدنج</b><small data-ar="منصة التداول الشرعي" data-en="Sharia Trading Platform">منصة التداول الشرعي</small></div>
+<header><nav class="hist-nav" id="histNav" aria-label="التنقل في المتصفح"><button type="button" class="hist-btn" id="histBack" onclick="history.back()" aria-label="رجوع للصفحة السابقة">&#8249; <span data-ar="رجوع" data-en="Back">رجوع</span></button><button type="button" class="hist-btn" id="histFwd" onclick="history.forward()" aria-label="تقديم للصفحة التالية"><span data-ar="تقديم" data-en="Forward">تقديم</span> &#8250;</button></nav><span class="badge badge-v37" data-ar="معاينة v39 — قبل الإطلاق" data-en="v39 preview — pre-launch">معاينة v39 — قبل الإطلاق</span><img src="icons/brand-mark-light.svg" alt=""><div><b data-ar="تحرّي تريدنج" data-en="Taharri Trading">تحرّي تريدنج</b><small data-ar="منصة التداول الشرعي" data-en="Sharia Trading Platform">منصة التداول الشرعي</small></div>
 <button class="lang" id="langBtn">English</button></header>
 <main><div class="auth"><img src="icons/brand-mark-light.svg" alt="">
 <h1 data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</h1>
 <p class="sub" data-ar="الدخول بالحساب يُفعَّل بعد ربط خدمة المصادقة — حاليًا الحماية بقفل PIN على جهازك." data-en="Account sign-in activates once the authentication service is connected — for now protection is the PIN lock on your device.">الدخول بالحساب يُفعَّل بعد ربط خدمة المصادقة — حاليًا الحماية بقفل PIN على جهازك.</p>
 <button class="sbtn g" id="googleBtn"><span>G</span><span data-ar="الدخول بجوجل" data-en="Continue with Google">الدخول بجوجل</span></button>
 <button class="sbtn f" id="fbBtn"><span>f</span><span data-ar="الدخول بفيسبوك" data-en="Continue with Facebook">الدخول بفيسبوك</span></button>
+<div class="note" id="userBox" hidden style="background:#EAF2EC;border-color:#B9D2C0;text-align:start">
+<div id="userLine" style="font-weight:800"></div>
+<div id="pinLine" style="margin-top:6px"></div>
+<div id="subLine" style="margin-top:6px"></div>
+<button class="sbtn g" id="signOutBtn" style="margin-top:12px"><span data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</span></button>
+</div>
 <div class="note" id="authAlert" role="alert" hidden style="background:#FBEAEA;border-color:#E5B4B4;font-weight:700"></div>
 <div class="note" id="authNote" data-ar="الدخول بجوجل وفيسبوك يُفعَّل فور ربط خدمة المصادقة — الواجهة جاهزة، والربط خطوة إعداد واحدة. حتى ذلك الحين قفل PIN الحالي يحمي الجهاز." data-en="Google and Facebook sign-in activate once the authentication service is connected — this interface is ready and connection is one setup step. Until then the current PIN lock protects this device.">الدخول بجوجل وفيسبوك يُفعَّل فور ربط خدمة المصادقة — الواجهة جاهزة، والربط خطوة إعداد واحدة. حتى ذلك الحين قفل PIN الحالي يحمي الجهاز.</div>
 <p><a href="pricing.html" data-ar="شوف الباقات" data-en="See plans">شوف الباقات</a> · <a href="index.html" data-ar="رجوع للمنصة" data-en="Back to platform">رجوع للمنصة</a></p>
@@ -51,17 +74,118 @@ img,svg,table,video{max-width:100%}
 <footer><span data-ar="أحد مشاريع إدارلي Idarly — الفرز الآلي ليس فتوى، تشغيل ورقي" data-en="An Idarly project — automated screening is not a fatwa, paper trading">أحد مشاريع إدارلي Idarly — الفرز الآلي ليس فتوى، تشغيل ورقي</span></footer>
 <script>
 var lang=(/[?&]lang=en/.test(location.search)?'en':'ar');
-var ALERT={ar:'الدخول بجوجل وفيسبوك لسه مش مفعّل: بانتظار ربط Firebase Authentication. مفيش حساب اتعمل ولا بيانات اتبعتت — قفل PIN الحالي هو حماية الجهاز دلوقتي.',
-en:'Google and Facebook sign-in are not active yet: waiting for Firebase Authentication to be connected. No account was created and no data was sent — the current PIN lock protects this device for now.'};
-function note(){var a=document.getElementById('authAlert');a.textContent=ALERT[lang];a.hidden=false;
-var n=document.getElementById('authNote');n.style.outline='2px solid #AD9569';a.scrollIntoView({behavior:'smooth',block:'center'})}
-document.getElementById('googleBtn').addEventListener('click',note);
-document.getElementById('fbBtn').addEventListener('click',note);
+var CFG=window.TAHARRI_FIREBASE_CONFIG||{};
+var configured=!!(CFG.apiKey&&CFG.authDomain&&CFG.projectId&&CFG.appId);
+var T={
+ notReady:{ar:'الدخول بجوجل وفيسبوك لسه مش مفعّل: بانتظار ربط Firebase Authentication. مفيش حساب اتعمل ولا بيانات اتبعتت — قفل PIN الحالي هو حماية الجهاز دلوقتي.',
+  en:'Google and Facebook sign-in are not active yet: waiting for Firebase Authentication to be connected. No account was created and no data was sent — the current PIN lock protects this device for now.'},
+ loading:{ar:'جاري فتح نافذة الدخول…',en:'Opening the sign-in window…'},
+ popupClosed:{ar:'اتقفلت نافذة الدخول قبل ما تكمل — مفيش حساب اتعمل. جرّب تاني وقت ما تحب.',en:'The sign-in window was closed before finishing — no account was created. Try again whenever you like.'},
+ popupBlocked:{ar:'المتصفح منع نافذة الدخول — هنحوّلك لصفحة الدخول مباشرة.',en:'The browser blocked the sign-in window — redirecting you to the sign-in page instead.'},
+ accountExists:{ar:'الإيميل ده مسجّل قبل كده بطريقة دخول تانية — ادخل بنفس الطريقة الأولى.',en:'This email is already registered with a different sign-in method — use that first method.'},
+ network:{ar:'مشكلة اتصال — راجع الإنترنت وجرّب تاني. مفيش حاجة اتبعتت.',en:'Connection problem — check your internet and try again. Nothing was sent.'},
+ generic:{ar:'الدخول ماكملش — جرّب تاني، ولو استمرت المشكلة كلّمنا واتساب من صفحة الباقات.',en:'Sign-in did not complete — try again, and if it persists reach us on WhatsApp from the plans page.'},
+ signedInAs:{ar:'مسجّل دخولك بـ',en:'Signed in with'},
+ pinSet:{ar:'قفل PIN مضبوط على الجهاز ده ومربوط بحسابك هنا — الحساب للدخول، والرقم السري لحماية الجهاز.',en:'The PIN lock is set on this device and linked to your account here — the account is for sign-in, the PIN protects the device.'},
+ pinNotSet:{ar:'لسه مفيش قفل PIN على الجهاز ده — افتح المنصة وهيطلب منك تعيّنه أول مرة، وبعدها يرتبط بحسابك تلقائيًا.',en:'No PIN lock on this device yet — open the platform and it will ask you to set one the first time, then it links to your account automatically.'},
+ subActive:{ar:'باقتك المفعّلة على الجهاز:',en:'Your plan active on this device:'},
+ subUntil:{ar:'حتى',en:'until'},
+ subNone:{ar:'مفيش باقة مدفوعة مفعّلة على الجهاز ده — التفعيل من صفحة الباقات بعد تأكيد الدفع.',en:'No paid plan is active on this device — activation happens from the plans page after payment confirmation.'},
+ signedOut:{ar:'اتسجّل خروجك. قفل PIN على الجهاز زي ما هو.',en:'You are signed out. The device PIN lock is unchanged.'}
+};
+var PLAN={basic:{ar:'الأساسية',en:'Basic'},pro:{ar:'الاحترافية',en:'Pro'}};
+var currentUser=null, authMod=null, auth=null;
+function showAlert(msg){var a=document.getElementById('authAlert');a.textContent=msg;a.hidden=false;
+ a.scrollIntoView({behavior:'smooth',block:'center'});}
+function hideAlert(){document.getElementById('authAlert').hidden=true;}
+function pinIsSet(){try{return !!localStorage.getItem('stt:lock_hash');}catch(e){return false;}}
+function subState(){try{var s=JSON.parse(localStorage.getItem('taharri:sub')||'null');
+ if(s&&s.plan&&s.expires&&new Date(s.expires+'T23:59:59')>=new Date())return s;}catch(e){}return null;}
+function renderUser(){
+ var box=document.getElementById('userBox');
+ document.getElementById('googleBtn').style.display=currentUser?'none':'';
+ document.getElementById('fbBtn').style.display=currentUser?'none':'';
+ if(!currentUser){box.hidden=true;return;}
+ box.hidden=false;
+ var prov=(currentUser.providerData&&currentUser.providerData[0]&&currentUser.providerData[0].providerId)||'';
+ var provName=prov.indexOf('facebook')>-1?'Facebook':(prov.indexOf('google')>-1?'Google':'');
+ var who=currentUser.displayName||currentUser.email||'';
+ document.getElementById('userLine').textContent=T.signedInAs[lang]+' '+provName+(who?' — '+who:'');
+ document.getElementById('pinLine').textContent=pinIsSet()?T.pinSet[lang]:T.pinNotSet[lang];
+ var sub=subState();
+ document.getElementById('subLine').textContent=sub?(T.subActive[lang]+' '+(PLAN[sub.plan]?PLAN[sub.plan][lang]:sub.plan)+' '+T.subUntil[lang]+' '+sub.expires):T.subNone[lang];
+}
+function linkPin(user){
+ try{localStorage.setItem('taharri:auth-link',JSON.stringify({uid:user.uid,
+  provider:(user.providerData&&user.providerData[0]&&user.providerData[0].providerId)||'',
+  pinSet:pinIsSet(),linkedAt:new Date().toISOString()}));}catch(e){}
+}
+function errMsg(e){
+ var c=(e&&e.code)||'';
+ if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return T.popupClosed[lang];
+ if(c==='auth/account-exists-with-different-credential')return T.accountExists[lang];
+ if(c==='auth/network-request-failed')return T.network[lang];
+ return T.generic[lang];
+}
+function loadAuth(){
+ if(authMod)return Promise.resolve(authMod);
+ return Promise.all([
+  import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js')
+ ]).then(function(m){
+  var app=m[0].initializeApp(CFG);
+  auth=m[1].getAuth(app);
+  authMod=m[1];
+  return m[1].setPersistence(auth,m[1].browserLocalPersistence).catch(function(){}).then(function(){
+   authMod.onAuthStateChanged(auth,function(user){
+    currentUser=user;
+    if(user){hideAlert();linkPin(user);}
+    renderUser();
+   });
+   return authMod;
+  });
+ });
+}
+function signIn(providerName){
+ if(!configured){
+  showAlert(T.notReady[lang]);
+  var n=document.getElementById('authNote');n.style.outline='2px solid #AD9569';
+  return;
+ }
+ showAlert(T.loading[lang]);
+ loadAuth().then(function(m){
+  var provider=providerName==='facebook'?new m.FacebookAuthProvider():new m.GoogleAuthProvider();
+  return m.signInWithPopup(auth,provider).catch(function(e){
+   if(e&&e.code==='auth/popup-blocked'){
+    showAlert(T.popupBlocked[lang]);
+    return m.signInWithRedirect(auth,provider);
+   }
+   throw e;
+  });
+ }).then(function(){hideAlert();}).catch(function(e){showAlert(errMsg(e));});
+}
+document.getElementById('googleBtn').addEventListener('click',function(){signIn('google');});
+document.getElementById('fbBtn').addEventListener('click',function(){signIn('facebook');});
+document.getElementById('signOutBtn').addEventListener('click',function(){
+ if(!configured||!authMod||!auth)return;
+ authMod.signOut(auth).then(function(){
+  try{localStorage.removeItem('taharri:auth-link');}catch(e){}
+  currentUser=null;renderUser();showAlert(T.signedOut[lang]);
+ }).catch(function(e){showAlert(errMsg(e));});
+});
+if(configured){
+ loadAuth().then(function(m){return m.getRedirectResult(auth);})
+  .then(function(r){if(r&&r.user){currentUser=r.user;linkPin(r.user);renderUser();}})
+  .catch(function(e){showAlert(errMsg(e));});
+}
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.getElementById('langBtn').textContent=lang==='ar'?'English':'عربي';
 document.title=lang==='ar'?'تسجيل الدخول — تحرّي تريدنج':'Sign in — Taharri Trading';
+document.getElementById('histNav').setAttribute('aria-label',lang==='ar'?'التنقل في المتصفح':'Browser navigation');
+document.getElementById('histBack').setAttribute('aria-label',lang==='ar'?'رجوع للصفحة السابقة':'Back to previous page');
+document.getElementById('histFwd').setAttribute('aria-label',lang==='ar'?'تقديم للصفحة التالية':'Forward to next page');
 document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en});
-var a=document.getElementById('authAlert');if(!a.hidden)a.textContent=ALERT[lang];}
+renderUser();}
 document.getElementById('langBtn').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';applyLang()});
 applyLang();
-</script></body></html>
+</script><script src="analytics.js" defer></script></body></html>

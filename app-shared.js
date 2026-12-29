@@ -247,17 +247,21 @@ function runAutoUI() {
   }).join('');
 }
 
+/* Demo بنسب فرز حقيقية من سجلنا (SEC EDGAR، لقطة رادار 2026-12-13، إغلاق قيمة سوقية 2026-12-07):
+   المبالغ مُطبَّعة على قيمة سوقية 100 مليون ودخل 10 ملايين لتظهر النسب الحقيقية نفسها في نموذج الفرز —
+   النسب حقيقية موثقة، والمبالغ التوضيحية ليست القيم الفعلية للشركات. */
 var DEMO_COMPANIES = [
-  { tag: "بيانات عرض تجريبي — ليست شركة حقيقية", name: "شركة أفق التجريبية (وهمية)", shareType: "ordinary", activity: "permissible",
-    marketCap: 2000000, interestDebt: 200000, interestDeposits: 100000, nonPermissibleIncome: 0, totalIncome: 800000 },
-  { tag: "بيانات عرض تجريبي — ليست شركة حقيقية", name: "شركة موج التجريبية (وهمية)", shareType: "ordinary", activity: "permissible",
-    marketCap: 2000000, interestDebt: 300000, interestDeposits: 200000, nonPermissibleIncome: 24000, totalIncome: 800000 },
-  { tag: "بيانات عرض تجريبي — ليست شركة حقيقية", name: "شركة سديم التجريبية (وهمية)", shareType: "ordinary", activity: "permissible",
-    marketCap: 2000000, interestDebt: 900000, interestDeposits: 0, nonPermissibleIncome: 0, totalIncome: 800000 }
+  { tag: "نسب حقيقية SEC EDGAR — لقطة 2026-12-13", name: "NVIDIA (NVDA) — نسب فرز حقيقية", nameEn: "NVIDIA (NVDA) — real screening ratios", shareType: "ordinary", activity: "permissible",
+    marketCap: 100000000, interestDebt: 268500, interestDeposits: 336200, nonPermissibleIncome: 106510, totalIncome: 10000000 },
+  { tag: "نسب حقيقية SEC EDGAR — لقطة 2026-12-13", name: "Walmart (WMT) — نسب فرز حقيقية", nameEn: "Walmart (WMT) — real screening ratios", shareType: "ordinary", activity: "permissible",
+    marketCap: 100000000, interestDebt: 4496400, interestDeposits: 1077500, nonPermissibleIncome: 5210, totalIncome: 10000000 },
+  { tag: "نسب حقيقية SEC EDGAR — لقطة 2026-12-13", name: "Meta (META) — نسب فرز حقيقية", nameEn: "Meta (META) — real screening ratios", shareType: "ordinary", activity: "permissible",
+    marketCap: 100000000, interestDebt: 3581600, interestDeposits: 4974600, nonPermissibleIncome: 105640, totalIncome: 10000000 }
 ];
 function loadDemo() {
   var c = DEMO_COMPANIES[0];
-  document.getElementById("coName").value = c.name;
+  var en = /[?&]lang=en/.test(location.search) || document.documentElement.lang === "en";
+  document.getElementById("coName").value = en ? c.nameEn : c.name;
   document.getElementById("coType").value = c.shareType;
   document.getElementById("coActivity").value = c.activity;
   document.getElementById("coCap").value = c.marketCap;
@@ -265,9 +269,10 @@ function loadDemo() {
   document.getElementById("coDep").value = c.interestDeposits;
   document.getElementById("coNp").value = c.nonPermissibleIncome;
   document.getElementById("coTotal").value = c.totalIncome;
-  document.getElementById("demoState").innerHTML = "وضع Demo مفعّل — عُبّئت أول شركة وهمية («أفق التجريبية»)، اضغط «افرز الشركة». <span class='demo-tag'>كل البيانات هنا عرض تجريبي.</span>";
+  document.getElementById("demoState").innerHTML = en
+    ? "Demo on — filled with NVIDIA (NVDA) using its real screening ratios from SEC EDGAR (radar snapshot 2026-12-13; amounts normalised to a 100M market cap so the real ratios show in the form). Press \u201cScreen the company\u201d. <span class='demo-tag'>Paper/educational only — not a fatwa or recommendation.</span>"
+    : "وضع Demo مفعّل — عُبّئت NVIDIA (NVDA) بنسب فرزها الحقيقية من SEC EDGAR (لقطة رادار 2026-12-13؛ المبالغ مُطبَّعة على قيمة سوقية 100 مليون لتظهر النسب الحقيقية في النموذج)، اضغط «افرز الشركة». <span class='demo-tag'>ورقي/تعليمي فقط — ليس فتوى ولا توصية.</span>";
 }
-
 ;
 
 /* طبقة العرض البصري v2 — تقرأ فقط من market-data.js و chart-data.js (بيانات حقيقية محفوظة) ولا تولّد أي سعر */
@@ -793,7 +798,7 @@ var NEWS_FILTER = {
 };
 var NEWS_POS = ["surge", "rally", "gain", "gains", "rise", "rises", "rose", "jump", "climb", "record", "growth", "profit", "profits", "beat", "upgrade", "bullish", "soar", "advance", "rebound", "optimism", "highs", "higher", "ارتفاع", "صعود", "مكاسب", "نمو", "أرباح", "انتعاش", "قفز", "قياسي"];
 var NEWS_NEG = ["fall", "falls", "fell", "drop", "plunge", "decline", "loss", "losses", "slump", "crash", "downgrade", "bearish", "fears", "fear", "tumble", "sink", "selloff", "sell-off", "warning", "recession", "lows", "تراجع", "هبوط", "خسائر", "انخفاض", "مخاوف", "انهيار"];
-var NEWS_STATE = { mkt: "us", live: {} };
+var NEWS_STATE = { mkt: "us", live: {}, source: {} };
 function newsSentiment(title) {
   var t = " " + String(title).toLowerCase() + " ";
   var p = 0, n = 0;
@@ -829,8 +834,8 @@ function renderNews() {
   var en = /[?&]lang=en/.test(location.search) || (!/[?&]lang=ar/.test(location.search) && (function(){try{return localStorage.getItem("hvi-lang")==="en"}catch(e){return false}})());
   var built = window.NEWS_SNAPSHOT ? String(window.NEWS_SNAPSHOT.builtAt).replace(/\s*—.*$/, "") : "—";
   if (status) status.textContent = got.live
-    ? (en ? "Live fetch from GDELT — last fetch: " + (NEWS_STATE.fetchedAt || "now") + " · newest first."
-          : "جلب حي من GDELT — آخر جلب: " + (NEWS_STATE.fetchedAt || "الآن") + " · الأحدث أولًا.")
+    ? (en ? "Live fetch from " + (NEWS_STATE.source[mkt] || "GDELT") + " — last fetch: " + (NEWS_STATE.fetchedAt || "now") + " · newest first."
+          : "جلب حي من " + (NEWS_STATE.source[mkt] || "GDELT") + " — آخر جلب: " + (NEWS_STATE.fetchedAt || "الآن") + " · الأحدث أولًا.")
     : (en ? "Saved snapshot — collected on " + built + " · not a live broadcast (a live fetch is attempted when opening the section)."
           : "لقطة محفوظة — جُمعت بتاريخ " + (window.NEWS_SNAPSHOT ? window.NEWS_SNAPSHOT.builtAt : "—") + " · ليست بثًا حيًا (يُحاول جلب حي عند فتح القسم).");
   if (!got.items.length) {
@@ -851,6 +856,48 @@ function newsTab(m) {
   renderNews();
   newsLive(m);
 }
+/* سلسلة احتياط RSS بعد GDELT — فقط ما ثبت سماحه بـCORS من المتصفح (اختُبر 2026-12-29 بطلب Origin):
+   أمريكا CNBC + MarketWatch (Access-Control-Allow-Origin: *)، السعودية Saudi Gazette (*).
+   مستبعد بتوثيق لعدم إرسال ترويسة CORS (المتصفح يحجبه): Investing.com، الوطن، أخبار24، Arab News،
+   جريدة البورصة، Daily News Egypt، Cointelegraph — فمصر والكريبتو يبقيان GDELT ثم اللقطة المؤرخة. */
+var NEWS_RSS = {
+  us: [["CNBC", "https://www.cnbc.com/id/20910258/device/rss/rss.html"],
+       ["MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories"]],
+  sa: [["Saudi Gazette", "https://saudigazette.com.sa/rssFeed/31"]],
+  eg: [], crypto: []
+};
+function newsRssFallback(m) {
+  var feeds = NEWS_RSS[m] || [];
+  if (!feeds.length || typeof DOMParser !== "function") return;
+  var filt = NEWS_FILTER[m];
+  Promise.all(feeds.map(function (f) {
+    return fetch(f[1]).then(function (r) { if (!r.ok) throw new Error("http"); return r.text(); })
+      .then(function (xml) {
+        var doc = new DOMParser().parseFromString(xml, "text/xml");
+        var nodes = doc.querySelectorAll("item"), out = [];
+        for (var i = 0; i < nodes.length; i++) {
+          var g = function (tag) { var e = nodes[i].querySelector(tag); return e ? e.textContent.trim() : ""; };
+          var title = g("title"), link = g("link"), pub = g("pubDate");
+          var low = title.toLowerCase();
+          if (!title || !link) continue;
+          if (!filt.some(function (k) { return low.indexOf(k) >= 0; })) continue;
+          var ts = Date.parse(pub);
+          out.push({ t: title, s: f[0], u: link, d: isNaN(ts) ? pub : new Date(ts).toISOString() });
+        }
+        return out;
+      }).catch(function () { return []; });
+  })).then(function (lists) {
+    var items = [].concat.apply([], lists);
+    items.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+    items = items.slice(0, 8);
+    if (items.length && !NEWS_STATE.live[m]) {
+      NEWS_STATE.live[m] = items;
+      NEWS_STATE.source[m] = feeds.map(function (f) { return f[0]; }).join(" + ") + " RSS";
+      NEWS_STATE.fetchedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (NEWS_STATE.mkt === m) renderNews();
+    }
+  }).catch(function () { /* تبقى اللقطة المحفوظة كما هي موسومة */ });
+}
 function newsLive(m) {
   if (NEWS_STATE.live[m] || typeof fetch !== "function") return;
   var url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" + encodeURIComponent(NEWS_QUERIES[m]) +
@@ -863,9 +910,11 @@ function newsLive(m) {
         var t = String(a.title || "").toLowerCase();
         return filt.some(function (k) { return t.indexOf(k) >= 0; });
       }).slice(0, 8).map(function (a) { return { t: a.title, s: a.domain, u: a.url, d: a.seendate }; });
-      items.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); }); if (items.length) { NEWS_STATE.live[m] = items; NEWS_STATE.fetchedAt = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); if (NEWS_STATE.mkt === m) renderNews(); }
+      items.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+      if (items.length) { NEWS_STATE.live[m] = items; NEWS_STATE.source[m] = "GDELT"; NEWS_STATE.fetchedAt = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); if (NEWS_STATE.mkt === m) renderNews(); }
+      else newsRssFallback(m);
     })
-    .catch(function () { /* يبقى العرض على اللقطة المحفوظة كما هو موسوم */ });
+    .catch(function () { newsRssFallback(m); });
 }
 renderNews();
 newsLive("us");
@@ -1335,3 +1384,256 @@ i.addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefa
    });}
  });
 })();
+
+/* ===== أسعار أقرب للحي + نتائج ورقية حقيقية (2026-12-29) =====
+   اختبار CORS فعلي من بيئة العمل 2026-12-29 (طلبات Origin: https://example.github.io):
+   - CNBC Quote العام: 200 + Access-Control-Allow-Origin: * — أمريكا (أسهم/HLAL/SPUS/.SPX/.IXIC)
+     ومصر (رموز .CA الأربعون + EGX30) بأسعار ووقت آخر تداول. السعودية غير موجودة فيه (code≠0 لكل الصيغ).
+   - Binance data-api.binance.vision: 200 + ACAO * (api.binance.com رد 451 من موقع بيئة العمل بلا ACAO).
+   - CoinGecko العام: 200 + ACAO * — احتياط الكريبتو بعد Binance.
+   - Stooq CSV: مهلة قراءة متكررة من بيئة العمل — لم يثبت، فلم يُعتمد. Yahoo Chart: 200 بلا ACAO — محجوب متصفحيًا.
+   - TradingView scanner للسعودية: مهلة + preflight لا يسمح Content-Type — لم يُعتمد.
+   كلها مصادر عامة غير رسمية للبحث والمحاكاة الورقية فقط — ليست بيانات مرخّصة للبيع ولا بثًا لحظيًا مضمونًا؛
+   عند فشل الجلب يبقى عرض اللقطة المؤرخة كما هو موسومًا. السعودية تبقى لقطة موسومة لعدم ثبوت مصدر CORS لها. */
+(function () {
+  var en = /[?&]lang=en/.test(location.search) ||
+    (!/[?&]lang=ar/.test(location.search) && (function () { try { return localStorage.getItem("hvi-lang") === "en"; } catch (e) { return false; } })());
+  function L(ar, enTxt) { return en ? enTxt : ar; }
+  function esc2(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmt2(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function nowTime() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+
+  /* ---------- CNBC: شريط الأسعار + بطاقات الأسواق + الرادار ---------- */
+  var CNBC_MAP = { "^GSPC": ".SPX", "^IXIC": ".IXIC", "^CASE30": "EGX30" };
+  function cnbcSymbol(sym, market) {
+    if (CNBC_MAP[sym]) return CNBC_MAP[sym];
+    if (market === "US") return sym;
+    if (market === "EG") return sym + ".CA";
+    return null; /* السعودية: لا مصدر CORS مثبت — تبقى اللقطة */
+  }
+  function cnbcFetch(symbols) {
+    var url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" +
+      encodeURIComponent(symbols.join("|")) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json";
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (j) {
+        var out = {};
+        ((j.FormattedQuoteResult || {}).FormattedQuote || []).forEach(function (q) {
+          if (q.code === 0 && q.last != null) {
+            out[q.symbol] = {
+              price: parseFloat(String(q.last).replace(/,/g, "")),
+              chgPct: parseFloat(String(q.change_pct || "0").replace(/[+%]/g, "")),
+              prevClose: parseFloat(String(q.previous_day_closing || "").replace(/,/g, "")),
+              currency: q.currencyCode || "", time: q.last_time || ""
+            };
+          }
+        });
+        return out;
+      });
+  }
+  var snap = window.MARKET_SNAPSHOT;
+  if (snap && snap.quotes && typeof fetch === "function") {
+    var wanted = [], byCnbc = {};
+    snap.quotes.forEach(function (q) {
+      var cs = cnbcSymbol(q.symbol, q.market === "INDEX" ? (q.symbol === "^CASE30" ? "EG" : "US") : q.market);
+      if (cs) { wanted.push(cs); byCnbc[cs] = q; }
+    });
+    /* رموز مصر في الرادار (ليست في لقطة الشريط) تُجلب معها لعرض سعرها في بطاقات الرادار */
+    var radarEg = [];
+    if (typeof RADAR_SNAPSHOT !== "undefined") {
+      RADAR_SNAPSHOT.items.forEach(function (it) { if (it.market === "EG") radarEg.push(it.symbol + ".CA"); });
+    }
+    cnbcFetch(wanted.concat(radarEg)).then(function (quotes) {
+      window.__cnbcQuotes = quotes;
+      var got = wanted.filter(function (s) { return quotes[s]; });
+      if (!got.length) return; /* تبقى اللقطة المؤرخة كما هي */
+      var latest = got.map(function (s) { return quotes[s].time; }).sort().pop() || "";
+      var tape = document.getElementById("tickerTape"), meta = document.getElementById("tapeMeta");
+      if (tape) {
+        var html = "";
+        snap.quotes.forEach(function (q) {
+          var cs = cnbcSymbol(q.symbol, q.market === "INDEX" ? (q.symbol === "^CASE30" ? "EG" : "US") : q.market);
+          var live = cs && quotes[cs];
+          var price = live ? live.price : q.price;
+          var chg = live ? live.chgPct : (q.prevClose ? (q.price - q.prevClose) / q.prevClose * 100 : 0);
+          html += '<span class="tick"><b>' + esc2(q.symbol) + "</b> " + fmt2(price) + " " + esc2(q.currency) +
+            ' <span class="' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%</span>" +
+            (live ? "" : ' <span class="small">(' + L("لقطة", "snapshot") + ")</span>") + "</span>";
+        });
+        tape.innerHTML = html + html;
+      }
+      if (meta) meta.textContent = L(
+        "أمريكا ومصر: جلب من CNBC Quote العام (غير رسمي — بحث/محاكاة ورقية فقط، قد يكون مؤجلًا وليس بيانات مرخّصة للبيع) · آخر جلب: " + nowTime() + " · وقت آخر سعر من المصدر: " + latest + " · السعودية: لقطة مؤرخة " + snap.fetchedAtISO + " (لا مصدر CORS مثبت لها بعد). عند تعذر الجلب تعود اللقطة كاملة.",
+        "US & Egypt: fetched from the public CNBC Quote service (unofficial — research/paper simulation only, may be delayed, not licensed data for sale) · last fetch: " + nowTime() + " · latest source quote time: " + latest + " · Saudi Arabia: dated snapshot " + snap.fetchedAtISO + " (no proven CORS source yet). If fetching fails, the full snapshot returns.");
+      [["us", ".SPX", "USD"], ["eg", "EGX30", "EGP"]].forEach(function (c) {
+        var card = document.querySelector(".mkt." + c[0]), q = quotes[c[1]];
+        if (!card || !q) return;
+        var idx = card.querySelector(".idx"), chgEl = card.querySelector(".chg"), st = card.querySelector(".st");
+        if (idx) idx.textContent = fmt2(q.price);
+        if (chgEl) {
+          chgEl.className = "chg " + (q.chgPct >= 0 ? "up" : "down");
+          chgEl.textContent = (q.chgPct >= 0 ? "+" : "") + q.chgPct.toFixed(2) + "% " +
+            L("عن إغلاق سابق", "vs previous close") + " " + fmt2(q.prevClose) + " " + c[2];
+        }
+        if (st) st.textContent = L(
+          "جلب CNBC العام (غير رسمي، بحثي/ورقي، قد يكون مؤجلًا) — وقت سعر المصدر: " + q.time + " · آخر جلب: " + nowTime(),
+          "Public CNBC fetch (unofficial, research/paper, may be delayed) — source quote time: " + q.time + " · last fetch: " + nowTime());
+      });
+      injectRadarPrices(quotes);
+    }).catch(function () { /* فشل الجلب: تبقى اللقطة المؤرخة موسومة كما هي */ });
+  }
+  function injectRadarPrices(quotes) {
+    quotes = quotes || window.__cnbcQuotes;
+    if (!quotes) return;
+    var rows = document.querySelectorAll(".radar-row");
+    var market = document.body.getAttribute("data-radar-market");
+    rows.forEach(function (row) {
+      if (row.querySelector(".radar-live-price")) return;
+      var symEl = row.querySelector(".sym");
+      if (!symEl) return;
+      var sym = symEl.textContent.trim();
+      var mkt = market;
+      if (!mkt) {
+        var d = row.closest("details"), sum = d ? d.querySelector("summary").textContent : "";
+        mkt = /السعودية|Saudi/.test(sum) ? "SA" : /مصر|Egypt/.test(sum) ? "EG" : "US";
+      }
+      var span = document.createElement("span");
+      span.className = "radar-live-price small";
+      if (mkt === "SA") {
+        span.textContent = " · " + L("السعر: لقطة مؤرخة (لا مصدر CORS مثبت للسعودية)", "Price: dated snapshot (no proven CORS source for Saudi Arabia)");
+        row.appendChild(span); return;
+      }
+      var q = quotes[mkt === "EG" ? sym + ".CA" : sym];
+      if (!q) return;
+      span.innerHTML = " · <b>" + fmt2(q.price) + " " + esc2(q.currency) + '</b> <span class="' +
+        (q.chgPct >= 0 ? "up" : "down") + '">' + (q.chgPct >= 0 ? "+" : "") + q.chgPct.toFixed(2) + "%</span> (" +
+        L("CNBC عام، وقت المصدر ", "public CNBC, source time ") + esc2(q.time) + ")";
+      row.appendChild(span);
+    });
+  }
+  if (typeof MutationObserver === "function") {
+    ["radarMarkets", "radarWatched"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) new MutationObserver(function () { injectRadarPrices(); }).observe(el, { childList: true });
+    });
+  }
+
+  /* ---------- الكريبتو: CoinGecko احتياطًا بعد Binance ---------- */
+  if (typeof fetch === "function" && document.getElementById("cryptoRows")) {
+    var cgTried = false;
+    function cgFallback() {
+      if (cgTried) return; cgTried = true;
+      var ids = "bitcoin,ethereum,binancecoin,solana,ripple,cardano,dogecoin,chainlink";
+      fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ids + "&order=market_cap_desc")
+        .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+        .then(function (arr) {
+          if (!arr || !arr.length || typeof cryptoRender !== "function") return;
+          var rows = arr.map(function (c) {
+            return { name: c.name + " " + String(c.symbol || "").toUpperCase(), price: c.current_price,
+              chg: c.price_change_percentage_24h, high: c.high_24h, low: c.low_24h, qv: c.total_volume };
+          });
+          cryptoRender(rows, L("جلب من CoinGecko العام (احتياط بعد تعذر Binance — قد يكون مؤجلًا، مراقبة فقط) — آخر جلب: ",
+            "Fetched from public CoinGecko (fallback after Binance failed — may be delayed, monitoring only) — last fetch: ") + nowTime());
+        }).catch(function () { /* تبقى لقطة Binance المؤرخة */ });
+    }
+    /* لحظة سقوط Binance للقطة هي زناد الاحتياط، مع فحص دوري احتياطي إن سبق السقوطُ هذا الكود */
+    if (typeof cryptoSnapshot === "function") {
+      var origSnap = cryptoSnapshot;
+      cryptoSnapshot = function () { origSnap(); cgFallback(); };
+    }
+    var cgPolls = 0;
+    var cgTimer = setInterval(function () {
+      cgPolls++;
+      var st = document.getElementById("cryptoStamp");
+      if (!st || cgTried || cgPolls > 40) { clearInterval(cgTimer); return; }
+      if (st.textContent.indexOf("لقطة بناء") >= 0 || st.textContent.indexOf("غير متاح") >= 0 ||
+          st.textContent.indexOf("Saved build snapshot") >= 0) { clearInterval(cgTimer); cgFallback(); }
+    }, 700);
+  }
+
+  /* ---------- لوحات الصفحات: نتائج ورقية حقيقية مؤرخة + تطهير منشور ---------- */
+  var page = (location.pathname.split("/").pop() || "").toLowerCase();
+  function panel(secId, html) {
+    var sec = document.getElementById(secId);
+    if (!sec) return null;
+    var div = document.createElement("div");
+    div.className = "result info"; div.style.marginTop = "10px"; div.innerHTML = html;
+    sec.appendChild(div); return div;
+  }
+  var PAPER = {
+    asOf: "2026-12-29",
+    us: { equity: 100297.97, cash: 53328.92, realized: 452.26, sessions: 89, lastAt: "2026-12-29 10:52 UTC",
+      holdings: [["AMZN", 43, 274.21, 274.04], ["META", 16, 736.89, 729.11], ["WMT", 96, 124.71, 124.33], ["COST", 11, 1051.81, 1053.08]] },
+    sa: { equity: 100000, sessions: 36, lastAt: "2026-12-29 06:29 UTC", noteAr: "بلا مراكز — نظام تاسي هابط (9749.17 تحت متوسط 200 يوم 10705.14، إغلاق 2026-12-28) فالمحرك خارج السوق حفظًا لرأس المال",
+      noteEn: "No positions — TASI regime is bearish (9,749.17 below its 200-day average 10,705.14, close 2026-12-28), so the engine stays out to preserve capital" },
+    eg: { equity: 100000, sessions: 35, lastAt: "2026-12-29 06:30 UTC", noteAr: "بلا مراكز حاليًا", noteEn: "No current positions" },
+    funds: { equity: 100000, sessions: 12, lastAt: "2026-12-29", noteAr: "بلا مراكز حاليًا", noteEn: "No current positions" }
+  };
+  function paperHtml() {
+    var h = PAPER.us.holdings.map(function (x) {
+      return "<li>" + x[0] + ": " + x[1] + " × " + L("متوسط تكلفة", "avg cost") + " " + fmt2(x[2]) + " · " +
+        L("آخر سعر في اللقطة", "last snapshot price") + " " + fmt2(x[3]) + " USD</li>";
+    }).join("");
+    return "<b>" + L("نتائج المحرك الورقي الحقيقية عندنا — لقطة حالة مؤرخة " + PAPER.asOf + " (مال افتراضي 100,000 لكل محفظة، لا مال حقيقي ولا وعد بربح)",
+      "Our real paper-engine results — dated state snapshot " + PAPER.asOf + " (virtual 100,000 per portfolio, no real money, no profit promise)") + "</b><ul>" +
+      "<li>" + L("أمريكا", "US") + ": " + fmt2(PAPER.us.equity) + " USD (" + (PAPER.us.equity >= 100000 ? "+" : "") +
+        ((PAPER.us.equity - 100000) / 1000).toFixed(2) + "%) · " + L("كاش", "cash") + " " + fmt2(PAPER.us.cash) +
+        " · " + L("محقق", "realised") + " " + fmt2(PAPER.us.realized) + " · " + PAPER.us.sessions + " " + L("جلسة، آخرها", "sessions, last") + " " + PAPER.us.lastAt + "<ul>" + h + "</ul></li>" +
+      "<li>" + L("السعودية", "Saudi Arabia") + ": " + fmt2(PAPER.sa.equity) + " SAR · " + PAPER.sa.sessions + " " + L("جلسة، آخرها", "sessions, last") + " " + PAPER.sa.lastAt + " — " + L(PAPER.sa.noteAr, PAPER.sa.noteEn) + "</li>" +
+      "<li>" + L("مصر", "Egypt") + ": " + fmt2(PAPER.eg.equity) + " EGP · " + PAPER.eg.sessions + " " + L("جلسة، آخرها", "sessions, last") + " " + PAPER.eg.lastAt + " — " + L(PAPER.eg.noteAr, PAPER.eg.noteEn) + "</li>" +
+      "<li>" + L("الصناديق الشرعية", "Shariah funds") + ": " + fmt2(PAPER.funds.equity) + " · " + PAPER.funds.sessions + " " + L("جلسة", "sessions") + " — " + L(PAPER.funds.noteAr, PAPER.funds.noteEn) + "</li></ul>" +
+      '<span class="small">' + L("هذه نتائج محركَنا الورقي الفعلية كما سجّلتها ملفات حالته بتاريخها — تُعرض ربحًا أو خسارة كما هي، ولا تعني أداءً مستقبليًا. المحاكاة الاصطناعية بالأسفل منفصلة عنها وموسومة.",
+        "These are our actual paper-engine results as recorded in its state files on that date — shown profit or loss as-is, implying no future performance. The synthetic simulation below is separate and labelled.") + "</span>";
+  }
+  if (page === "auto.html") panel("sec-auto", paperHtml());
+  if (page === "demo.html") {
+    var sec = document.getElementById("sec-demo");
+    if (sec) {
+      var p = sec.querySelector("p.small");
+      if (p) p.innerHTML = L(
+        "شركات حقيقية بنسب فرزها الموثقة من SEC EDGAR (لقطة رادار 2026-12-13) — <span class='demo-tag'>المبالغ مُطبَّعة لتظهر النسب الحقيقية في النموذج؛ ورقي/تعليمي فقط</span>.",
+        "Real companies with their documented SEC EDGAR screening ratios (radar snapshot 2026-12-13) — <span class='demo-tag'>amounts normalised so the real ratios show in the form; paper/educational only</span>.");
+      var btn = sec.querySelector("button.demo");
+      if (btn) btn.textContent = L("تشغيل Demo بنسب NVIDIA الحقيقية", "Run Demo with NVIDIA's real ratios");
+    }
+    panel("sec-demo", paperHtml());
+  }
+  if (page === "news.html") {
+    panel("sec-news", '<span class="small">' + L(
+      "سلسلة الجلب: GDELT أولًا، ثم خلاصات RSS المسموح بها متصفحيًا (CNBC + MarketWatch لأمريكا، Saudi Gazette للسعودية — ثبت سماحها بـCORS في اختبار 2026-12-29)، ثم اللقطة المحفوظة المؤرخة. خلاصات Investing.com والوطن وأخبار24 وArab News والبورصة وDaily News Egypt وCointelegraph لا ترسل ترويسة CORS فيحجبها المتصفح، فاستُبعدت من الجلب المباشر وتدخل عناوينها عبر لقطاتنا المؤرخة فقط.",
+      "Fetch chain: GDELT first, then browser-permitted RSS feeds (CNBC + MarketWatch for the US, Saudi Gazette for Saudi Arabia — CORS verified 2026-12-29), then the dated saved snapshot. Investing.com, Al Watan, Akhbar24, Arab News, Al Borsa, Daily News Egypt and Cointelegraph send no CORS header, so browsers block them; they are excluded from direct fetching and their headlines enter only via our dated snapshots.") + "</span>");
+  }
+  if (page === "purify.html") {
+    var SA_PUR = [
+      ["1211", "معادن", "Maaden", 0.21], ["2010", "سابك", "SABIC", 0.39],
+      ["2020", "سابك للمغذيات الزراعية", "SABIC Agri-Nutrients", 0.02], ["2222", "أرامكو السعودية (تطهير احتياطي)", "Saudi Aramco (precautionary)", 0.05],
+      ["2280", "المراعي", "Almarai", 0.02], ["4002", "المواساة", "Mouwasat", 0.14],
+      ["5110", "السعودية للطاقة", "Saudi Electricity", 0.04], ["7010", "الاتصالات السعودية stc", "stc", 0.03]
+    ];
+    var opts = SA_PUR.map(function (x, i) {
+      return '<option value="' + i + '">' + x[0] + " — " + esc2(en ? x[2] : x[1]) + " · " + x[3].toFixed(2) + " SAR/" + L("سهم سنويًا", "share/year") + "</option>";
+    }).join("");
+    var div = panel("sec-purify",
+      "<b>" + L("مبالغ التطهير السعودية المنشورة لكل سهم — احسب مباشرة", "Published Saudi purification amounts per share — calculate directly") + "</b>" +
+      '<div class="grid"><div><label>' + L("السهم (المبلغ المنشور)", "Share (published amount)") + '</label><select id="purSaSym">' + opts + "</select></div>" +
+      "<div><label>" + L("عدد أسهمك", "Your shares") + '</label><input id="purSaShares" type="number" min="0" step="1"></div></div>' +
+      '<button type="button" id="purSaBtn">' + L("احسب بالمبلغ المنشور", "Calculate with the published amount") + "</button>" +
+      '<div id="purSaOut" class="small" style="margin-top:8px"></div>' +
+      '<p class="small">' + L(
+        "المصدر: مركز المقاصد — دراسة القوائم المالية 2025 (إشراف د. محمد بن سعود العصيمي)، منشورة 2026-10-22؛ المبلغ سنوي لكل سهم بالريال كما نشرته الدراسة. مصرف الراجحي (1120) لا مبلغ منشورًا للمساهم (تنقية داخلية بهيئته الشرعية، قائمة الراجحي المالية ربع ثالث 2026) والبنك الأهلي (1180) خارج الدراسة — فلا رقم لهما عندنا. مصر: مؤشر EGX33 Shariah (مراجعة سبتمبر 2026) لا ينشر مبلغ تطهير رسميًا، فيبقى فارغًا ولا نخترع رقمًا — استخدم الصيغتين بالأعلى ببيانات موثقة إن توفرت.",
+        "Source: Al-Maqasid Center — 2025 financial-statements study (supervised by Dr. Mohammed bin Saud Al-Osaimi), published 2026-10-22; annual amount per share in SAR as published. Al Rajhi Bank (1120) has no published per-shareholder amount (internal purification by its Shariah board; Al Rajhi Capital Q3 2026 list) and Saudi National Bank (1180) is outside the study — so we show no figure for them. Egypt: the EGX33 Shariah index (September 2026 review) publishes no official purification amount, so it stays blank and we invent none — use the two formulas above with documented inputs if available.") + "</p>");
+    if (div) {
+      div.querySelector("#purSaBtn").addEventListener("click", function () {
+        var x = SA_PUR[Number(div.querySelector("#purSaSym").value)];
+        var n = Number(div.querySelector("#purSaShares").value);
+        var out = div.querySelector("#purSaOut");
+        if (!x || !(n > 0)) { out.textContent = L("أدخل عدد أسهم أكبر من صفر.", "Enter a share count above zero."); return; }
+        out.innerHTML = "<b>" + x[0] + " " + esc2(en ? x[2] : x[1]) + "</b>: " + x[3].toFixed(2) + " × " + n +
+          " = <b>" + fmt2(x[3] * n) + " SAR</b> " + L("سنويًا (مبلغ المقاصد المنشور 2026-10-22). يُخرج صدقةً بلا نية ثواب التبرع المعتاد.",
+            "per year (Al-Maqasid published amount, 2026-10-22). Given as charity without the usual donation-reward intention.");
+      });
+    }
+  }
+})();
+
+/* عدّاد الزيارات لصفحات المنصة: analytics.js مرة واحدة (حارس داخلي يمنع التكرار) */
+(function(){if(window.__taharriAnalyticsLoaded)return;var s=document.createElement("script");s.defer=true;s.src="analytics.js";document.head.appendChild(s);})();

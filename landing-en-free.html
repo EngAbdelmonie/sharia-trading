@@ -295,7 +295,7 @@ img,svg,table,video{max-width:100%}
   </section>
 <section id="waitlist">
     <h2>Waitlist</h2>
-    <p class="sub">Register your interest for real via WhatsApp to be the first to hear about the launch. The form below is local to your device only and is not sent to any party.</p>
+    <p class="sub">Register your interest to be the first to hear about the launch, with the form below or via WhatsApp.</p>
     <form class="wait" id="waitForm" novalidate>
       <label for="wName">Name</label>
       <input id="wName" name="name" type="text" autocomplete="name" placeholder="Your good name">
@@ -314,11 +314,14 @@ img,svg,table,video{max-width:100%}
         <option value="paper">Paper portfolio and training</option>
         <option value="all">The whole tool</option>
       </select>
-      <button class="cta" type="submit">Register my interest</button>
-      <p class="privacy">In this preview your registration is saved on your device only and does not leave it. At the official launch the full privacy policy will be announced before any data is collected.</p>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="wConsent" type="checkbox" required style="width:auto;margin-top:4px"> I agree to store my email, name (optional), market and interest only to notify me about the launch.</label>
+      <input id="wWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="cta" type="submit" id="wSubmit">Register my interest</button>
+      <p class="privacy" id="wErr" role="alert" style="display:none;color:#c0392b;font-weight:700"></p>
+      <p class="privacy">What we collect: your email address, your name if you enter it, your market, interest, page language and source, and the registration date. Why: only to notify you about the Taharri Trading launch; it is never sold or shared with any third party for marketing. Stored on a Cloudflare server (the Taharri Trading waitlist). To delete your data at any time, message us on WhatsApp using the button below and ask for deletion; we will permanently delete your record.</p>
     </form>
     <p class="privacy"><a class="cta" href="https://wa.me/201156307605?text=I%20came%20from%20the%20Taharri%20Trading%20waitlist%20page%20and%20want%20to%20hear%20about%20the%20launch%20first" target="_blank" rel="noopener">Register your interest for real via WhatsApp</a></p>
-    <div id="waitOk" role="status">Your interest has been registered on this device ✓ — thank you for your trust; we will announce the launch here first.</div>
+    <div id="waitOk" role="status">Your interest has been registered on the waitlist ✓ — thank you for your trust; we will notify you at launch.</div>
   </section>
 <p><a href="landing-en.html">← Introduction page — all sections</a></p>
 </main>
@@ -351,23 +354,26 @@ img,svg,table,video{max-width:100%}
   if(btn){ btn.addEventListener('click', function(){ apply(current()==='light' ? 'dark' : 'light'); }); }
   paint();
 })();
-/* Waitlist in the preview: local saving on the device only — with no external sending at all */
+/* Server waitlist: POST to the Cloudflare worker; on network failure an honest message + WhatsApp */
 (function(){
   var form=document.getElementById('waitForm');
   if(!form) return;
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var email=document.getElementById('wEmail').value.trim();
+    var errBox=document.getElementById('wErr');
+    function showErr(msg){ errBox.textContent=msg; errBox.style.display='block'; }
+    errBox.style.display='none';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ document.getElementById('wEmail').focus(); return; }
-    try{
-      var list=JSON.parse(localStorage.getItem('stt:waitlist')||'[]');
-      list.push({name:document.getElementById('wName').value.trim(),email:email,
-        market:document.getElementById('wMarket').value,interest:document.getElementById('wInterest').value,
-        at:new Date().toISOString()});
-      localStorage.setItem('stt:waitlist',JSON.stringify(list));
-    }catch(err){}
-    form.style.display='none';
-    document.getElementById('waitOk').style.display='block';
+    if(!document.getElementById('wConsent').checked){ showErr('Please agree to storing your data to notify you about the launch, or register via WhatsApp.'); return; }
+    var btn=document.getElementById('wSubmit'); btn.disabled=true; var oldText=btn.textContent; btn.textContent='Registering…';
+    fetch('https://taharri-waitlist.abdelmoniemdarwish2020.workers.dev/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      email:email,name:document.getElementById('wName').value.trim(),
+      market:document.getElementById('wMarket').value,interest:document.getElementById('wInterest').value,
+      source:'landing-en-free',lang:'en',consent:true,website:document.getElementById('wWebsite').value
+    })}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(){ form.style.display='none'; document.getElementById('waitOk').style.display='block'; })
+    .catch(function(){ btn.disabled=false; btn.textContent=oldText; showErr('Your registration could not be sent right now and nothing was saved. Please try again or register via the WhatsApp button below.'); });
   });
 })();
 </script>

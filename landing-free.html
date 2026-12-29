@@ -295,7 +295,7 @@ img,svg,table,video{max-width:100%}
   </section>
 <section id="waitlist">
     <h2>قائمة الانتظار</h2>
-    <p class="sub">سجّل اهتمامك فعليًا عبر واتساب ليصلك خبر الإطلاق أولًا. النموذج بالأسفل محلي على جهازك فقط ولا يُرسل لأي جهة.</p>
+    <p class="sub">سجّل اهتمامك ليصلك خبر الإطلاق أولًا، بالنموذج بالأسفل أو عبر واتساب.</p>
     <form class="wait" id="waitForm" novalidate>
       <label for="wName">الاسم</label>
       <input id="wName" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
@@ -314,11 +314,14 @@ img,svg,table,video{max-width:100%}
         <option value="paper">المحفظة الورقية والتدريب</option>
         <option value="all">كل الأداة</option>
       </select>
-      <button class="cta" type="submit">سجّل اهتمامي</button>
-      <p class="privacy">في هذه المعاينة يُحفظ تسجيلك على جهازك فقط ولا يغادره. عند الإطلاق الرسمي ستُعلن سياسة الخصوصية كاملة قبل جمع أي بيانات.</p>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="wConsent" type="checkbox" required style="width:auto;margin-top:4px"> أوافق على حفظ بريدي واسمي (اختياري) وسوقي واهتمامي لإخباري بالإطلاق فقط.</label>
+      <input id="wWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="cta" type="submit" id="wSubmit">سجّل اهتمامي</button>
+      <p class="privacy" id="wErr" role="alert" style="display:none;color:#c0392b;font-weight:700"></p>
+      <p class="privacy">ما يُجمع: بريدك الإلكتروني، واسمك إن كتبته، وسوقك واهتمامك ولغة الصفحة ومصدرها، وتاريخ التسجيل. لماذا: لإخبارك بإطلاق تحرّي تريدنج فقط، ولا يُباع ولا يُشارك مع أي طرف ثالث للتسويق. الحفظ على خادم Cloudflare (قائمة انتظار تحرّي تريدنج). لحذف بياناتك في أي وقت راسلنا واتساب من الزر بالأسفل واطلب الحذف، وسنحذف سجلك نهائيًا.</p>
     </form>
     <p class="privacy"><a class="cta" href="https://wa.me/201156307605?text=%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1%20%D8%AA%D8%AD%D8%B1%D9%91%D9%8A%20%D8%AA%D8%B1%D9%8A%D8%AF%D9%86%D8%AC%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AE%D8%A8%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20%D8%A3%D9%88%D9%84%D9%8B%D8%A7" target="_blank" rel="noopener">سجّل اهتمامك فعليًا عبر واتساب</a></p>
-    <div id="waitOk" role="status">تم تسجيل اهتمامك على هذا الجهاز ✓ — شكرًا لثقتك، وسنعلن الإطلاق هنا أولًا.</div>
+    <div id="waitOk" role="status">تم تسجيل اهتمامك في قائمة الانتظار ✓ — شكرًا لثقتك، وسنخبرك عند الإطلاق.</div>
   </section>
 <p><a href="landing.html">← صفحة التعريف — كل الأقسام</a></p>
 </main>
@@ -351,23 +354,26 @@ img,svg,table,video{max-width:100%}
   if(btn){ btn.addEventListener('click', function(){ apply(current()==='light' ? 'dark' : 'light'); }); }
   paint();
 })();
-/* قائمة الانتظار في المعاينة: حفظ محلي على الجهاز فقط — بلا أي إرسال خارجي */
+/* قائمة انتظار خادمية: POST لعامل Cloudflare، وعند فشل الشبكة رسالة صادقة + واتساب */
 (function(){
   var form=document.getElementById('waitForm');
   if(!form) return;
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var email=document.getElementById('wEmail').value.trim();
+    var errBox=document.getElementById('wErr');
+    function showErr(msg){ errBox.textContent=msg; errBox.style.display='block'; }
+    errBox.style.display='none';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ document.getElementById('wEmail').focus(); return; }
-    try{
-      var list=JSON.parse(localStorage.getItem('stt:waitlist')||'[]');
-      list.push({name:document.getElementById('wName').value.trim(),email:email,
-        market:document.getElementById('wMarket').value,interest:document.getElementById('wInterest').value,
-        at:new Date().toISOString()});
-      localStorage.setItem('stt:waitlist',JSON.stringify(list));
-    }catch(err){}
-    form.style.display='none';
-    document.getElementById('waitOk').style.display='block';
+    if(!document.getElementById('wConsent').checked){ showErr('من فضلك وافق على حفظ بياناتك لإخبارك بالإطلاق، أو سجّل عبر واتساب.'); return; }
+    var btn=document.getElementById('wSubmit'); btn.disabled=true; var oldText=btn.textContent; btn.textContent='جارٍ التسجيل…';
+    fetch('https://taharri-waitlist.abdelmoniemdarwish2020.workers.dev/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      email:email,name:document.getElementById('wName').value.trim(),
+      market:document.getElementById('wMarket').value,interest:document.getElementById('wInterest').value,
+      source:'landing-free',lang:'ar',consent:true,website:document.getElementById('wWebsite').value
+    })}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(){ form.style.display='none'; document.getElementById('waitOk').style.display='block'; })
+    .catch(function(){ btn.disabled=false; btn.textContent=oldText; showErr('تعذّر إرسال التسجيل الآن، ولم يُحفظ شيء. جرّب مرة أخرى أو سجّل عبر زر واتساب بالأسفل.'); });
   });
 })();
 </script>
