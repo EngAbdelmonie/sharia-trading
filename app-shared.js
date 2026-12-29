@@ -826,18 +826,22 @@ function renderNews() {
   var got = newsItems(mkt);
   var status = document.getElementById("newsStatus"), list = document.getElementById("newsList");
   if (!list) return;
+  var en = /[?&]lang=en/.test(location.search) || (!/[?&]lang=ar/.test(location.search) && (function(){try{return localStorage.getItem("hvi-lang")==="en"}catch(e){return false}})());
+  var built = window.NEWS_SNAPSHOT ? String(window.NEWS_SNAPSHOT.builtAt).replace(/\s*—.*$/, "") : "—";
   if (status) status.textContent = got.live
-    ? "جلب حي من GDELT — آخر جلب: " + (NEWS_STATE.fetchedAt || "الآن") + " · الأحدث أولًا."
-    : "لقطة محفوظة — جُمعت بتاريخ " + (window.NEWS_SNAPSHOT ? window.NEWS_SNAPSHOT.builtAt : "—") + " · ليست بثًا حيًا (يُحاول جلب حي عند فتح القسم).";
+    ? (en ? "Live fetch from GDELT — last fetch: " + (NEWS_STATE.fetchedAt || "now") + " · newest first."
+          : "جلب حي من GDELT — آخر جلب: " + (NEWS_STATE.fetchedAt || "الآن") + " · الأحدث أولًا.")
+    : (en ? "Saved snapshot — collected on " + built + " · not a live broadcast (a live fetch is attempted when opening the section)."
+          : "لقطة محفوظة — جُمعت بتاريخ " + (window.NEWS_SNAPSHOT ? window.NEWS_SNAPSHOT.builtAt : "—") + " · ليست بثًا حيًا (يُحاول جلب حي عند فتح القسم).");
   if (!got.items.length) {
-    list.innerHTML = '<div class="news-item">لا أخبار متاحة لهذا السوق في اللقطة الحالية — لم نملأ الفراغ بأي عنوان غير موثق. جرّب لاحقًا فقد ينجح الجلب الحي.</div>';
+    list.innerHTML = '<div class="news-item">' + (en ? "No news available for this market in the current snapshot — we do not fill the gap with any unverified headline. Try again later; the live fetch may succeed." : "لا أخبار متاحة لهذا السوق في اللقطة الحالية — لم نملأ الفراغ بأي عنوان غير موثق. جرّب لاحقًا فقد ينجح الجلب الحي.") + '</div>';
     return;
   }
   list.innerHTML = got.items.slice().sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); }).map(function (a) {
     var s = newsSentiment(a.t);
     return '<div class="news-item"><a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener noreferrer">' + esc(a.t) + '</a>' +
       '<div class="news-meta"><span>' + esc(a.s) + '</span><span>·</span><span>' + newsWhen(a.d) + '</span>' +
-      '<span class="news-tag ' + s[1] + '">' + s[0] + ' — تصنيف آلي مبدئي</span></div></div>';
+      '<span class="news-tag ' + s[1] + '">' + s[0] + (en ? ' — preliminary automated classification' : ' — تصنيف آلي مبدئي') + '</span></div></div>';
   }).join("");
 }
 function newsTab(m) {
