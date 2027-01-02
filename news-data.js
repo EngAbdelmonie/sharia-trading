@@ -3,59 +3,77 @@
    هذه لقطة بتاريخ جمعها — ليست بثًا حيًا؛ التطبيق يجلب حيًا عند فتح صفحة الأخبار ويعرض وقت الجلب،
    وهذه اللقطة احتياط صادق التاريخ عند تعذر الحي. */
 window.NEWS_SNAPSHOT = {
- "builtAt": "2027-01-01 05:40 UTC — من Google News RSS",
+ "builtAt": "2027-01-02 05:39 UTC — من Google News RSS",
  "markets": {
   "us": [
    {
-    "t": "Nasdaq, Dow Jones, S&P 500 Fall for Fourth Session as Wall Street Ends 2026 Lower; 3 Factors Behind the Sell-Off - Kotak Neo",
-    "s": "Kotak Neo",
-    "u": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOMFlGTjdjV0t2TDFQc3hfc3J3Z1pZbHV5NFhaWXo0eEVQb1dKYWk0eWMzTl8yNE5acjVfX0R4d213aHNaQ29TNXNTbDJwaGVmNU5OMTZrMGNvNlJZZVd3SDdqYlZheUpLRFpwTWNGS1h2d1kyVFItcDRPd19XbUx4ZVVuaFRad0RpZmg3MTA2MDUwTE1lYWJtTzFacS1lcFRGNGx6SzFBcFByZFBGN1JRYU9kemVUTDVEdldHMkRoNFRJcjRTeVY0aEFUMDIwZVUyYTlSdWJSNVIxd0d0VlhoQ1Yybmh1ZHZwSHc?oc=5",
-    "d": "20270101T051704Z"
+    "t": "Goldman Sachs, JPMorgan split on S&P 500 price targets for 2027 - TheStreet",
+    "s": "TheStreet",
+    "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQVU1Wm9QUmJSV3hJVmc3WHZ0aDhYblBlbzFjQ3A4RF9FV01US184QUp1ZUE0QVltenp1eWZVZjlnNTA1SXhjLUxFM21KaWplWmt1VVEycFpWd2l4NTVrUzAtMldYcWVGZ0Z5V2JQTkJtRmI1T29tVkxONll2Ynd2V2F3ZTJta0VWa1puV1NpdHhPcmtZUUZTSHRKcXNSMlBfVHk5RnVoTHV6NTRYUDZZb3g4T1FIYS16?oc=5",
+    "d": "20270102T011500Z"
    },
    {
-    "t": "Did Wall Street's 2026 S&P 500 Forecasts Get Better When They Were Changed? - StockTitan",
-    "s": "StockTitan",
-    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRDNpUnNRUVpxQ0h0U2pSX0RzT2c5MG9oQWlHcDhKTUlPRVVrWTRranBvYjFyYWlyYzIySUVpVWU0Y3N6M0hvaHNJd0VLSU5qT0k3bGtsNXh6aU9KTTZFR3I2b2NSOXdfSk5YXzBWalA3aXJoSldEVWZ1OXdrUHdERHAwX0ZBS2NNekREeGZR?oc=5",
-    "d": "20270101T050925Z"
+    "t": "Wall Street Posts Its Worst Year Since 2022, but These Stocks Were Among 2026's Biggest Winners - NBC Palm Springs",
+    "s": "NBC Palm Springs",
+    "u": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQQ005QlR5YVdhTC1jb1FCeU0yYjhzbl9XM3RRRC02LVp0N0laYjNxcWVnc2ozVVUtUUkyRUw0OFVmdXdYeHVmNDZjc28tNVhSWWxjMmtuTjRkcXU2OFFxdkNxLU5ZTFdmM1gzMHRWT3Fua2dQZFJGbjJmSDNNdF9BQkd6UEhLSGQyVDB6d3QwNnZNd1ozYUQyc2p1VmR6amZHLUtVYzJobzdUUWN2bHA1OXVFbWhsdDBwVlpremdpM1pHQmNIWkJjX2t3aXBKRHZwOC1EM0NsR3pXQWNkeTJKbXFNXzJLNnFGTldHZ3ZGM044SUk?oc=5",
+    "d": "20270101T203943Z"
    },
    {
-    "t": "Rally or Roller Coaster? What Could Make or Break Markets in 2027. - The New York Times",
-    "s": "The New York Times",
-    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQODZSNG42amVNQUpZcTdmN0FRNHF1RmQ0YkN5QWNPcDBJUXRSbnRjcnR5b1oyTzE4TjZjSzVOS2ZhYndCNzJVaVBxVkRYb2Z3Tm1XY090TlJxSzRfTmZ5cW8wWUEtYjBOMERvNTV4dThJMldtZldHNDUyd0ZFNDJyd1NvSnBZT2lFam9qUTVR?oc=5",
-    "d": "20270101T050537Z"
+    "t": "Moderna easily the best S&P 500 stock performer of 2026, Fair Isaac tops losers - Investing.com",
+    "s": "Investing.com",
+    "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONVhRYmFoZE45MmRWSnBsd2JwTDA3dmo5NEVCZTdKdGRkajZlUFlQdE1KWW53U3lxZGc2RkwtMzU5UVBoVjMtMm5hOWNFTFF2V28zZVZVclZTNTJKTHprT1FDTm1JLWVleFBrOXFWVmFQSnBXeXpISDVsMzdoWXVwNW5kZFlkN0V2Tkc3a2tJdVIzU3BBa3hLeGtyMVhxOGxaZ0pnbWFhejBuVUYtOE1FYnNpYnFEVWNpOE14U045dVJoYm1ZSkpvTmgzS3JmbVE?oc=5",
+    "d": "20270101T172436Z"
    },
    {
-    "t": "Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027 - The Guardian",
-    "s": "The Guardian",
-    "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMG5QRTcwRTZJVEZwZkRkcmJHWWVzWHRVS1VLRUhtR1FjYTJ4S0g5cjU5SU4xRXJib3BzSXg2YWJpWGV6QkhkTXdXVUdpZG9pR2ZyUWxaX1R0MDNBSm1mNzVmSXpiWXA2dWprYjczbkh2cHp2SnJrS3hXdlBFaGl1TW1Kdm5feE5UNE5PajJsT1VCRzFzYVA3d1d4YjlYeFRKNVFsTTY2dlVzZXN5a2o1YnQwNnJUakdnRndEQ2N0d0hDUQ?oc=5",
-    "d": "20270101T050000Z"
+    "t": "Wall Street Analysts See the S&P 500 Rallying in 2027, but the Road Looks Rocky - Benzinga",
+    "s": "Benzinga",
+    "u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQN1owcHd4SUNQRnRuS2o4dVFaV29FQ3ZSYk92engyOTVXQWh3NDlOZEhhX0xRWFhrb0RwMFZoQl92cW1FY2M4SjVNNDZzT0FsaVViQ3AyYTZXajRBR2VKM3F3Q2pZVEZGbDdneld5UjRNT3JSS3RHaTRKVGdRMEYtelZMLVozSjItSG5rdHoxLTFCM0xyUG94NzVrNWc0eVdOeFo0R041eTJHaU5aTXJCV1RXdXYyUEJvalo3WVZBaFZKcEdtUC1yd0xiUVl6Y2l2QzBFbVc1cw?oc=5",
+    "d": "20270101T171506Z"
    },
    {
-    "t": "US markets today: Why did Nasdaq, Dow Jones and S&P 500 end 2026 in red? 3 key factors behind Wall Street's sell-off - Livemint",
-    "s": "Livemint",
-    "u": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPQ0VfN3NXdl95eE0zT1l6UFcwMmtpeGdlTzh3ZGx0VXVjNHFZckdJN05TbGxObmdiVkFKejdqZXBFUjg5WkdQSlhSY1AyWHpHbi04aGZuWmRoUktPc3VnMFd1bm1oY0d5S0p6SDNvUGRZQjM1Y2tCR1lXalJCZVRnZXNGSjdxU3l1UFM3dEpqeW9RMElkZVh1QXVVVjBvVllzNmUxTHJ3QV9fS3lBQ0w4UUtPam9qSG1KeGhoTGZPNjZCLWdDSEJ2S01fdjRNR1pHZWVtUkxKNVZjOTNGTmZOWi1vOGt3U0NWNGY0ZkdRME1veUpVWlZWSTdkU3U2Z0QyOUNLNVlzRzhhVFFfUGfSAZMCQVVfeXFMTXlnQ3h5S1FIY1M1Sks0c0VkNHR6T2VTaWhkZUxQT2xvX2U4dEdPYjJSd2o0Z3laUVNGX2dLcHJJRTJnM0dBOEVydTY1VGlQaFF4ODRXOFF1TjNIYlNXeXRoMVYyYk5jajRralZELU5ZSEVsV18yX3lZczh4NE1mSnNHNUk0Y2lFZmFHTk9IdXNkSkZkVlV4aFJraHhadUd2anBjS3B1STVGN2x3WmRESEV4OUdXTW5HTjFlX01Wa0ctdzYxeDBNUUNDeksteUNDUHlRckhwa0MtSEl3bXlVMEtPbVhUX3otZEFXWjN5MTdVcGdxQk43WjZuRjhZaE05NjdRVzdXbmU4ejdxS3VTYzg0MzQ?oc=5",
-    "d": "20270101T031659Z"
+    "t": "Wall Street Sees 84% Upside in ServiceNow, One of 2026’s Worst Stocks - 24/7 Wall St.",
+    "s": "24/7 Wall St.",
+    "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOXA0M1FMSU1FcV9oZkdhdlBOZDBzODRmQjRlSUxMYnRZcUpGd3lMQ3JFUWtiOU5Hblk4RkhEa21pSk5MNEs3OEgwZHNrY3VlVkJsenE5VF9BZmljRmJmdmZBcDAta0Vfc3FJSUtTTHJHLXA3VFdULXRIUWY4MkpqTXprdngxMnN3QnJLVy0tNWc3ZU5XZlY4dlA5WkNIQkhUWHdjcURwYndLVXM0dEdJ?oc=5",
+    "d": "20270101T165700Z"
    },
    {
-    "t": "US stocks stumble to end 2026, down for fourth straight day - Reuters",
-    "s": "Reuters",
-    "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmtUc0VsQ25MdGJUTkFKSGVWWTVZUS1lVkFDWjVFMF95ekFhSV90cGJKZUtrcmZsSDlzLVF5V2h3ZHF1STRCeEU0WS1teU9WR0I2cTd1RUNnS2NkUUdWS09BazdMTjdxUnRhWWZiTVhNTnlIcjE0azBrdW1xNDRINDE4TzVwbUkzUjNWTGZXci1OdU1ERHBJdTNiUDE4ZVlMcEJNMUtqYXJEZ3A5UXYzRi1fd2tLdTg?oc=5",
-    "d": "20270101T004657Z"
+    "t": "Wall Street Is Entering 2027 With a $1.5 Trillion Bubble (No, Not AI) Possibly Bursting Before Our Eyes - The Globe and Mail",
+    "s": "The Globe and Mail",
+    "u": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNbUxjU3ZSdG90RjVDSnpFWDQ4VWplUkZWOG8yRGh5dmVxZmNQM3VrQ0N6OXVRNFpVR1NOd0ZtcWxTTHRGcDQwZ2liQjRTX1QyZUo3SVE4RW9LWTNaQUdjZmZYWS1VY1hNdXNhRW01RGw0S1Mwb0huQmw0NUlvNUxKM0hWbGdpNG93RkhPdGdpT3RJSmhlTTJQN042dWtGM1RJNkNQNU9saGx4Y0pBazdTazdxLUp3a0JSbEVYZ2ZZMmVzWUdTV2NjQWhZLUp0QVloaFlXcFJadVhWLWhtdzlEX2FZZFN0bFhvSTd5bEFzWWwtUjFudmRhUlpUdEYyRXRDUVhwZ0VfRm9Udw?oc=5",
+    "d": "20270101T163749Z"
    },
    {
-    "t": "Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6% - CNBC",
-    "s": "CNBC",
-    "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8wVEFBeTRRTjBtc0dGbE41VVBQM1JGUWFNTGVScmNyQ3hnTlZPclA5TmpGSzVCQi1Ub0JQMldCZEVuMVBMUkh1WjA2UUpTNDhYRGxxYjVDWXZ1Z0VBVjdTSk5pbmpzRVpDelFOdlJwQ0x4cjF3VkdF0gF8QVVfeXFMT0c5ajZKYWhLR2NZN0xvaG9uZ1V3ZnBrdkhDOTFLaWp5UDU4STdzcmJTcDJvbXM4M2hkT2Z2TUFFUVlYS1ZhNUtJTVBwRldXN2VndlNhNTBMTmhySXVRWExDVGREVmpBR1hQWjZuWFVQUFZjRExMYkFpUHh4dw?oc=5",
-    "d": "20270101T002800Z"
+    "t": "S&P 500 Target 2027: Wall Street Is Split From 8,050 To 8,900. Here's Every Major Forecast - NDTV Profit",
+    "s": "NDTV Profit",
+    "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUU1SbElQa3JTanBnQmZLbVdLMTU2MHNUcE9KbnhJd2gzUXBLejNqSHRNR1lVMGZlRzg5R1Vxclp4RXMyX01yX2xid3lReHNGd1ZWWk1rUWRSRzBiby1BdF9BbmlHRmhSWHFKd0Fob0E2U3c5S241OVRCUFJkT1pfZTJ3eDh4U25sNTRMNHB6Wldzb1gtRGY3djVCckRwM3d4Y0lPV3NXNGZkc2QybzczY0QyeHB6bGM0dUdYQ1ZaT2R6ekRrR1drMFFrSdIB0wFBVV95cUxOWlROXy0tMlgzZDhqbGVuQWZSTWdUZVdVWGJ5cE0wbkZzZE1qR2ZLQk9rWTMzS0RoSkxZS1FWVmZSdE1DSTdMX1NiNldDUnJyODVfUDN2M0NUbDI0YlcwMFhLMjQzRXA2bWRZNjlOTWNhb25qaGdlQVdpcllIYldjM0UzcHhCZ210dzhrZldPVGFFaU9PQWh1MnEwRG1pMkZVeHlkcTV0aU1fTkppZnRzZFFLMFF3UEFRXzNtY19uMU1OZFkzblZ1TGprRjJ3X2JELUVF?oc=5",
+    "d": "20270101T162624Z"
    },
    {
-    "t": "Why did FICO stock fall so much in 2026? The credit-score company was the S&P 500's worst stock - Nacionale",
-    "s": "Nacionale",
-    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWHpnb3YxbFFFS1h6aktRV2FVd0p0RDF1SzFzVTBhZHc1YUI2eDlOSkk3bU9qWEczZllhNXA5ZmxocE02cTg5cF9wQkx1dV9CV09aWU9INXh1ZV82UXpERTRrcmNkckNqclBhQTZGYXozWlpNejBnUnBhT3Q1T1Y5NEh5ZVM2OGdwR19PYmx2alVNaF9mb0pnVjlUbHdXMFhJYXdLZUVnMXd6Wm8?oc=5",
-    "d": "20270101T000500Z"
+    "t": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down - 24/7 Wall St.",
+    "s": "24/7 Wall St.",
+    "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR01mRmx3bnBnWU9BNlQ2TGpsTmZnMVZiUmxxOGo1dzF2cXFpeUZPUGprLXA5OVJkaTNSSTZIb1VaVHc1azJ2Wnd3YTVrMVJoSjk3Vjd2eGgwaDZkdG5VWmZCeHI3MjVEX05TaEN0SE5GWFJqdU90a0VMZWZuaC1QVzRSd1RGWHRrSXJjUmd0cmhBaUR1QUZmMjk5SEM0UHhpaUJlOFJyR0dKb2NMY1o5RHFFd1Z4V0N5MGc?oc=5",
+    "d": "20270101T151200Z"
    }
   ],
   "sa": [
+   {
+    "t": "اليوم.. إدراج وبدء تداول أسهم \"رسن\" و \"تالكو\" في السوق المالية السعودية - صحيفة مال",
+    "s": "صحيفة مال",
+    "u": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNTzNoa0xfbW1JZGVYcDV0N0RJTGRjZ0hld0ZRdWlNd0tudG9samJfM0JTQ0Fhb24ybXVwM3kwbGhxVVFIQ3BDa09MaC1wTWR1ZzJEM1RrYkdocW51eV9wR0xNQW9pc1NFYXNodDB2U1N2eEFWYXFWVVZWelRBUmplMl9kRUczSXFJdnAzVWxFSFV0ekJrVGdHdnFpeVJNZVZBeTB1T01kZG45cDhQZ056MEdWcnFxOERNZlg2ZHN5dTA0QkpwYUdreDUtZWpwSzZsTW4zdUxqTXE1MmV4Tnl2WkdwQldMdmtrMHNJTzMzZ05JaE92ZGVwRXlwSFo2N1pqQ2k2SXpRNA?oc=5",
+    "d": "20270102T011047Z"
+   },
+   {
+    "t": "هيئة السوق المالية توافق على تداول أسهم \"الكابلات السعودية\" خارج المنصة اعتباراً من اليوم - صحيفة مال",
+    "s": "صحيفة مال",
+    "u": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOWHpiYzg4VWt0SkpfLWtNaHNaaGtoNlRYaDJvTW5COWZKZ1lCZGZNOGJ1bE41TmZoemM0ZTBhSDJJUVJDSnU2Q3lFbVJsUVN1QlAya1VQOUtmc0tRd3VFeUh6Ymxza3lkTDh4dXVKUjEzNTZNN0lrcHhDSkQyV1hOLTZmaWdhejJTRVhnYl9uM2FDR3ZmWEJ6bmlnYTlFZXlQTXdfdDlkSG93dzFHcUFjaFVCbmtIQklkdTI4U0VpT3hoeUgyekFPZ0Fla0wyNXFack1NRHhTZU9nSXFseXR5UGYtV1JiX0tST2pXeUp2X25POW91YUJ2S1N6cjJRb3JrNTJsOVFER1NMWlJfWDRv?oc=5",
+    "d": "20270101T065224Z"
+   },
+   {
+    "t": "بعد الانضمام لـ \"فوتسي\" .. تدفقات ضخمة للسيولة قادمة لـ \"تداول\" .. وهذه الشركات الاكثر استفادة - صحيفة مال",
+    "s": "صحيفة مال",
+    "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBMVkRFejZxazlwNU41NHRrdE9NQTdic3ZZX2Z6bkR2QzBSZldqd2hNdF9sNXh1WGFiYlR2bXBhcTdCQzkzUHh3QldoU216MWc?oc=5",
+    "d": "20261231T213514Z"
+   },
    {
     "t": "TASI 2026 Roundup: 4 out of 5 stocks decline, liquidity hits 7-yr low - Argaam",
     "s": "Argaam",
@@ -73,32 +91,32 @@ window.NEWS_SNAPSHOT = {
     "s": "Investing.com",
     "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONXhOQ0plOTRfQ21NczN1ZUJoNEhocHFNdU1jYWtOeGhnZTJBWW9Jb1hlS2FCdVhSQ2Zubi1IazFnLVBneEg1dmhLLXQwTlJfUXViMk5wQW9fSmF5LXZQZlJidzFUblpBTzF4SnVkci15X1lfa2UxcmRtTzZQekZoSUwtWFdEX1Vld2ZCa0hxaFNBclI5dnRjbW55cVd2Qi1yY2FXYWtNRDNkMFNXS1BUcFpJbWhhbm9QOEZOVnRVLWM4WnRU?oc=5",
     "d": "20261231T161146Z"
-   },
-   {
-    "t": "بورصة السعودية تتكبد ثاني خسارة سنوية متتالية لأول مرة منذ 2015 - الشرق بلومبرغ",
-    "s": "الشرق بلومبرغ",
-    "u": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxORVB1Ti0wTnMzSUtMM04xUXNaUUxOck1rRVh2MHYtelgyZ3N0NjBfcHlsSjFqUmRKSU8zeVRjSzRxaS1QcVNKWUlDYUxMOWJMX0FxZVhQNkowWmtDWWVPNnVSSVlxRjZqaHdieWZaRVhQX2NLeTlTUHF5d2JRcjlROVVrY1Ata01tWmlsSDR1dDhQOFJwS3dfR1B5dm8zd3hSaTJIeWpmU0pJMEo3TUNHck96ZW5IWG1HNDVxQ0xrYXdNclZ6OG50ZU8ta0tETTR5TGNtVTIxZnNadmNWZUd5bGtoaDNIcnBiZ0hGMmViM0tuY3g4dkRxa0JBOEFabHJQTVY1M01DXzFpUTJLU0FFRUhRcVVFTVdkN0UwM2N4V1I1eDhsaGlRREFBMi01ZC1Bak5kNkRGSG1KOEc3NERQanZ5azE4ZExyWGxaWF9Idk83eldqNGZJRg?oc=5",
-    "d": "20261231T151031Z"
-   },
-   {
-    "t": "TASI concluded the final trading session of 2026 with a 0.2% gain, marking its lowest annual close since 2020 - صحيفة مال",
-    "s": "صحيفة مال",
-    "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSW80cTJlSHNDLUdMblhzZlRZVG05cFF5bWhuaXhlYkQzbDg4Wl8xOE05VXpaZmtxYXBITkxjQWZ1dnRmMjNGcnM3QS1DbnpFOXNDcWpjbWFESF9nVGxvWWhJTDVwTVJ2NFQ4UDRJbFJZbjY5SWRUc3FCWGdPSEdBejgtc1oydzZIMXphUzVMNm1xczlSalNFbkd3?oc=5",
-    "d": "20261231T140920Z"
-   },
-   {
-    "t": "سوق الأسهم السعودية تغلق على ارتفاع بـ 0.2% في آخر جلسات العام - العربية",
-    "s": "العربية",
-    "u": "https://news.google.com/rss/articles/CBMi4wNBVV95cUxPQXhNdW1ReTNQYUZDRmI2RnVoRmhHSlpZWE9JX3VXS3ZVT18yMmpxSnFwalU0UDM3Vkc1b0ZkV0p6TUZpcV9WVnp5djdoRlZLdkQxUWt5MmY4ZjVtLVRqYjA3RFpyNFJVN0dVdmdTR2dJZFc0RmVXRnB4c1hPT3J1N3F0REFlYlpOS3pTNzEzXzllWExsdXhGUllfaDllaDNGa01qbEEwYkVnUzlJYndhbGlBZG1DbG0xckpLNlJBNDYzNzRjdkZPYWFOUThJV1JwQUxBTTJoaldtSnRiU3hkZXBSakJ3bnRhbFprN1pkWS1qaHFwWDRJOHJYX3p2cTJOTUtpY2tYdkd1eFhKOXNjODZwU1ZYN2NSemlfZVRqbGZaeUh2LTJxalFVWUhTeGtFOTc2M1UtczdxUWUzaWV4TkVVVjFDaFROOVA2Y2lIOU4zTlZ4ZzE3Q0pRdUJDU25Ob0hBdUFyZnBzQkRqbmN4Z1NQMFk4QjNaVXFJTDNBOGV0QU9ndzZQRWFEenI5eF9NdEYxTjFDOFRDR3REakhCcEJldWxVWEt2eUVza0NGTE5JQzZLWHFqbFhYd2Y3QUEzeGlua0trWGk1Y3VBWjkzZlVmaFlTWEYxSzAtSjEtcUl2RVE?oc=5",
-    "d": "20261231T123200Z"
    }
   ],
   "eg": [
    {
+    "t": "بدون فوائد.. شركات البورصة تجمع 51 مليار جنيه لتوسيع أعمالها خلال 2026 - المصري اليوم",
+    "s": "المصري اليوم",
+    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9tSGR5SlRPU0pnYnJOVFRQMkF2NXE4ZjZaVzVPUnd1SXJJOERuU05TX2M5bFVRd1VtSUwzQjg0eF9uNkJmdkNwaXB1REV1N29PdGg0V0tBeW9sbHhLSGpr?oc=5",
+    "d": "20270101T214800Z"
+   },
+   {
+    "t": "من القيد المؤقت في البورصة لحذف بياناتها.. سولار سول للطاقة تفشل في طرح أسهمها بسوق الشركات الصغيرة - المصري اليوم",
+    "s": "المصري اليوم",
+    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PVmZYaEhJcmxGNlFNYnF3SnBLQmRCeTlmQjZzS2tCSk9jbERvYTh2RVdrSnVUb0doZjlFMVkzR3NLem9iRS12UmdsS3FGY2dNQ2I0YkFkYjNaZS1BaWVJ?oc=5",
+    "d": "20270101T194400Z"
+   },
+   {
+    "t": "تاريخي واستثنائي.. البورصة المصرية تحصد 1.08 تريليون جنيه مكاسب في 2026 - بوابة الأهرام",
+    "s": "بوابة الأهرام",
+    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5oRG5XV0FhWGhCZ19Bendnal9PTHpFMkRsRzk5ZDIwRXVZMHh4Vk1jNlhRNlZoR2tsNGk1ZkpnbTRod1hRbmlicEJWMmgwS3ZZYkNiR3hB?oc=5",
+    "d": "20270101T160400Z"
+   },
+   {
     "t": "Egypt's Stock Market Sees IPO Revival, New Trading Tools And 36.1% Growth In Market Capitalization In 2026 - Forbes Middle East",
     "s": "Forbes Middle East",
     "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONlBrcG1MM2k4akJTbUZjVGotdnFBM2k0TFVlZ3BIcGlrYm9INmtTSXY2ck12aUozaTRva2Q0SVE2cFp4cjlMMjM3cHU4SHJHTDF6WGl0LThlVUJKT2dwd0tTYWRtTWpZRWVVXzBPWGllc2pCYkMyQmdiNVctQ2Ywcnp3NlhmRUs2MWJ5VXB3Z3o3MUlWanZrcG1fWWNjYmp0S1BYVVZxamRSQVRIaGVLcHBXUjVyNWtodHQ1QjV3N0xLbzllY2FIV2NROGJGRUNwampJY2RraERValFiN2c?oc=5",
-    "d": "20270101T050211Z"
+    "d": "20270101T081126Z"
    },
    {
     "t": "البورصة المصرية في 2026.. طروحات جديدة وتوسع قاعدة المستثمرين ومكاسب متفاوتة للأسهم - Forbes Middle East",
@@ -107,90 +125,66 @@ window.NEWS_SNAPSHOT = {
     "d": "20270101T050043Z"
    },
    {
+    "t": "Misr Life Insurance expects EGX trading debut on December 3 - آراب فاينانس",
+    "s": "آراب فاينانس",
+    "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZkwwZ0RUQ3RTR3JfYzhrOFhwQV9MVUFyUk0xWFcwYU5zYVJ4WUJCeGFfVi1hY0I2S25OTks5dDF0cld5TEJNOFVMR2dBMTdiWnkwWVROYTBacUFBbkk5eEVSSkJ1MjBxVGJGMDd3aUk1ZnVFd05jcndpaE1tZ3RmX0ZiTk16c0ZyaUlyWTNRN181MzhHU3VWMm9uNFVMMFFmNFh6c29tbHM3QQ?oc=5",
+    "d": "20270101T050024Z"
+   },
+   {
     "t": "البورصة المصرية: إيجي إكس 30 يختتم 2026 بمكاسب 22.7% وأعلى إغلاق منذ 1 ديسمبر - المتداول العربي",
     "s": "المتداول العربي",
     "u": "https://news.google.com/rss/articles/CBMinwRBVV95cUxQbngzMm9NRk1aakVuSDc0WUotMnVBSHRKa2pibU5reGdVSER2RjUyd2FFRDVGaE1lTUpoU20yLU0tOXBSUXZ3TkxTck15d2RmNjhTd3Ntc0pqVWkwOWhMa1hQM1R2OUcxX1JiTnNRa2V6MU9vQVdHeW9jYnVOY2tvdVhWUGtUS2hOZHpKOWpEYUo2MWFxRkdSRWRHbFY1QVNQSDVNUXNVaTJMdVJaUnNtMUJCWVBfSDRNRjdFUUFzQkh2TVNJVWlNWUpaNC1aYTJ6UTlESmlMM1JjOTlYbUdfMzdxWWY0MTlfLTNZOXNOTGM4WTdTRjZpLUU0ZmhaemNsdUgtdXViVUo3aDg3OWcxQVZDR2lFNWRRbWE4ZTNjR2hwbjNHY1VqVXh3MDZFWlo5bEMzdko1UW1OWm4wYkxhckRodnFRaHN2X0xVeFBMSEdhQWhYQTRabnpkdjZzUHhZSmc0eFE0SUd3YnRIa2JPMW0xRmd0RFItbEYzbWJBQko2TUJNZUdITTFCN3BVcFdnVDZ5QTV2NVdYbk9wZEhITDF0MTNnVkh0N25TY2tQaEYxcmVYUVdmQVQyeVFwWm1QMlBUX1FnaDU1a1hpTTllQk5rUkQ1R0xBcWxXR1k2bFh2dUwzaXQxeWhxQlBmQS1OclVGSjFRM0RjcEpkenVvVDI3RDhlNkRjaWtMMHQ4dWtzWVFJMzRfSUU0am5pUUU?oc=5",
     "d": "20261231T202027Z"
-   },
-   {
-    "t": "90.3 % صافي تعاملات المصريين بالبورصة خلال جلسة نهاية الأسبوع - فيتو",
-    "s": "فيتو",
-    "u": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9ydF9Ld2tpZ1E0cE1VTHpnWE4tZXVyb3FGa2ZYV05oWWZKV2JwQmI5NXY4LUZNR0Z5b2FmYVRLR0VDN3JYeGxJ?oc=5",
-    "d": "20261231T192100Z"
-   },
-   {
-    "t": "قطاع البنوك بالبورصة ينهي 2026 مرتفعًا 0.23%.. والمؤشر يسجل 5333 نقطة - بوابة المصرف",
-    "s": "بوابة المصرف",
-    "u": "https://news.google.com/rss/articles/CBMixAJBVV95cUxQZ0lxUzV4bjk4bEpYdDh4WmdweDRlM1d4bEFsOXZKdlRSc0d1enpjZG9lNktKUGh6VTEwTWtnRnpURW9Va25NcVlqYUpZZEF0dWtfUGlCLWdxSzZ1LXc0UVVHb2RhWElPR01HMmZUS211LWJLbFNCdldnUkp1ZUJqa2ROaXVpWUlxWHRORnl0bHI3bC1fODVBb1IwcDJTZEtsbEkyYVJDdElBVWhDVGtCbFVvMmRneDJSaDg5TGpzSEZMNVpDSWdnRlV2Rmpud19LcTQ2SUhpTlR5Z2ROQ0NqTjduRWVNdEdiTjc1VkNoLUlNRjF5NXRNOHUyLWdnQ1RGeE1oQ0tDemdWRFNrR2gyX3NVN1FHd2pSUjBDbllfUjQ2REZfbUg2QkFfd3JlTy12dm91eWs0ak9saEREZkFkWTRHdjQ?oc=5",
-    "d": "20261231T163540Z"
-   },
-   {
-    "t": "البورصة المصرية تنهي 2026 بمكاسب للرئيسي وتراجع للمؤشرات الصغيرة - يلا بيزنس",
-    "s": "يلا بيزنس",
-    "u": "https://news.google.com/rss/articles/CBMihANBVV95cUxQS1R1UFAxZDdrUEd4VUNiamhubkhaek02aWlPRmFNS1FpOU1RN3RlRHA3T2RaNTRUNzNGZTVvQzQzYi1UQ19FOHkwcEd2emE3VmthRVR3ZEVYMjVBcElkZkQ3UGpyNEhPX2V0bG42aHVfbEJGRC1tREYycUpKYnZSS3ZUbnVqY2luVklRNWpjMFB6b3BVZ2ZQTFJxV3Bsa3hIeWxBNk1XRDhQeTFxcjFpSWlBd3B1MEZoaE44aHhIRG13UldJU0tINHBqQjJOSV9vWmd0MVpKN0E5N0ppSGpvdmg0cFh4Q1hmOGlyYkxPUTVab0xhQ1g4cTVVaWxnR2tMei1iWFAyV2o1Y0NkZ0g0WHdVU2p3WGFDWEJxV2RjbndqZjBxN1FTMVB2ZnZaVTlOSFRMLWVFd0N1UlpOREljM3d1S0NpOWpxeFphclhsdVFVSjNrM0MzRUU1WjIyd3VlQ2M0cC1BU0lMUWhVaTJxektNeXF5TFlkWlBsQ3BwRTVrUm5n?oc=5",
-    "d": "20261231T161033Z"
-   },
-   {
-    "t": "البورصة تكسب 1.1 تريليون جنيه فى 2026.. ومؤشر الشريعة الأعلى ربحية بـ35% - اليوم السابع",
-    "s": "اليوم السابع",
-    "u": "https://news.google.com/rss/articles/CBMijwNBVV95cUxQeDNDSGVyLUxvWkc2YW01OWZNejVDLWNMLUloNmd1VEJFUm0xdFZOanJTbEtyUlN0N0NVdElrMXZmQ1p2am9ScV9CaFNsN19fb282aFl0cEEwcHVWNThOeXBpeEFvckpzdjdVTm1NblVBb1F2SHBKYml3cXJpU1lfWHZfVUF2LWx5TndJMl9DeWlGYnIzVFh0QWtsdFp3dUs1SF95U2VCNmxWR0o0bnBueWEzZEVoaTBnOV9PQ3hORWtncHR3MU5zb1RPT2M4V1Z6TjNjSEc2dFJvV3ZXQXFtaFQ2QzExa2NURWNCZG9Mc3pWRkwtQ1ZOVTZEdWg4QWV0VldmV2Z3WmQ5REdQM3pQWGNCdjgwRkM1cGVMSkFHdGhBOTZuSk0wS2ZvTy1BTnB4UVQtMF9NOVJkVUdQSW5PQlVfU01BLXhVTklEOHRleXRUaFhFSVpVQ2ItZFhtQU5lOUtpeFlNZkEyU1hUVmpIVkFtYjBCcVFnekVNLTVodWw2ZjRWYmpWNXh2bTZJMkHSAYoDQVVfeXFMTVl5YS1hRk5BRC05WU9RcEtfT1dNLWVfdk1GVHMyTWw3WEJyaUFaY0RoSkNqal9FYlFTSnNDS2RlZmdORjVpYlJwVHNlVENLUndWM1ptcklDRXF3NkllM0hDaTdObVZreWoyUTF6VlBRaDdjTFZaM2VDUTNoLWF1QkZmUzE2VmlYX0ZsNW11aGNaSjlpZG1jM3ZTNUFrNlVtcU1BMC1UVjZsRG9JbllHaU1XN2FVLUFEUGNtS2VNMkQtal9tNk9xT2JtM1g0RnNCUE8zLVBFOTFNRGdRMUlaelpUQ0NROTZ0a2hlem1KSVJpYUVwalJGSk9DemVmMDlldUExdEJoNzdEVFRPUFZLMzdOcmxwcDB3Mm5yN1pKb1BYRUZZaFh1R2VqdURPMUpPMS1oTkRFbzg1aW5IR0xkOEZPOTV5ZzlfSDB5VlZYV3ZLZzlTYVg5RW1weEMxVHJtVVdFUmUzam9OazZOYnBua2QyQXdyckc0ek5fYmx6SWR2eUJtamJ2eUtYQQ?oc=5",
-    "d": "20261231T152600Z"
-   },
-   {
-    "t": "ختام أخضر لـ 2026.. البورصة تربح 15 مليار جنيه والمؤشر الرئيسي يخترق مستوى 51300 نقطة - بوابة أخبار اليوم الإلكترونية",
-    "s": "بوابة أخبار اليوم الإلكترونية",
-    "u": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxNcFVKZDVKRkNzQXI0NTBnZ2J3amctSlltYTEzX2VXbVNmYzJaNkdidl90MUxscUFEUHdxMlV1WUtOb1pqMlBNczMyd3JwOWtUNktFcjNKczJYdFRidkUyWW54UDhsOU5aUkV3RDhhUERMQV9RZzZmVWp1cDdvNjFkSzYySTh4Wmp5T2FIMkdURm1rMTFtS3VrVWV5c0RaN0IzNGQ0VURUTU9LRzhfQ0NzS2lRMWgwUHVqU0NrQWdjYXJUeUxwZDlSNUNoaEFqcUZUdzR4dU0wUEhfbU80dGlGWlZlZllmN3RXSFVRUFVGemVXaDROeTZUQm1hbUZ5Ukh2bXdoaFN3bzNFZGVUd0Z3aFJzbmY5Q3Zvd3VvV1JPRkFLT1Bna1R5aFlzb1VWQzVnMXYzVHFreFY5LVh1ZndjRkJn?oc=5",
-    "d": "20261231T141629Z"
    }
   ],
   "crypto": [
    {
-    "t": "Could AI Crack Bitcoin's Oldest Mystery in 2027? Franklin Crypto Says Yes - BeInCrypto",
-    "s": "BeInCrypto",
-    "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9HM1A5X0RacWs3S2QwM3RsOV9XQWdXNzFMQnRWY19OdjdVY3ZJMlQtWTc2bkxONVNtWnRJV2hUWWZkTUZIcmxwRmtuX0h2VzAyd0pleGhxX25JbXpDVnFUYW1mM1NGREpxZDJlc3oxNA?oc=5",
-    "d": "20270101T030000Z"
+    "t": "Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for - Livemint",
+    "s": "Livemint",
+    "u": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQUzFLbzh6TV9BSzZiVGdRaHl3ak5EUEZfLVhJLUVJTTF3bW15Z0pMSE5EbmlnbzlvcS0yV3p0RTZudUtMYVJuSG5uSUVJdVIwektFalp2WkhfbTFsVEU4akhITEJvZ2ZPbG9zb1dINVBwcW9hWHV5am45RUtwaThIZldqLWZxSG5PczFLT0V6bG9Wcm9yeWYtVlo4cjgtS1pFV0tjcTJEbE9KcC1KazktNV9KcVBKQkF6aFo3VzRfUXZBODhnZUJVc3AxZVZFNndtemE4d1FIZ0hJV2JBU1hyUE5XaHZveVJfcTBKTlhpVFM4dU9TeC1xTWUzNEJyTGtwa2lUajdpVE5NeGlXYkHSAZMCQVVfeXFMTXM0MTl1a2FwRmxTaGY4NmFWdGNLN2dKS2NfOFhMeGMtM1JhLTFMdHRIODRFaVY1dzE0c0YtUWRnLWdMZjBGaTFyLUFhX2J5U0pZaDZBR0dXNnFtcjN0MGxkekswcENldld4VERnYVZYbExhOE9HcUl5QWdYaWZJVlRseDUxcndkS3YyNXd1Q2hmQnBmLUJDWDlZVnVfZmZHdWI1ZnJ6SmYzZDJvNTVua3ZDS0NQbXVJdjRZZlVUR0FGYU1zbnVhdE9IaGtlUVJKaVZqOXdmekxWdG9xd21Gam90c0paLTZyNF9xSTRYNFQtT1hwZGt2VHNpcENjZG1zMi12bUxRZTZQS0NEdjF2NGs0dWc?oc=5",
+    "d": "20270102T042043Z"
    },
    {
-    "t": "South Korea's Crypto Market in 2026: Bitcoin Halves, 620,000 BTC Erroneously Paid Out, and a Year Trapped Behind Regulatory Walls - BigGo Finance",
-    "s": "BigGo Finance",
-    "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XQUxNajBONFNYNDExX1BiQlVpU3E1N05IZldjYzhHSE5KSU9fa3dUejRFUEJoTVdURmw5M2ZYWTg1R0Itb2RoUHBKWndvMm1EUGE2TWdlX28wNVlPcUhQRnJIbzN5VzNFcWxyOUt5Ykk4RFFsWXc?oc=5",
-    "d": "20261231T223500Z"
-   },
-   {
-    "t": "Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027? - Nasdaq",
-    "s": "Nasdaq",
-    "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcmtib2ZsTE9LM3o4YWNmZXNtd2JTMDdaSG02em9wWTlsMHRZVnI3cnJ3cnFGNEJaZU52UEFWLVZfTDQ4SEduTkRXM0pwTWIzNzNBV3V3XzQwaW1SRlNUaGg2MGs4WjZTOWdodHVNdzkxbk5KQ2JOR21nc0Q5WG5TZURKNTlhRC1SS1NQSERSa0lUMFY0c1NzQnRPd19LYnRvaWk3YlpLSmZSWmhid1JFbjBlajcwLUU?oc=5",
-    "d": "20261231T221400Z"
-   },
-   {
-    "t": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes - CoinDesk",
+    "t": "Bitcoin price news: BTC falls 4% on fresh wave of attacks against Iran - CoinDesk",
     "s": "CoinDesk",
-    "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZUJKTk9wczBDM2c2Q1hZWlF3VDBiOElaOVR0NEVwUGlkaGcyWVVpQzR2ZFVSUnVzeHJlMk5xNzFFUzdYTDcwTElFRENXNkVDa3RlT3M0aldZNGR6bGtkRHBnNjd0V05pWEt2YU9iMG1nYUFzV2RPR3VlRkIyNExEVHU5elVTZmR3cEZmdHY2NFZIcmdlQWFoWFV6YVlYazAwTUVIeE8tXzhGUGF2RTlTbWwwT2xjRzBrQWpJYWQzczJsNHAyUGo3RXFqLTZFeFNybDZsWUZlYXRzOXBLa0tWaVNZRWREZw?oc=5",
-    "d": "20261231T214032Z"
+    "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNS00yZnY2d1g2WE5UTVdsTWlhV3d2R0hyTnhnS0ZIbTZGLW5TODMxa2hTX1RJZzM2V0FFZWg0T1FXQ2tkV1ExVjR5QS1CZXliUG02U1JzbERNUjNzZEQ2WmFGWnFmTlRJMUJobnU0MjZ4VDhrdXh2b1NPT29rU3gzc1ZMNmFJSmFKdERXZ2h1S0tSTVhHcE5KTmt1RTh3b2tnN1lVUDdKM3FvRDdmM2c?oc=5",
+    "d": "20270102T022800Z"
    },
    {
-    "t": "Bitcoin Fell Below $50,000. I Still Think It Will Top $100K by the End of 2027. - Yahoo Finance",
-    "s": "Yahoo Finance",
-    "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMVJQQkhBMkttMERldi0yeFRqSjlkRkc3am1JdjdQbGZTU0lJeVRyTnNHM2NCWVBzNVdWVDZCbkhRMmd3bm5lZkhadm40dThMSzZmVEd1ZGxxdlp2NVJXc3dzRUdTNVFfRGZ3d3ZnbzhpbE0wRElqY1JaTFVILXNHQlJUVlZ3dDVBU1RGZXBDeHE4ZFdu?oc=5",
-    "d": "20261231T212002Z"
+    "t": "Bitcoin is Predicted to Reach $50,684 By Jan 07, 2027 - CoinCodex",
+    "s": "CoinCodex",
+    "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBpS2RBMGFsZ0swVldsUUpwN19BUFA3ZHV3T0ZfdXZyYUMxWUlZbWFLVkRLaXR2VG8xeEk0M0xBZ0RnTlgyS3AzRGFoNFlpd0ttSkVncHJJVDNmTG5BU2w5Umt0UW9HVU9yMjNzUmU5UzhfaWFqUGMwNjJQVQ?oc=5",
+    "d": "20270102T020500Z"
    },
    {
-    "t": "Claude Predicts How Much Bitcoin Could Gain in the Next Halving Cycle - 24/7 Wall St.",
+    "t": "Could $5,000 in Avalanche or Solana Become $25,000 by 2030? - 24/7 Wall St.",
     "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNb2NXZHhNaVhzcmxhLU5mQk5abjJ5U3A3alBXakN5cG42d3AyNWRURXhNQUdyR2lMNm05T0pCOVJobTg1Smw1bkktSU4tNlRJVW82Sy1hbmQ5TGFRU3ByZ3dIQ09UQklPd1dISFRiaWlnZWE4bGpsRmhIM1FVM2p4dnVsc1BHd1VvTGpQdHpWOEhVREdNdXhPRjNUaFpYRE9Kam9jS0J5M3lyT2dwS2dvY3BMMDF1Q1NnMzlOTFVnYU1RclAtMUxF?oc=5",
-    "d": "20261231T205600Z"
+    "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeUJxbUpPTERfOHJYTU9aSUpIcWtMTVEzV2ZvWTE2SDRfam5OV2d1Y3hTWFhXZnA4ZUpqVTBySjJlOG5JTzBMTmtwY2hpaFpLc3JibWJaQlZvR0lqQmJKWEk3QlVFTTUxVWdoczRNaS1JQzBMMU41bGNqel9fWmpTZEhfeHhzbVlnRExVLWRBZG1wMU9yTnZVUlZnLWlOcnFrWWVKMkVGRGZNWmVKR1dMclZURQ?oc=5",
+    "d": "20270102T014100Z"
    },
    {
-    "t": "Bitcoin Price Prediction for January 2027 - 24/7 Wall St.",
-    "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRm91eFpwQVo3RU0yUFNiaTRuQkFDa0NCSWNLYkxlLTY5Y0YxWXpmZ2JWM3NQcy1JVkFnTGN0cGtGVWcyNDhZQzBHQ1ZmZVhEa2MyV0wxZTZLXy1Ic1Y0cFBuY2tUYzFURThTY2RTQ28ydHVJMGFQTWVQemxnWTBxOG9tSFEwVTVSWl9DTkRJMFBUYlVKR25PUERZclNZWW1rcUE?oc=5",
-    "d": "20261231T184700Z"
+    "t": "Bitcoin Cash Dips As Attacks Against Iran Unsettle Markets - MarketForces Africa",
+    "s": "MarketForces Africa",
+    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPM2JwaUpKVEVUYldXMVlFRV9rUUNGNHlBandfOU41MTJ4aDJLbE9iY0ZrMjJfR3NsOHJiZ2FhdXRERmhIX25MTkt3YjlWNE5lc0VfQmN1NUZTQ0MxWmw4MlljRmFyQXA0b05nd09aQmhzazB5RzRUWm1xVUVvQWIxYTJ6MjJGcnhEWVYzT1V3?oc=5",
+    "d": "20270102T013924Z"
    },
    {
-    "t": "What Happens to Lost Bitcoin When the Network Goes Quantum-Safe? - 24/7 Wall St.",
+    "t": "Global Crypto Market Cap Falls 4% As U.S., Israel Hit Iran - MarketForces Africa",
+    "s": "MarketForces Africa",
+    "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc3I0eFpfQkVyQ2NvdUJZaVlMVnpBQzF0aGR5aDRLdlVjWGh4WHltaktwYTRfazFlUGJISnZjY1BvM0k2d2FLTlQ0WExYRWZkWGVmWGkzVW5oejh3SkdCa0pPZUdjeE9yUEMtVDRLbUdSckJMSEJqVVV3Qzg2VU1mcDZ1bTJVaGNFTlE?oc=5",
+    "d": "20270102T011335Z"
+   },
+   {
+    "t": "Bitcoin Sinks to $46.5K as US and Israel Strike Iran - Bitcoin News",
+    "s": "Bitcoin News",
+    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSVBnT09fRmtMN2NDelhWOWZYOXc1akNEUk1QdUNVclRvNmtPcXptanV1aVV1RnZEeWctaUdMaUhmWElWT1p0ZnliRVFUNl9VLXFCZ2kxZGpPbmYxM1RCTkxKaDZ3VlVuZmc2RGswOUZlRDg0T3puV0J2Zm55bmtXRVNwV3lOOE05ZFVfTEw4aGplbWs?oc=5",
+    "d": "20270102T010000Z"
+   },
+   {
+    "t": "Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin? - 24/7 Wall St.",
     "s": "24/7 Wall St.",
-    "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMVltQXJtaWJSTU93RjZIV1JKNmVQemlfaW82QkNING1jcl8xV1huNG5DSzNfcUtHSk1WY2hjbWx4THBsQmFKTXB2X0pQRWxURkxrclBQLXFqSkhzMGp0TmJSa01Jd09jNXBhVVFmMG92TnhvQlNoNjBCQ0szNjNHcGljcHREcVJ6Sk9jYXpyUTNKRWNUV3ZzZmNfRWVRZFJyYjVON0J5bWZkT0h2UmJGNWFMbVBvZl85S2h6MFZiYw?oc=5",
-    "d": "20261231T171100Z"
+    "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPa01IWERROWR5eHQwbnk4TmZRNE9QdjdYb0M3cGR1SXJJQWt2SXVpUlNldEV5Qk5hRWxaLTduY3R0dVgtUlRVeUlIcFJlcm92TjV5V3BlOFlxdGNjSUhndWEyVzNuc1dNUnNYNHZaQ2VQLXBEVFBiaVJUbDN5QkNObC1mVmlkQ2UtbXdQc25SbDBxWHR6TDVMa3JXUTJBV09IWFhWN0hBTVFnQkRpQWZMeVZJVVhaSmp2R3hDeVdtM3l3UEZsa1E?oc=5",
+    "d": "20270102T001800Z"
    }
   ]
  }
